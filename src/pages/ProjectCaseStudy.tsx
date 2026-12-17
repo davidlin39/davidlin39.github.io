@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { CategoryBadge } from '../components/CategoryBadge';
 import { FigureFrame } from '../components/FigureFrame';
+import { Slideshow } from '../components/Slideshow';
 import { Tag } from '../components/Tag';
 import { projects, type Project } from '../data/projects';
 import { useHomeNav } from '../hooks/useHashRoute';
@@ -174,16 +175,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         )}
         {cs.gallery && cs.gallery.length > 0 && (
           <Section index={num()} title="Gallery">
-            <div className="grid gap-6 sm:grid-cols-2">
-              {cs.gallery.map((g) => (
-                <figure key={g.src} className="border border-line bg-subtle p-2">
-                  <img src={g.src} alt={g.alt} className="w-full" loading="lazy" />
-                  <figcaption className="px-1 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                    {g.alt}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <Slideshow images={cs.gallery} />
           </Section>
         )}
         <div className="border-t border-line">
