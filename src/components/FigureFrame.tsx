@@ -13,7 +13,7 @@ export function FigureFrame({
 }) {
   return (
     <div className={className}>
-      <div className="overflow-hidden border border-line bg-subtle">
+      <div className="overflow-hidden rounded-xl border border-line bg-subtle">
         {children}
       </div>
     </div>
