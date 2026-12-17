@@ -60,7 +60,7 @@ export const projects: Project[] = [
     description:
       'AI-powered grocery assistant that learns your grocery habits, recognizes ingredients from fridge photos, and generates personalized shopping lists.',
     categories: ['software'],
-    tags: ['React Native', 'TypeScript', 'FastAPI', 'Supabase', 'OpenAI'],
+    tags: ['React Native', 'TypeScript', 'FastAPI', 'Supabase'],
     image: {
       src: '/images/projects/fridge-check.svg',
       alt: 'Fridge Check mobile app',
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     description:
       'End-to-end deployment of the 450M-parameter SmolVLA model on an AMD Ryzen AI XDNA1 NPU — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
     categories: ['software', 'hardware'],
-    tags: ['Python', 'C++', 'MLIR', 'AMD XDNA NPU', 'Allo', 'SmolVLA'],
+    tags: ['Python', 'C++', 'SmolVLA'],
     image: {
       src: '/images/projects/vla-to-npu.svg',
       alt: 'VLA to NPU kernel pipeline',
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     description:
       'Our take on Angry Birds — a rooster launched from a real slingshot controller. Two RP2350 boards linked over Wi-Fi, custom rigid-body physics, and software-generated VGA at 640×480.',
     categories: ['software', 'hardware'],
-    tags: ['C', 'RP2350', 'MPU6050 (IMU)', 'HX711 (load cell)', 'VGA', 'Wi-Fi', 'Onshape'],
+    tags: ['C', 'RP2350', 'VGA', 'Wi-Fi', 'Onshape'],
     image: {
       // Real photo — gameplay rendered by the board's software-generated VGA.
       src: '/images/projects/pico/ab_screen.jpg',
@@ -217,7 +217,7 @@ export const projects: Project[] = [
     description:
       '4-core TinyRV2 RISC-V processor in Verilog with private instruction caches, a shared 4-bank data cache over six ring networks, 365 passing tests, and 1.97× mean speedup across multi-threaded C benchmarks.',
     categories: ['hardware'],
-    tags: ['Verilog', 'RISC-V', 'C', 'PyMTL', 'Computer Architecture'],
+    tags: ['Verilog', 'RISC-V', 'C', 'Computer Architecture'],
     image: {
       src: '/images/projects/riscv-multicore.svg',
       alt: 'Multicore RISC-V processor block diagram',
@@ -251,7 +251,7 @@ export const projects: Project[] = [
     description:
       'A class AB audio output driver designed at the transistor level in 45 nm CMOS — schematic, layout, and Spectre simulation in Cadence Virtuoso.',
     categories: ['hardware'],
-    tags: ['Cadence Virtuoso', 'Spectre', '45nm CMOS', 'Analog IC Design'],
+    tags: ['Cadence Virtuoso', '45nm CMOS', 'Analog IC Design'],
     image: {
       src: '/images/projects/cmos-audio-driver.svg',
       alt: 'Class AB audio driver schematic',
