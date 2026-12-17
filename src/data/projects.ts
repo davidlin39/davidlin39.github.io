@@ -100,11 +100,6 @@ export const projects: Project[] = [
         'End-to-end deployment of SmolVLA (450M parameters) on an AMD Ryzen 9 7940HS XDNA1 NPU using Allo (an MLIR dataflow accelerator DSL) and custom C++ AI Engine kernels. Won 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in FCCM 2026).',
       problem:
         'Real-time VLA inference (10–100 Hz) typically relies on power-hungry GPUs unsuitable for battery-powered robots. AMD\'s XDNA1 NPU offers TOPS-class throughput at single-digit watts, but mapping a full VLA stack requires custom bf16 kernels, dynamic GEMM tiling within 64 KB local tile memories, and low-overhead host orchestration.',
-      contributions: [
-        'Implemented the connector and preprocessing stages, including the Pixel-Shuffle kernel, and fixed a connector precision bug.',
-        'Ported model components to bf16 and built the unified connector and preprocessing C++ binaries that removed per-dispatch XRT re-initialization.',
-        'Built a CPU reference pipeline for numerical verification and added per-stage timing instrumentation.',
-      ],
       results: [
         '2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in IEEE FCCM 2026); verified end-to-end on the PushT simulation task.',
         '130× end-to-end NPU latency reduction from 654 s to 5 s (654 s → 104 s fused → 59 s tile utilization → 5 s unified C++ host).',
@@ -233,11 +228,6 @@ export const projects: Project[] = [
         'Single-core and 4-core TinyRV2 RISC-V systems built in Verilog RTL (ECE 4750 at Cornell), combining custom processor cores, private I-caches, a shared 4-bank D-cache, and six ring networks. Verified in PyMTL and benchmarked on five cross-compiled C workloads.',
       problem:
         'Wider superscalar/out-of-order single cores suffer superlinear hardware growth in issue queues and bypass networks. Multicore thread-level parallelism scales better, but adds interconnect latency and Amdahl\'s-law serial limits — trade-offs we measured directly in cycle-accurate RTL.',
-      contributions: [
-        'Built the verification suites across the ring network, cache/memory integration, and single-/multicore FL-vs-RTL tests (353 hardware + 12 C tests).',
-        'Implemented the final single- and multi-threaded C merge sort algorithms and unit tests.',
-        'Ran and analyzed the 25-configuration RTL benchmark evaluation (cycles, speedups, and core-0 CPI).',
-      ],
       results: [
         '100% pass rate across 353 hardware/system tests and 12 C sorting tests.',
         '1.97× mean 4-worker speedup over single-core RTL across 5 benchmarks (bsearch 2.29×, mfilt 2.16×, cmult 2.16×, sort 1.88×, vvadd 1.47×).',
