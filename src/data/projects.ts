@@ -217,44 +217,6 @@ export const projects: Project[] = [
         'Transistor-level design of a class AB audio output driver in a 45 nm CMOS process, from schematic through layout and Spectre verification in Cadence Virtuoso. This case study is a scaffold — details will be added as the write-up is prepared.',
     },
   },
-  {
-    slug: 'riscv-benchmarks',
-    title: 'Multithreaded RISC-V Benchmarks',
-    description:
-      'Parallel C benchmarks written to exercise and evaluate a multicore RISC-V processor — multithreaded kernels, synchronization, and performance measurement.',
-    categories: ['software'],
-    tags: ['C', 'Parallel Programming', 'RISC-V', 'Computer Architecture'],
-    image: {
-      src: '/images/projects/riscv-benchmarks.svg',
-      alt: 'Parallel benchmark threads',
-    },
-    links: [],
-    caseStudy: {
-      // PLACEHOLDER — fill in which kernels were parallelized, the threading
-      // model, and measured speedup numbers once you can cite them.
-      overview:
-        'A suite of multithreaded C benchmarks used to evaluate a multicore RISC-V processor design. This case study is a scaffold — details will be added as the write-up is prepared.',
-    },
-  },
-  {
-    slug: 'pid-helicopter',
-    title: 'PID-Controlled Helicopter',
-    description:
-      'A 1-DOF helicopter testbed stabilized in software — IMU feedback, a PID loop, and PWM-driven motor control on a microcontroller.',
-    categories: ['hardware'],
-    tags: ['Embedded C', 'PWM', 'MPU6050', 'Control Systems'],
-    image: {
-      src: '/images/projects/pid-helicopter.svg',
-      alt: 'PID-controlled helicopter testbed',
-    },
-    links: [],
-    caseStudy: {
-      // PLACEHOLDER — fill in the plant, sensor fusion approach, control-loop
-      // rate, and tuning results.
-      overview:
-        'Embedded control of a 1-DOF helicopter testbed: an MPU6050 IMU provides attitude feedback, a PID loop computes corrections, and PWM drives the motors. This case study is a scaffold — details will be added as the write-up is prepared.',
-    },
-  },
 ];
 
 export const projectBySlug = new Map(projects.map((p) => [p.slug, p]));

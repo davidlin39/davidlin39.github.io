@@ -2,7 +2,7 @@ import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/profile';
 import { Reveal } from '../components/Reveal';
 
-export function Footer({ index }: { index: string }) {
+export function Footer() {
   const { links } = profile;
   const contacts = [
     { href: links.email ? `mailto:${links.email}` : null, label: 'Email', icon: Mail },
@@ -15,7 +15,7 @@ export function Footer({ index }: { index: string }) {
       <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
         <Reveal>
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-accent">
-            — {index} · Contact
+            Contact
           </p>
           <h2 className="font-serif text-5xl tracking-tight md:text-6xl">
             Get in touch<span className="text-accent">.</span>

@@ -5,7 +5,7 @@ Hardware projects get engineering-sheet art (schematics, die layouts,
 scope waveforms) with drawing title blocks.
 Replace files in public/images/ with real photos/screenshots.
 """
-import math, os
+import os
 
 INK = "#181818"
 BG = "#F0EEE7"
@@ -25,13 +25,6 @@ def svg(body, w=W, h=H, bg=BG):
 
 def frame(w=W, h=H):
     return f'<rect x="40" y="40" width="{w-80}" height="{h-80}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="2"/>'
-
-def label(num, name, w=W):
-    return (
-        f'<text x="64" y="104" font-size="28" letter-spacing="6" fill="{MUTED}">{num}</text>'
-        f'<text x="64" y="{H-62}" font-size="28" letter-spacing="6" fill="{INK}">{name}</text>'
-        f'<circle cx="{w-80}" cy="92" r="9" fill="{ACCENT}"/>'
-    )
 
 def titleblock(dwg, name):
     """Schematic title block, bottom-right."""
@@ -85,43 +78,6 @@ def fridge():
                   f'<circle cx="{x}" cy="{ty+18}" r="3.5" fill="#fff"/>')
         else:
             b += f'<circle cx="{x}" cy="{ty+32}" r="6" fill="{INK}" opacity="0.3"/>'
-    return svg(b)
-
-# ── SOFTWARE: terminal screenshot mockup ─────────────────────────────────────
-def bench():
-    b = frame()
-    wx, wy, ww, wh = 250, 230, 700, 470
-    b += (f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="12" fill="#1B1A17"/>'
-          f'<rect x="{wx}" y="{wy}" width="{ww}" height="44" rx="12" fill="#2A2823"/>'
-          f'<rect x="{wx}" y="{wy+32}" width="{ww}" height="12" fill="#2A2823"/>')
-    for i,c in enumerate(("#B31B1B","#8A8578","#5f5b53")):
-        b += f'<circle cx="{wx+30+i*28}" cy="{wy+22}" r="7" fill="{c}"/>'
-    b += f'<text x="{wx+ww/2}" y="{wy+28}" font-size="17" text-anchor="middle" fill="{MUTED}" letter-spacing="3">riscv-bench — 80×24</text>'
-    lines = [
-        ("$ ./run_benchmarks --cores 4", "#F0EEE7"),
-        ("", None),
-        ("KERNEL        THR   CYCLES      SPEEDUP", "#8A8578"),
-        ("matmul         1   19,204,088   1.00x", "#F0EEE7"),
-        ("matmul         4    5,311,742   3.62x", "#F0EEE7"),
-        ("strstr         1    8,116,540   1.00x", "#F0EEE7"),
-        ("strstr         4    2,402,118   3.38x", "#F0EEE7"),
-        ("rsort          1   14,900,221   1.00x", "#F0EEE7"),
-        ("rsort          4    4,774,309   3.12x", "#F0EEE7"),
-        ("", None),
-        ("$ ", "#F0EEE7"),
-    ]
-    for i,(t,col) in enumerate(lines):
-        y = wy+92+i*36
-        if t:
-            b += f'<text x="{wx+34}" y="{y}" font-size="19" fill="{col}" letter-spacing="1">{t}</text>'
-        if t.startswith("matmul         4"):
-            b += f'<rect x="{wx+470}" y="{y-16}" width="150" height="16" fill="{ACCENT}" opacity="0.85"/>'
-        elif t.startswith("strstr         4"):
-            b += f'<rect x="{wx+470}" y="{y-16}" width="126" height="16" fill="{ACCENT}" opacity="0.65"/>'
-        elif t.startswith("rsort          4"):
-            b += f'<rect x="{wx+470}" y="{y-16}" width="112" height="16" fill="{ACCENT}" opacity="0.5"/>'
-    b += f'<rect x="{wx+34}" y="{wy+92+10*36-16}" width="12" height="20" fill="{ACCENT}"/>'
-    b += label("", "MT BENCHMARKS")
     return svg(b)
 
 # ── HARDWARE: die/floorplan ──────────────────────────────────────────────────
@@ -226,43 +182,11 @@ def cmos():
     b += titleblock("DL-05","CLASS AB OUT")
     return svg(b)
 
-# ── HARDWARE: oscilloscope waveform ──────────────────────────────────────────
-def heli():
-    b = frame()
-    sx, sy, sw, sh = 220, 200, 760, 470
-    b += f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="#1B1A17" rx="10"/>'
-    for i in range(1,10):
-        x = sx+i*sw/10
-        w_ = 2 if i==5 else 1
-        b += f'<line x1="{x}" y1="{sy}" x2="{x}" y2="{sy+sh}" stroke="#3A382F" stroke-width="{w_}"/>'
-    for i in range(1,6):
-        y = sy+i*sh/6
-        w_ = 2 if i==3 else 1
-        b += f'<line x1="{sx}" y1="{y}" x2="{sx+sw}" y2="{y}" stroke="#3A382F" stroke-width="{w_}"/>'
-    # setpoint step
-    sp = sy+sh*0.28
-    b += (f'<polyline points="{sx+60},{sy+sh*0.75} {sx+220},{sy+sh*0.75} {sx+220},{sp} {sx+sw-40},{sp}" '
-          f'fill="none" stroke="#8A8578" stroke-width="3" stroke-dasharray="10 8"/>')
-    # PID response: underdamped rise w/ overshoot → settle
-    pts=[]
-    for i in range(430):
-        t=i/430
-        v = 0.75 - 0.47*(1-math.exp(-t*7)*math.cos(t*22))
-        pts.append(f"{sx+60+t*(sw-100)},{sy+sh*v}")
-    b += f'<polyline points="{" ".join(pts)}" fill="none" stroke="{ACCENT}" stroke-width="3.5"/>'
-    b += (f'<text x="{sx+24}" y="{sy+sh*0.75+22}" font-size="17" letter-spacing="2" fill="#8A8578">PV</text>'
-          f'<text x="{sx+24}" y="{sp+22}" font-size="17" letter-spacing="2" fill="#8A8578">SP</text>'
-          f'<text x="{sx+24}" y="{sy+sh+40}" font-size="16" letter-spacing="2" fill="{MUTED}">CH1 · STEP RESPONSE · θ(t)</text>')
-    b += titleblock("DL-07","PID HELI")
-    return svg(b)
-
 files = {
     f"public/images/projects/fridge-check.svg": fridge(),
     f"public/images/projects/vla-to-npu.svg": vla(),
     f"public/images/projects/riscv-multicore.svg": riscv_mc(),
     f"public/images/projects/cmos-audio-driver.svg": cmos(),
-    f"public/images/projects/riscv-benchmarks.svg": bench(),
-    f"public/images/projects/pid-helicopter.svg": heli(),
 }
 for path, content in files.items():
     open(path,"w").write(content)

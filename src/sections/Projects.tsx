@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Users } from 'lucide-react';
+import { CategoryBadge } from '../components/CategoryBadge';
 import { FigureFrame } from '../components/FigureFrame';
 import { SectionHeading } from '../components/SectionHeading';
 import { Tag } from '../components/Tag';
@@ -8,14 +9,11 @@ import { projects, type Category } from '../data/projects';
 
 type Filter = 'all' | Category;
 
-const FILTERS: { key: Filter; label: string }[] = [
-  { key: 'all', label: 'All' },
-  { key: 'software', label: 'Software' },
-  { key: 'hardware', label: 'Hardware' },
+const FILTERS: { key: Filter; label: string; dot: string }[] = [
+  { key: 'all', label: 'All', dot: 'bg-fg' },
+  { key: 'software', label: 'Software', dot: 'bg-cat-software' },
+  { key: 'hardware', label: 'Hardware', dot: 'bg-cat-hardware' },
 ];
-
-const count = (f: Filter) =>
-  f === 'all' ? projects.length : projects.filter((p) => p.categories.includes(f)).length;
 
 function FilterBar({
   active,
@@ -43,12 +41,9 @@ function FilterBar({
               transition={{ type: 'spring', stiffness: 400, damping: 32 }}
             />
           )}
-          <span className="relative z-10">
+          <span className="relative z-10 inline-flex items-center gap-2">
+            <span aria-hidden className={`size-[7px] rounded-[1px] ${f.dot}`} />
             {f.label}
-            <span className={active === f.key ? 'text-bg/60' : 'text-muted/60'}>
-              {' '}
-              {String(count(f.key)).padStart(2, '0')}
-            </span>
           </span>
         </button>
       ))}
@@ -56,7 +51,7 @@ function FilterBar({
   );
 }
 
-export function Projects({ index }: { index: string }) {
+export function Projects() {
   const [filter, setFilter] = useState<Filter>('all');
   const shown = projects.filter(
     (p) => filter === 'all' || p.categories.includes(filter),
@@ -65,7 +60,6 @@ export function Projects({ index }: { index: string }) {
   return (
     <section id="projects" className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
       <SectionHeading
-        index={index}
         title="Projects"
         aside={<FilterBar active={filter} onChange={setFilter} />}
       />
@@ -77,7 +71,6 @@ export function Projects({ index }: { index: string }) {
       <motion.div layout className="grid gap-x-8 gap-y-16 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => {
-            const fig = projects.findIndex((q) => q.slug === p.slug) + 1;
             return (
               <motion.a
                 layout
@@ -101,11 +94,10 @@ export function Projects({ index }: { index: string }) {
                     className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                   />
                 </FigureFrame>
-                <div className="mt-4 flex items-baseline justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
-                  <span>
-                    FIG. {String(fig).padStart(2, '0')}
-                  </span>
-                  <span>{p.categories.join(' + ')}</span>
+                <div className="mt-4 flex items-center gap-4">
+                  {p.categories.map((c) => (
+                    <CategoryBadge key={c} category={c} />
+                  ))}
                 </div>
                 <div className="mt-3 flex items-start justify-between gap-4">
                   <h3 className="font-serif text-3xl leading-tight tracking-tight decoration-accent decoration-[3px] underline-offset-8 group-hover:underline">
@@ -117,7 +109,7 @@ export function Projects({ index }: { index: string }) {
                   />
                 </div>
                 {p.team && (
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+                  <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
                     <Users size={12} />
                     Team project{p.teamNote ? ` · ${p.teamNote}` : ''}
                   </p>

@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { CategoryBadge } from '../components/CategoryBadge';
 import { FigureFrame } from '../components/FigureFrame';
 import { Tag } from '../components/Tag';
 import { projects, type Project } from '../data/projects';
@@ -88,12 +89,12 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           All projects
         </a>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
           {project.categories.map((c) => (
-            <span key={c}>{c}</span>
+            <CategoryBadge key={c} category={c} />
           ))}
           {project.team && (
-            <span className="inline-flex items-center gap-1.5 text-accent">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
               <Users size={12} />
               Team project{project.teamNote ? ` · ${project.teamNote}` : ''}
             </span>

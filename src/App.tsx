@@ -6,18 +6,12 @@ import { Projects } from './sections/Projects';
 import { Footer } from './sections/Footer';
 import { ProjectCaseStudy } from './pages/ProjectCaseStudy';
 import { projectBySlug } from './data/projects';
-import { visibleExperience } from './data/experience';
 import { useHashRoute } from './hooks/useHashRoute';
 
 export default function App() {
   const route = useHashRoute();
   const project =
     route.name === 'project' ? projectBySlug.get(route.slug) : undefined;
-
-  // Numbered sections — index shifts when Experience is hidden.
-  const hasExperience = visibleExperience.length > 0;
-  const projectsIndex = hasExperience ? '02' : '01';
-  const contactIndex = hasExperience ? '03' : '02';
 
   return (
     <MotionConfig reducedMotion="user">
@@ -30,11 +24,11 @@ export default function App() {
             <>
               <Hero />
               <Experience />
-              <Projects index={projectsIndex} />
+              <Projects />
             </>
           )}
         </main>
-        <Footer index={contactIndex} />
+        <Footer />
       </div>
     </MotionConfig>
   );
