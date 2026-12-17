@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Users } from 'lucide-react';
 import { CategoryBadge } from '../components/CategoryBadge';
@@ -22,6 +22,10 @@ function FilterBar({
   active: Filter;
   onChange: (f: Filter) => void;
 }) {
+  // Both FilterBars (desktop aside + mobile row) are mounted at once; a shared
+  // layoutId would make the pill migrate into the display:none instance and
+  // leave the active label (text-bg) unreadable. Give each bar its own id.
+  const pillId = `${useId()}-filter-pill`;
   return (
     <div className="flex gap-1" role="tablist" aria-label="Filter projects">
       {FILTERS.map((f) => (
@@ -36,7 +40,7 @@ function FilterBar({
         >
           {active === f.key && (
             <motion.span
-              layoutId="filter-pill"
+              layoutId={pillId}
               className="absolute inset-0 rounded-full bg-fg"
               transition={{ type: 'spring', stiffness: 400, damping: 32 }}
             />
