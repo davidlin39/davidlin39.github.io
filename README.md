@@ -32,9 +32,11 @@ components to update the site.
 - **Portrait** — replace `public/images/portrait.svg` with a real photo and
   update `portrait.src` in `profile.ts`.
 - **Resume** — replace `public/resume.pdf` (currently a placeholder PDF).
-- **Project images** — the covers in `public/images/projects/` are generated
-  placeholders. Swap in real screenshots/photos (keep the same filenames, or
-  update `image.src` in `projects.ts`).
+- **Project images** — covers in `public/images/projects/` are generated
+  placeholders styled per category (software → app/terminal screenshot,
+  hardware → schematic sheet/die layout/scope trace). Pico Angry Birds uses
+  real photos and drawings from the repo. Swap in real screenshots/photos
+  (keep the same filenames, or update `image.src` in `projects.ts`).
 - **Experience** — `experience.ts` ships with one example entry marked
   `placeholder: true`; it renders in dev but is excluded from production
   builds. Replace it with real entries.

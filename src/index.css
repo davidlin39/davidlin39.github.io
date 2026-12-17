@@ -1,6 +1,7 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource/instrument-serif";
+@import "@fontsource/instrument-serif/400-italic.css";
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -70,4 +71,24 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 1px;
+}
+
+/* Faint graph-paper dot grid, used as a decorative field behind the hero. */
+.dotgrid {
+  background-image: radial-gradient(
+    circle,
+    var(--line) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(
+    ellipse 70% 80% at 50% 45%,
+    black 30%,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 80% at 50% 45%,
+    black 30%,
+    transparent 75%
+  );
 }
