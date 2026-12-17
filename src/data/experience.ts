@@ -19,8 +19,8 @@ export interface ExperienceEntry {
   /** Display string, e.g. "Jun 2026 — Aug 2026". */
   dates: string;
   location?: string;
-  /** Prose description of technical contributions (right column). */
-  summary: string;
+  /** Optional prose description of technical contributions (right column). */
+  summary?: string;
   /** Technologies used — rendered as mono tags. */
   tags?: string[];
   /** Dev-only example entry; hidden in production builds. */
@@ -29,14 +29,19 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    org: 'Example Organization',
-    role: 'Software Engineering Intern',
+    org: 'Power Integrations, Inc.',
+    role: 'Failure Analysis Intern',
     dates: 'Jun 2026 — Aug 2026',
-    location: 'Ithaca, NY',
-    summary:
-      'Describe your technical contributions here: what you built, the systems you worked on, and measurable outcomes. Keep it to two or three sentences.',
-    tags: ['TypeScript', 'React'],
-    placeholder: true,
+  },
+  {
+    org: 'Zhang Research Group',
+    role: 'Research Assistant',
+    dates: 'Jan 2026 — May 2026',
+  },
+  {
+    org: 'ECE 2100, Introduction to Circuits',
+    role: 'Teaching Assistant',
+    dates: 'Jan 2026 — May 2026',
   },
 ];
 
