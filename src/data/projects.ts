@@ -127,8 +127,9 @@ export const projects: Project[] = [
     categories: ['hardware', 'software'],
     tags: ['C', 'RP2350', 'MPU6050', 'HX711', 'VGA', 'Wi-Fi', 'Onshape'],
     image: {
-      src: '/images/projects/pico-angry-birds.svg',
-      alt: 'Pico Angry Birds game and slingshot controller',
+      // Real photo — gameplay rendered by the board's software-generated VGA.
+      src: '/images/projects/pico/ab_screen.jpg',
+      alt: 'Pico Angry Birds gameplay on a VGA monitor',
     },
     team: true,
     teamNote: '2-person team',
@@ -148,6 +149,32 @@ export const projects: Project[] = [
       ],
       results: [
         'Gameplay at ~60 fps on software-generated 640×480 VGA with wireless controller input at 100 packets/s.',
+      ],
+      gallery: [
+        {
+          src: '/images/projects/pico/ab_system.jpg',
+          alt: 'Assembled system — breadboard, VGA link, and 3D-printed slingshot',
+        },
+        {
+          src: '/images/projects/pico/ab_board_top.jpg',
+          alt: 'Hand-soldered buzzer/driver board on the printed frame',
+        },
+        {
+          src: '/images/projects/pico/ab_cad.jpg',
+          alt: 'Onshape CAD model of the slingshot frame',
+        },
+        {
+          src: '/images/projects/pico/ab_slingshot.png',
+          alt: 'Slingshot assembly sketch — load cells, IMU, band anchors',
+        },
+        {
+          src: '/images/projects/pico/ab_wiring.jpg',
+          alt: 'Wiring diagrams for the handheld and buzzer boards',
+        },
+        {
+          src: '/images/projects/pico/ab_vga_wiring.jpg',
+          alt: 'VGA board wiring diagram — breadboard, VGA PCB, DAC',
+        },
       ],
     },
   },

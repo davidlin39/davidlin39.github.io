@@ -1,14 +1,19 @@
 """Generate placeholder artwork for the portfolio (run from repo root).
 
-Covers use the site palette: #F0EEE7 ground, #181818 line art, #B31B1B accent.
-Replace the generated files in public/images/ with real photos/screenshots.
+Software projects get screenshot-style mockups (app UI, terminal).
+Hardware projects get engineering-sheet art (schematics, die layouts,
+scope waveforms) with drawing title blocks.
+Replace files in public/images/ with real photos/screenshots.
 """
-import os
+import math, os
 
 INK = "#181818"
 BG = "#F0EEE7"
 ACCENT = "#B31B1B"
 MUTED = "#8A8578"
+GREEN = "#185C45"
+GREEN_LT = "#DDF2E3"
+APP_BG = "#F8FAF7"
 W, H = 1200, 900
 
 def svg(body, w=W, h=H, bg=BG):
@@ -18,155 +23,247 @@ def svg(body, w=W, h=H, bg=BG):
         f'<rect width="{w}" height="{h}" fill="{bg}"/>{body}</svg>'
     )
 
+def frame(w=W, h=H):
+    return f'<rect x="40" y="40" width="{w-80}" height="{h-80}" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="2"/>'
+
 def label(num, name, w=W):
     return (
-        f'<text x="64" y="110" font-size="30" letter-spacing="6" fill="{MUTED}">{num}</text>'
-        f'<text x="64" y="{H-64}" font-size="30" letter-spacing="6" fill="{INK}">{name}</text>'
-        f'<circle cx="{w-80}" cy="95" r="9" fill="{ACCENT}"/>'
+        f'<text x="64" y="104" font-size="28" letter-spacing="6" fill="{MUTED}">{num}</text>'
+        f'<text x="64" y="{H-62}" font-size="28" letter-spacing="6" fill="{INK}">{name}</text>'
+        f'<circle cx="{w-80}" cy="92" r="9" fill="{ACCENT}"/>'
     )
 
-def frame(w=W, h=H):
-    return f'<rect x="40" y="40" width="{w-80}" height="{h-80}" fill="none" stroke="{INK}" stroke-opacity="0.25" stroke-width="2"/>'
+def titleblock(dwg, name):
+    """Schematic title block, bottom-right."""
+    x, y, w_, h_ = W-40-340, H-40-96, 340, 96
+    return (
+        f'<rect x="{x}" y="{y}" width="{w_}" height="{h_}" fill="none" stroke="{INK}" stroke-width="2"/>'
+        f'<line x1="{x}" y1="{y+32}" x2="{x+w_}" y2="{y+32}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<line x1="{x}" y1="{y+64}" x2="{x+w_}" y2="{y+64}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<line x1="{x+96}" y1="{y}" x2="{x+96}" y2="{y+h_}" stroke="{INK}" stroke-width="1.5"/>'
+        f'<text x="{x+12}" y="{y+24}" font-size="17" letter-spacing="2" fill="{MUTED}">DWG</text>'
+        f'<text x="{x+108}" y="{y+24}" font-size="17" letter-spacing="2" fill="{INK}">{dwg}</text>'
+        f'<text x="{x+12}" y="{y+56}" font-size="17" letter-spacing="2" fill="{MUTED}">TITLE</text>'
+        f'<text x="{x+108}" y="{y+56}" font-size="17" letter-spacing="1" fill="{INK}">{name}</text>'
+        f'<text x="{x+12}" y="{y+88}" font-size="17" letter-spacing="2" fill="{MUTED}">REV</text>'
+        f'<text x="{x+108}" y="{y+88}" font-size="17" letter-spacing="2" fill="{INK}">A · SHEET 1/1</text>'
+    )
 
+# ── SOFTWARE: app screenshot mockup ──────────────────────────────────────────
 def fridge():
-    # phone outline + grocery list rows + check
-    b = frame() + label("01", "FRIDGE CHECK")
-    b += (f'<rect x="470" y="220" width="260" height="480" rx="28" fill="none" stroke="{INK}" stroke-width="4"/>'
-          f'<rect x="510" y="280" width="180" height="14" fill="{INK}" opacity="0.8"/>')
-    for i, w_ in enumerate((150, 120, 170, 100)):
-        y = 340 + i * 70
-        b += (f'<rect x="510" y="{y}" width="22" height="22" fill="none" stroke="{INK}" stroke-width="3"/>'
-              f'<rect x="548" y="{y+4}" width="{w_}" height="12" fill="{INK}" opacity="0.35"/>')
-    b += (f'<circle cx="600" cy="620" r="34" fill="{ACCENT}"/>'
-          f'<path d="M585 620 l12 12 l22 -24" stroke="{BG}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    b = frame()
+    # phone body
+    px, py, pw, ph = 460, 160, 280, 600
+    b += (f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="34" fill="{APP_BG}" stroke="{INK}" stroke-width="4"/>'
+          f'<rect x="{px+90}" y="{py+16}" width="100" height="16" rx="8" fill="{INK}" opacity="0.85"/>')
+    # status bar
+    b += (f'<text x="{px+28}" y="{py+58}" font-size="18" fill="{INK}">9:41</text>'
+          f'<circle cx="{px+206}" cy="{py+53}" r="4" fill="{INK}"/><rect x="{px+216}" y="{py+46}" width="26" height="13" rx="3" fill="none" stroke="{INK}" stroke-width="2"/><rect x="{px+219}" y="{py+49}" width="14" height="7" fill="{INK}"/>')
+    # app header (green)
+    b += (f'<rect x="{px+16}" y="{py+80}" width="{pw-32}" height="72" rx="14" fill="{GREEN}"/>'
+          f'<text x="{px+36}" y="{py+124}" font-size="26" font-family="Georgia,serif" fill="#fff">My Fridge</text>')
+    # inventory rows
+    items = [("EGGS","×12","26"),("MILK","×1","2D"),("TOFU","×2","5D"),("KALE","×1","")]
+    for i,(nm,qty,days) in enumerate(items):
+        y = py+176+i*76
+        b += (f'<rect x="{px+16}" y="{y}" width="{pw-32}" height="62" rx="12" fill="#fff" stroke="{INK}" stroke-opacity="0.15" stroke-width="1.5"/>'
+              f'<rect x="{px+30}" y="{y+13}" width="36" height="36" rx="9" fill="{GREEN_LT}"/>'
+              f'<text x="{px+80}" y="{y+38}" font-size="19" letter-spacing="1" fill="{INK}">{nm}</text>'
+              f'<text x="{px+pw-52}" y="{y+38}" font-size="18" text-anchor="end" fill="{MUTED}">{qty}</text>')
+        if days:
+            w_ = 18+len(days)*11
+            b += (f'<rect x="{px+80}" y="{y+42}" width="{w_}" height="18" rx="9" fill="{ACCENT}" opacity="0.12"/>'
+                  f'<text x="{px+80+w_/2}" y="{y+56}" font-size="12" text-anchor="middle" fill="{ACCENT}">{days} LEFT</text>')
+    # tab bar w/ raised scan button
+    ty = py+ph-92
+    b += f'<rect x="{px+16}" y="{ty}" width="{pw-32}" height="64" rx="18" fill="#fff" stroke="{INK}" stroke-opacity="0.15" stroke-width="1.5"/>'
+    for i in range(5):
+        x = px+16+ (i+0.5)*(pw-32)/5
+        if i==2:
+            b += (f'<circle cx="{x}" cy="{ty+18}" r="26" fill="{GREEN}"/>'
+                  f'<rect x="{x-9}" y="{ty+13}" width="18" height="10" rx="2" fill="none" stroke="#fff" stroke-width="2.5"/>'
+                  f'<circle cx="{x}" cy="{ty+18}" r="3.5" fill="#fff"/>')
+        else:
+            b += f'<circle cx="{x}" cy="{ty+32}" r="6" fill="{INK}" opacity="0.3"/>'
     return svg(b)
 
+# ── SOFTWARE: terminal screenshot mockup ─────────────────────────────────────
+def bench():
+    b = frame()
+    wx, wy, ww, wh = 250, 230, 700, 470
+    b += (f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="12" fill="#1B1A17"/>'
+          f'<rect x="{wx}" y="{wy}" width="{ww}" height="44" rx="12" fill="#2A2823"/>'
+          f'<rect x="{wx}" y="{wy+32}" width="{ww}" height="12" fill="#2A2823"/>')
+    for i,c in enumerate(("#B31B1B","#8A8578","#5f5b53")):
+        b += f'<circle cx="{wx+30+i*28}" cy="{wy+22}" r="7" fill="{c}"/>'
+    b += f'<text x="{wx+ww/2}" y="{wy+28}" font-size="17" text-anchor="middle" fill="{MUTED}" letter-spacing="3">riscv-bench — 80×24</text>'
+    lines = [
+        ("$ ./run_benchmarks --cores 4", "#F0EEE7"),
+        ("", None),
+        ("KERNEL        THR   CYCLES      SPEEDUP", "#8A8578"),
+        ("matmul         1   19,204,088   1.00x", "#F0EEE7"),
+        ("matmul         4    5,311,742   3.62x", "#F0EEE7"),
+        ("strstr         1    8,116,540   1.00x", "#F0EEE7"),
+        ("strstr         4    2,402,118   3.38x", "#F0EEE7"),
+        ("rsort          1   14,900,221   1.00x", "#F0EEE7"),
+        ("rsort          4    4,774,309   3.12x", "#F0EEE7"),
+        ("", None),
+        ("$ ", "#F0EEE7"),
+    ]
+    for i,(t,col) in enumerate(lines):
+        y = wy+92+i*36
+        if t:
+            b += f'<text x="{wx+34}" y="{y}" font-size="19" fill="{col}" letter-spacing="1">{t}</text>'
+        if t.startswith("matmul         4"):
+            b += f'<rect x="{wx+470}" y="{y-16}" width="150" height="16" fill="{ACCENT}" opacity="0.85"/>'
+        elif t.startswith("strstr         4"):
+            b += f'<rect x="{wx+470}" y="{y-16}" width="126" height="16" fill="{ACCENT}" opacity="0.65"/>'
+        elif t.startswith("rsort          4"):
+            b += f'<rect x="{wx+470}" y="{y-16}" width="112" height="16" fill="{ACCENT}" opacity="0.5"/>'
+    b += f'<rect x="{wx+34}" y="{wy+92+10*36-16}" width="12" height="20" fill="{ACCENT}"/>'
+    b += label("", "MT BENCHMARKS")
+    return svg(b)
+
+# ── HARDWARE: die/floorplan ──────────────────────────────────────────────────
 def vla():
-    # NPU tile array + dataflow arrows
-    b = frame() + label("02", "VLA → NPU")
-    x0, y0, s, g = 400, 240, 90, 26
+    b = frame()
+    x0, y0, s, g = 330, 200, 120, 30
+    names = [["SHIM","AIE","AIE","SHIM"],["AIE","MEM","AIE","AIE"],["AIE","AIE","MEM","AIE"]]
     for r in range(3):
         for c in range(4):
-            fill = ACCENT if (r, c) in ((0, 3), (1, 1)) else "none"
-            b += f'<rect x="{x0+c*(s+g)}" y="{y0+r*(s+g)}" width="{s}" height="{s}" fill="{fill}" stroke="{INK}" stroke-width="3"/>'
+            x,y = x0+c*(s+g), y0+r*(s+g)
+            hot = names[r][c] in ("MEM","SHIM")
+            b += (f'<rect x="{x}" y="{y}" width="{s}" height="{s}" fill="{ACCENT if names[r][c]=="SHIM" else "none"}" fill-opacity="{0.85 if names[r][c]=="SHIM" else 0}" stroke="{INK}" stroke-width="3"/>'
+                  f'<text x="{x+s/2}" y="{y+s/2+8}" font-size="22" text-anchor="middle" letter-spacing="3" fill="{"#F0EEE7" if names[r][c]=="SHIM" else INK}">{names[r][c]}</text>')
             if c < 3:
-                y = y0 + r*(s+g) + s/2
-                b += f'<line x1="{x0+c*(s+g)+s}" y1="{y}" x2="{x0+(c+1)*(s+g)}" y2="{y}" stroke="{INK}" stroke-width="2.5" opacity="0.6"/>'
-    for y, w_ in ((600, 400), (660, 300), (720, 350)):
-        b += f'<line x1="400" y1="{y}" x2="{400+w_}" y2="{y}" stroke="{INK}" stroke-width="3" opacity="0.35"/>'
+                yy = y+s/2
+                b += f'<line x1="{x+s}" y1="{yy}" x2="{x+s+g}" y2="{yy}" stroke="{INK}" stroke-width="2.5" opacity="0.55"/><circle cx="{x+s+g/2}" cy="{yy}" r="4" fill="{INK}" opacity="0.55"/>'
+    # pin stubs
+    for i in range(8):
+        x = x0+20+i*62
+        b += f'<line x1="{x}" y1="{y0-34}" x2="{x}" y2="{y0}" stroke="{INK}" stroke-width="3" opacity="0.5"/>'
+    b += f'<text x="{x0}" y="{y0+3*(s+g)+54}" font-size="20" letter-spacing="5" fill="{MUTED}">PHOENIX AIE ARRAY · BF16 KERNELS</text>'
+    b += titleblock("DL-02","VLA-NPU")
     return svg(b)
 
-def pico():
-    # slingshot + trajectory + blocks
-    b = frame() + label("03", "PICO ANGRY BIRDS")
-    b += (f'<path d="M300 700 L300 520 M300 520 Q280 460 240 430 M300 520 Q320 460 360 430" '
-          f'stroke="{INK}" stroke-width="10" fill="none" stroke-linecap="round"/>'
-          f'<line x1="240" y1="430" x2="330" y2="480" stroke="{ACCENT}" stroke-width="6"/>'
-          f'<line x1="360" y1="430" x2="330" y2="480" stroke="{ACCENT}" stroke-width="6"/>'
-          f'<circle cx="330" cy="480" r="26" fill="{ACCENT}"/>'
-          f'<path d="M356 470 Q600 240 830 560" stroke="{INK}" stroke-width="4" fill="none" stroke-dasharray="4 14" stroke-linecap="round"/>')
-    for i, hgt in enumerate((140, 200, 120)):
-        x = 800 + i * 80
-        b += f'<rect x="{x}" y="{700-hgt}" width="60" height="{hgt}" fill="none" stroke="{INK}" stroke-width="4"/>'
-    b += f'<circle cx="1010" cy="560" r="30" fill="none" stroke="{INK}" stroke-width="4"/>'
-    return svg(b)
-
+# ── HARDWARE: SoC block diagram ──────────────────────────────────────────────
 def riscv_mc():
-    # 4 cores + interconnect
-    b = frame() + label("04", "RISC-V MULTICORE")
-    for r in range(2):
-        for c in range(2):
-            x, y = 420 + c * 240, 270 + r * 200
-            b += (f'<rect x="{x}" y="{y}" width="160" height="130" fill="none" stroke="{INK}" stroke-width="4"/>'
-                  f'<text x="{x+80}" y="{y+78}" font-size="30" text-anchor="middle" letter-spacing="4" fill="{INK}">CORE {r*2+c}</text>')
-    b += (f'<line x1="500" y1="400" x2="500" y2="470" stroke="{ACCENT}" stroke-width="4"/>'
-          f'<line x1="740" y1="400" x2="740" y2="470" stroke="{ACCENT}" stroke-width="4"/>'
-          f'<line x1="500" y1="335" x2="740" y2="335" stroke="{INK}" stroke-width="3" opacity="0.6"/>'
-          f'<line x1="500" y1="535" x2="740" y2="535" stroke="{INK}" stroke-width="3" opacity="0.6"/>'
-          f'<rect x="430" y="470" width="380" height="64" fill="none" stroke="{ACCENT}" stroke-width="4"/>'
-          f'<text x="620" y="512" font-size="24" text-anchor="middle" letter-spacing="4" fill="{ACCENT}">SHARED MEMORY</text>')
+    b = frame()
+    y0 = 250
+    for i in range(4):
+        x = 260 + i*180
+        b += (f'<rect x="{x}" y="{y0}" width="130" height="80" fill="none" stroke="{INK}" stroke-width="3.5"/>'
+              f'<text x="{x+65}" y="{y0+50}" font-size="21" text-anchor="middle" letter-spacing="3" fill="{INK}">CORE {i}</text>'
+              f'<rect x="{x}" y="{y0+118}" width="130" height="52" fill="none" stroke="{INK}" stroke-width="2.5" opacity="0.75"/>'
+              f'<text x="{x+65}" y="{y0+152}" font-size="17" text-anchor="middle" letter-spacing="2" fill="{MUTED}">I$ / D$</text>'
+              f'<line x1="{x+65}" y1="{y0+170}" x2="{x+65}" y2="{y0+230}" stroke="{INK}" stroke-width="2.5" opacity="0.6"/>'
+              f'<circle cx="{x+65}" cy="{y0+230}" r="5" fill="{INK}"/>')
+    b += (f'<rect x="240" y="{y0+230}" width="770" height="54" fill="none" stroke="{ACCENT}" stroke-width="4"/>'
+          f'<text x="625" y="{y0+266}" font-size="20" text-anchor="middle" letter-spacing="5" fill="{ACCENT}">INTERCONNECT</text>'
+          f'<line x1="625" y1="{y0+284}" x2="625" y2="{y0+344}" stroke="{INK}" stroke-width="2.5" opacity="0.6"/>'
+          f'<rect x="475" y="{y0+344}" width="300" height="70" fill="none" stroke="{INK}" stroke-width="3.5"/>'
+          f'<text x="625" y="{y0+388}" font-size="21" text-anchor="middle" letter-spacing="4" fill="{INK}">MEM</text>')
+    b += titleblock("DL-04","RV32 MULTICORE")
     return svg(b)
 
+# ── HARDWARE: schematic sheet ────────────────────────────────────────────────
 def cmos():
-    # differential pair abstraction + output waveform
-    import math
-    b = frame() + label("05", "CLASS AB DRIVER")
-    b += (f'<line x1="420" y1="420" x2="560" y2="420" stroke="{INK}" stroke-width="4"/>'
-          f'<line x1="560" y1="350" x2="560" y2="490" stroke="{INK}" stroke-width="4"/>'
-          f'<line x1="560" y1="380" x2="640" y2="340" stroke="{INK}" stroke-width="4"/>'
-          f'<line x1="560" y1="460" x2="640" y2="500" stroke="{INK}" stroke-width="4"/>'
-          f'<path d="M660 330 l24 20 l-24 20 z" fill="{ACCENT}"/>'
-          f'<circle cx="740" cy="420" r="70" fill="none" stroke="{INK}" stroke-width="4"/>'
-          f'<text x="740" y="432" font-size="34" text-anchor="middle" fill="{INK}">AB</text>')
-    pts = " ".join(f"{330+i*9},{640-60*math.sin(i/14)}" for i in range(90))
-    b += f'<polyline points="{pts}" fill="none" stroke="{ACCENT}" stroke-width="4"/>'
-    b += f'<line x1="330" y1="640" x2="1140" y2="640" stroke="{INK}" stroke-width="2.5" opacity="0.4"/>'
+    b = frame()
+    def mosfet(x, y, kind):
+        # simplified MOS symbol: gate line | channel | leads
+        g = (f'<line x1="{x-40}" y1="{y}" x2="{x-10}" y2="{y}" stroke="{INK}" stroke-width="3"/>'
+             f'<line x1="{x-10}" y1="{y-26}" x2="{x-10}" y2="{y+26}" stroke="{INK}" stroke-width="3"/>'
+             f'<line x1="{x}" y1="{y-30}" x2="{x}" y2="{y-10}" stroke="{INK}" stroke-width="3.5"/>'
+             f'<line x1="{x}" y1="{y-10}" x2="{x}" y2="{y+10}" stroke="{INK}" stroke-width="3.5" stroke-dasharray="0"/>'
+             f'<line x1="{x}" y1="{y+10}" x2="{x}" y2="{y+30}" stroke="{INK}" stroke-width="3.5"/>'
+             f'<line x1="{x}" y1="{y-30}" x2="{x+36}" y2="{y-30}" stroke="{INK}" stroke-width="3"/>'
+             f'<line x1="{x}" y1="{y+30}" x2="{x+36}" y2="{y+30}" stroke="{INK}" stroke-width="3"/>'
+             f'<line x1="{x+36}" y1="{y-30}" x2="{x+36}" y2="{y-56}" stroke="{INK}" stroke-width="3"/>'
+             f'<line x1="{x+36}" y1="{y+30}" x2="{x+36}" y2="{y+56}" stroke="{INK}" stroke-width="3"/>')
+        if kind == "n":
+            g += f'<path d="M{x+6} {y-7} L{x+6} {y+7} L{x-2} {y} Z" fill="{INK}"/>'
+        else:
+            g += f'<circle cx="{x+4}" cy="{y}" r="4" fill="none" stroke="{INK}" stroke-width="2.5"/>'
+        return g
+    def gnd(x,y):
+        return (f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y+12}" stroke="{INK}" stroke-width="3"/>'
+                f'<line x1="{x-16}" y1="{y+12}" x2="{x+16}" y2="{y+12}" stroke="{INK}" stroke-width="3"/>'
+                f'<line x1="{x-10}" y1="{y+19}" x2="{x+10}" y2="{y+19}" stroke="{INK}" stroke-width="3"/>'
+                f'<line x1="{x-4}" y1="{y+26}" x2="{x+4}" y2="{y+26}" stroke="{INK}" stroke-width="3"/>')
+    cx = 560
+    # VDD rail
+    b += (f'<line x1="300" y1="170" x2="820" y2="170" stroke="{INK}" stroke-width="3"/>'
+          f'<text x="300" y="156" font-size="19" letter-spacing="3" fill="{MUTED}">VDD</text>')
+    # PMOS top, NMOS bottom stacked → class AB output
+    b += mosfet(cx, 320, "p") + mosfet(cx, 470, "n")
+    b += (f'<line x1="{cx+36}" y1="264" x2="{cx+36}" y2="170" stroke="{INK}" stroke-width="3"/>'
+          f'<circle cx="{cx+36}" cy="170" r="5" fill="{INK}"/>'
+          f'<line x1="{cx+36}" y1="350" x2="{cx+36}" y2="414" stroke="{INK}" stroke-width="3"/>'
+          f'<line x1="{cx+36}" y1="500" x2="{cx+36}" y2="590" stroke="{INK}" stroke-width="3"/>')
+    b += gnd(cx+36, 590)
+    # output node
+    b += (f'<circle cx="{cx+36}" cy="414" r="5" fill="{ACCENT}"/>'
+          f'<line x1="{cx+36}" y1="414" x2="700" y2="414" stroke="{INK}" stroke-width="3"/>'
+          f'<path d="M700 414 l-16 -8 v16 Z" fill="{INK}"/>'
+          f'<text x="712" y="408" font-size="20" letter-spacing="3" fill="{ACCENT}">VOUT</text>')
+    # bias diodes between gates
+    b += (f'<line x1="{cx-80}" y1="320" x2="{cx-80}" y2="470" stroke="{INK}" stroke-width="2.5" opacity="0.7"/>'
+          f'<path d="M{cx-88} 362 h16 l-8 18 Z" fill="none" stroke="{INK}" stroke-width="2.5"/>'
+          f'<line x1="{cx-88}" y1="380" x2="{cx-72}" y2="380" stroke="{INK}" stroke-width="2.5"/>'
+          f'<path d="M{cx-88} 420 h16 l-8 18 Z" fill="none" stroke="{INK}" stroke-width="2.5"/>'
+          f'<line x1="{cx-88}" y1="438" x2="{cx-72}" y2="438" stroke="{INK}" stroke-width="2.5"/>'
+          f'<text x="{cx-160}" y="400" font-size="18" letter-spacing="2" fill="{MUTED}">BIAS</text>')
+    # input
+    b += (f'<line x1="330" y1="395" x2="{cx-80}" y2="395" stroke="{INK}" stroke-width="3"/>'
+          f'<circle cx="330" cy="395" r="5" fill="{INK}"/>'
+          f'<text x="300" y="382" font-size="19" letter-spacing="3" fill="{MUTED}">IN</text>')
+    # speaker load
+    b += (f'<rect x="740" y="392" width="14" height="44" fill="none" stroke="{INK}" stroke-width="2.5"/>'
+          f'<path d="M754 392 L800 372 L800 456 L754 436 Z" fill="none" stroke="{INK}" stroke-width="2.5"/>'
+          f'<path d="M806 396 q14 18 0 36" stroke="{ACCENT}" stroke-width="3" fill="none"/>'
+          f'<path d="M816 386 q22 28 0 56" stroke="{ACCENT}" stroke-width="3" fill="none" opacity="0.5"/>'
+          f'<line x1="730" y1="414" x2="740" y2="414" stroke="{INK}" stroke-width="3"/>')
+    b += titleblock("DL-05","CLASS AB OUT")
     return svg(b)
 
-def bench():
-    # parallel thread lanes with staggered work segments
-    b = frame() + label("06", "MT BENCHMARKS")
-    for r in range(4):
-        y = 300 + r * 90
-        b += f'<line x1="200" y1="{y}" x2="1000" y2="{y}" stroke="{INK}" stroke-width="2.5" opacity="0.3"/>'
-        x = 200 + (r % 3) * 60
-        while x < 980:
-            seg = 90 + ((r * 37 + x) % 80)
-            seg = min(seg, 1000 - x)
-            col = ACCENT if (r + x // 100) % 4 == 0 else INK
-            b += f'<rect x="{x}" y="{y-16}" width="{seg}" height="32" fill="{col}" opacity="{0.9 if col==ACCENT else 0.75}"/>'
-            x += seg + 46
-    b += (f'<line x1="200" y1="250" x2="200" y2="680" stroke="{INK}" stroke-width="3"/>'
-          f'<line x1="1000" y1="250" x2="1000" y2="680" stroke="{INK}" stroke-width="3"/>')
-    return svg(b)
-
+# ── HARDWARE: oscilloscope waveform ──────────────────────────────────────────
 def heli():
-    # pivot arm + rotor + step-response curve
-    import math
-    b = frame() + label("07", "PID HELICOPTER")
-    b += (f'<line x1="350" y1="700" x2="350" y2="400" stroke="{INK}" stroke-width="6"/>'
-          f'<circle cx="350" cy="400" r="14" fill="{INK}"/>'
-          f'<line x1="350" y1="400" x2="880" y2="330" stroke="{INK}" stroke-width="8"/>'
-          f'<ellipse cx="880" cy="316" rx="120" ry="16" fill="none" stroke="{ACCENT}" stroke-width="5"/>'
-          f'<path d="M350 700 L950 700" stroke="{INK}" stroke-width="4"/>'
-          f'<path d="M350 700 L300 760 M350 700 L400 760" stroke="{INK}" stroke-width="4"/>')
-    pts = " ".join(f"{520+i*7},{700-140*(1-math.exp(-i/16)*math.cos(i/9))}" for i in range(60))
-    b += f'<polyline points="{pts}" fill="none" stroke="{ACCENT}" stroke-width="4" opacity="0.85"/>'
+    b = frame()
+    sx, sy, sw, sh = 220, 200, 760, 470
+    b += f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="#1B1A17" rx="10"/>'
+    for i in range(1,10):
+        x = sx+i*sw/10
+        w_ = 2 if i==5 else 1
+        b += f'<line x1="{x}" y1="{sy}" x2="{x}" y2="{sy+sh}" stroke="#3A382F" stroke-width="{w_}"/>'
+    for i in range(1,6):
+        y = sy+i*sh/6
+        w_ = 2 if i==3 else 1
+        b += f'<line x1="{sx}" y1="{y}" x2="{sx+sw}" y2="{y}" stroke="#3A382F" stroke-width="{w_}"/>'
+    # setpoint step
+    sp = sy+sh*0.28
+    b += (f'<polyline points="{sx+60},{sy+sh*0.75} {sx+220},{sy+sh*0.75} {sx+220},{sp} {sx+sw-40},{sp}" '
+          f'fill="none" stroke="#8A8578" stroke-width="3" stroke-dasharray="10 8"/>')
+    # PID response: underdamped rise w/ overshoot → settle
+    pts=[]
+    for i in range(430):
+        t=i/430
+        v = 0.75 - 0.47*(1-math.exp(-t*7)*math.cos(t*22))
+        pts.append(f"{sx+60+t*(sw-100)},{sy+sh*v}")
+    b += f'<polyline points="{" ".join(pts)}" fill="none" stroke="{ACCENT}" stroke-width="3.5"/>'
+    b += (f'<text x="{sx+24}" y="{sy+sh*0.75+22}" font-size="17" letter-spacing="2" fill="#8A8578">PV</text>'
+          f'<text x="{sx+24}" y="{sp+22}" font-size="17" letter-spacing="2" fill="#8A8578">SP</text>'
+          f'<text x="{sx+24}" y="{sy+sh+40}" font-size="16" letter-spacing="2" fill="{MUTED}">CH1 · STEP RESPONSE · θ(t)</text>')
+    b += titleblock("DL-07","PID HELI")
     return svg(b)
 
-def portrait():
-    w, h = 800, 1000
-    b = (f'<rect x="24" y="24" width="{w-48}" height="{h-48}" fill="none" stroke="{INK}" stroke-width="3"/>'
-         f'<rect x="44" y="44" width="{w-88}" height="{h-88}" fill="none" stroke="{INK}" stroke-opacity="0.3" stroke-width="2"/>'
-         f'<circle cx="400" cy="400" r="190" fill="{ACCENT}" opacity="0.08"/>'
-         f'<text x="400" y="480" font-family="Georgia, serif" font-size="280" text-anchor="middle" fill="{INK}">DL</text>'
-         f'<circle cx="560" cy="520" r="14" fill="{ACCENT}"/>'
-         f'<text x="400" y="800" font-size="26" letter-spacing="8" text-anchor="middle" fill="{MUTED}">PORTRAIT</text>')
-    return svg(b, w, h)
-
-def favicon():
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-        f'<rect width="64" height="64" rx="10" fill="{INK}"/>'
-        f'<text x="30" y="47" font-family="Georgia, serif" font-size="44" text-anchor="middle" fill="{BG}">D</text>'
-        f'<circle cx="47" cy="44" r="5" fill="{ACCENT}"/>'
-        '</svg>'
-    )
-
-out = "public/images"
-os.makedirs(f"{out}/projects", exist_ok=True)
 files = {
-    f"{out}/portrait.svg": portrait(),
-    "public/favicon.svg": favicon(),
-    f"{out}/projects/fridge-check.svg": fridge(),
-    f"{out}/projects/vla-to-npu.svg": vla(),
-    f"{out}/projects/pico-angry-birds.svg": pico(),
-    f"{out}/projects/riscv-multicore.svg": riscv_mc(),
-    f"{out}/projects/cmos-audio-driver.svg": cmos(),
-    f"{out}/projects/riscv-benchmarks.svg": bench(),
-    f"{out}/projects/pid-helicopter.svg": heli(),
+    f"public/images/projects/fridge-check.svg": fridge(),
+    f"public/images/projects/vla-to-npu.svg": vla(),
+    f"public/images/projects/riscv-multicore.svg": riscv_mc(),
+    f"public/images/projects/cmos-audio-driver.svg": cmos(),
+    f"public/images/projects/riscv-benchmarks.svg": bench(),
+    f"public/images/projects/pid-helicopter.svg": heli(),
 }
 for path, content in files.items():
-    with open(path, "w") as f:
-        f.write(content)
+    open(path,"w").write(content)
     print("wrote", path)

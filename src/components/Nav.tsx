@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { profile } from '../data/profile';
 import { visibleExperience } from '../data/experience';
 import { useHomeNav } from '../hooks/useHashRoute';
+import { useScrollSpy } from '../hooks/useScrollSpy';
 import { useTheme } from '../hooks/useTheme';
 
 interface NavProps {
@@ -16,11 +17,16 @@ export function Nav({ onHome }: NavProps) {
   const goTo = useHomeNav();
   const [open, setOpen] = useState(false);
 
-  const items: { label: string; target: string; show: boolean }[] = [
-    { label: 'About', target: 'about', show: true },
-    { label: 'Experience', target: 'experience', show: visibleExperience.length > 0 },
-    { label: 'Projects', target: 'projects', show: true },
-  ];
+  const items: { label: string; target: string; show: boolean }[] = useMemo(
+    () => [
+      { label: 'About', target: 'about', show: true },
+      { label: 'Experience', target: 'experience', show: visibleExperience.length > 0 },
+      { label: 'Projects', target: 'projects', show: true },
+    ],
+    [],
+  );
+  const spyIds = useMemo(() => items.filter((i) => i.show).map((i) => i.target), [items]);
+  const active = useScrollSpy(spyIds);
 
   const handleSection = (id: string) => {
     setOpen(false);
@@ -54,8 +60,16 @@ export function Nav({ onHome }: NavProps) {
                   e.preventDefault();
                   handleSection(i.target);
                 }}
-                className="font-mono text-xs uppercase tracking-[0.2em] text-muted transition-colors hover:text-fg"
+                className={`relative font-mono text-xs uppercase tracking-[0.2em] transition-colors hover:text-fg ${
+                  onHome && active === i.target ? 'text-fg' : 'text-muted'
+                }`}
               >
+                {onHome && active === i.target && (
+                  <motion.span
+                    layoutId="nav-dot"
+                    className="absolute -left-3.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-accent"
+                  />
+                )}
                 {i.label}
               </a>
             ))}

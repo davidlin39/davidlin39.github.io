@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { FigureFrame } from '../components/FigureFrame';
 import { Tag } from '../components/Tag';
 import { projects, type Project } from '../data/projects';
 import { useHomeNav } from '../hooks/useHashRoute';
@@ -128,13 +129,15 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, delay: 0.12, ease }}
-        className="mt-12 overflow-hidden border border-line bg-subtle"
+        className="mt-12"
       >
-        <img
-          src={project.image.src}
-          alt={project.image.alt}
-          className="aspect-[16/9] w-full object-cover"
-        />
+        <FigureFrame>
+          <img
+            src={project.image.src}
+            alt={project.image.alt}
+            className="aspect-[16/9] w-full object-cover"
+          />
+        </FigureFrame>
       </motion.div>
 
       <div className="mt-10">
