@@ -68,23 +68,17 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', href: 'https://github.com/davidlin39/Fridge-Check' }],
     caseStudy: {
       overview:
-        'Fridge Check is a grocery assistant built as an Expo + React Native app (TypeScript, Expo Router) backed by a FastAPI service, Supabase Postgres/Auth, and the OpenAI API. It recognizes ingredients from fridge photos, tracks inventory and expiry, plans meals, and produces consolidated, personalized shopping lists.',
+        'An Expo + React Native grocery assistant backed by FastAPI, Supabase, and the OpenAI API. Scans fridge photos and recipes, tracks inventory and expiry, and generates personalized shopping lists.',
       problem:
-        'Shopping lists go stale the moment they\'re written: they don\'t know what\'s already in the fridge, what you buy every week, or what a recipe actually needs. Fridge Check treats the list as the output of a pipeline — inventory in, habits learned, meals planned, list generated — instead of a hand-maintained note.',
+        'Static shopping lists ignore what is already in the fridge, recurring staples, and meal-plan requirements. Fridge Check turns the list into an automated output of inventory, habits, and planned meals.',
       architecture: [
-        'The app is a five-tab Expo app (Home, My Fridge, Scan, Meals, Shopping List). All domain logic lives in pure, unit-tested TypeScript modules so it can sit behind an API without changing the UI.',
-        'The FastAPI backend owns all secrets. /api/scan/fridge and /api/scan/recipe call the OpenAI Responses API with strict JSON-schema structured outputs; Pillow validates uploads, and images are never stored or logged. Supabase provides Postgres persistence with row-level security and email/password auth.',
-        'Personalization is deterministic and local — no model calls. A "staple score" blends scan frequency, purchase-batch frequency, and exponential recency decay, with missing signals reweighted rather than zeroed. Restock predictions use an EWMA consumption rate with a purchase-cadence fallback and attach a qualitative confidence plus a human-readable explanation.',
-        'Meal planning aggregates recipe requirements, subtracts inventory exactly once, merges personalized restocks, and regenerates the shopping list idempotently so manual items are never lost.',
-      ],
-      challenges: [
-        'Keeping multi-word ingredient identities distinct during normalization ("almond milk" ≠ "milk", "chicken breast" ≠ "ground chicken") while still merging trivial variants.',
-        'Unit conversion is family-scoped — mass↔grams, volume↔ml, count↔each — and anything unprovable surfaces as "Confirm" rather than a silent guess.',
-        'Never treating an unobserved day or an out-of-frame item as confirmed consumption — correctness mattered more than coverage.',
+        'Five-tab Expo app (Home, My Fridge, Scan, Meals, Shopping List) with pure, unit-tested TypeScript domain modules decoupled from the UI.',
+        'FastAPI backend handles secrets and image scanning (/api/scan/fridge, /api/scan/recipe) via OpenAI structured JSON outputs without storing uploads; Supabase provides Postgres with row-level security and auth.',
+        'Local deterministic personalization blends scan frequency, purchase cadence, and recency decay into staple scores and EWMA restock predictions; meal planning subtracts inventory once and updates lists idempotently.',
       ],
       results: [
-        'Production-quality mobile frontend running in Expo Go with AsyncStorage persistence, live camera scanning, and editable AI detections.',
-        'Backend scan endpoints live with schema-validated model responses and a mocked pytest suite; Supabase auth and cloud persistence wired up.',
+        'Working Expo Go mobile app with live camera scanning, editable AI detections, and AsyncStorage persistence.',
+        'Live FastAPI scan endpoints with schema-validated outputs, mocked pytest coverage, and Supabase cloud sync.',
       ],
     },
   },
@@ -92,7 +86,7 @@ export const projects: Project[] = [
     slug: 'vla-to-npu',
     title: 'VLA to NPU',
     description:
-      'End-to-end deployment of the 450M-parameter SmolVLA model on an AMD Ryzen AI XDNA1 NPU using Allo and hand-written bf16 AIE kernels — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
+      'End-to-end deployment of the 450M-parameter SmolVLA model on an AMD Ryzen AI XDNA1 NPU — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
     categories: ['software', 'hardware'],
     tags: ['Python', 'C++', 'MLIR', 'AMD XDNA NPU', 'Allo', 'SmolVLA'],
     image: {
@@ -108,31 +102,24 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'VLA-to-NPU is an end-to-end deployment of SmolVLA (450M parameters) on an AMD Ryzen 9 7940HS XDNA1 NPU using Allo (a Python-embedded MLIR dataflow accelerator DSL) and custom C++ AI Engine kernels. Built for and awarded 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in FCCM 2026), it delivers a numerically verified bf16 inference pipeline that completes the PushT robotic manipulation benchmark.',
+        'End-to-end deployment of SmolVLA (450M parameters) on an AMD Ryzen 9 7940HS XDNA1 NPU using Allo (an MLIR dataflow accelerator DSL) and custom C++ AI Engine kernels. Won 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in FCCM 2026).',
       problem:
-        'Vision-Language-Action (VLA) models unify perception, language understanding, and low-level robot control, but real-time inference (10–100 Hz) currently relies on power-hungry GPUs that are impractical for battery-powered mobile robots. Spatial dataflow NPUs like AMD\'s XDNA1 (a 4×5 grid of AI Engine tiles delivering TOPS-class matrix throughput at single-digit watts) are a compelling edge target, yet deploying a full three-module VLA stack means fitting dynamic transformer shapes into 64 KB local tile memories, vectorizing transcendental kernels without hardware support, and eliminating host dispatch overhead.',
+        'Real-time VLA inference (10–100 Hz) typically relies on power-hungry GPUs unsuitable for battery-powered robots. AMD\'s XDNA1 NPU offers TOPS-class throughput at single-digit watts, but mapping a full VLA stack requires custom bf16 kernels, dynamic GEMM tiling within 64 KB local tile memories, and low-overhead host orchestration.',
       architecture: [
-        'Workload characterization: SmolVLA combines a 93M-parameter SigLIP ViT vision encoder (12 layers with Pixel Shuffle compression), a 250M-parameter SmolLM-2 text encoder (RMSNorm, GQA with RoPE, SwiGLU), and a 100M-parameter flow-matching action expert with early cross-attention. Analytical roofline modeling and PyTorch CPU profiling showed GEMM accounts for 66% of inference time and is strongly compute-bound (140–192 FLOPs/Byte in the vision encoder; 20 FLOPs/Byte in the action expert), while normalization, activations, and softmax are memory-bound (OI ≤ 2), guiding our NPU mapping priorities.',
-        'Spatial GEMM & dynamic tiling: Matrix multiplications map onto a logical Pk × Pm × Pn tile grid with spatial parallelism across Pm × Pn AIE tiles and sequential temporal K-reduction so FP32 partial sums stay on-chip while BF16 input sub-tiles fit in 64 KB local memory. Because SmolVLA spans wide, irregular shapes (M = 1–1024, K = 32–3072, N = 32–2560), we paired an offline profiling database of power-of-two shapes with an LLM-assisted tiling agent (guided by the database, an analytic cost model, and AIE architecture insights) that proposes, benchmarks, and caches optimal (m, n, k) tilings for unseen shapes.',
-        'Vectorized AIE kernels: Single-tile compute kernels are written in C++ using AMD\'s AIE API (aie::vector intrinsics) and lowered to the tile array via Allo\'s Mapping, Layout, and Streaming abstractions. We implemented Conv2d, GEMM, LayerNorm, RMSNorm, GeLU, SiLU, Softmax, and RoPE sin/cos — replacing lookup tables with vectorized polynomial approximations (vectorization factors 16–32) and verifying every kernel against PyTorch CPU within L∞ ≤ 10⁻³ for bf16.',
-        'End-to-end runtime & optimization: All major transformer blocks execute on XDNA1 AIE tiles with CPU fallback for the flow-matching action head. Three cumulative optimizations closed the initial dispatch bottleneck: kernel fusion (two-phase im2col + GEMM preprocessing, batched Pixel-Shuffle + GEMM connector, fused RoPE), increased parallel AIE tile utilization on non-GEMM kernels (e.g., scaling Softmax from 4 to 16 tiles), and stitching Allo\'s per-kernel host files into unified stage-level C++ binaries that acquire and reuse a single XRT context.',
+        'Profiling & GEMM tiling: Roofline and PyTorch CPU profiling showed GEMM takes 66% of runtime (140–192 FLOPs/Byte in the SigLIP ViT vision encoder). GEMMs map spatially across AIE tiles with on-chip temporal K-reduction; an offline profiling DB paired with an LLM-assisted tiling agent selects tilings across SmolVLA\'s wide shape space (M = 1–1024, K = 32–3072, N = 32–2560).',
+        'Vectorized AIE kernels: Implemented Conv2d, GEMM, LayerNorm, RMSNorm, GeLU, SiLU, Softmax, and RoPE sin/cos in C++ (aie::vector intrinsics) lowered via Allo. Replaced lookup tables with 16×–32× vectorized polynomial approximations, verified against PyTorch CPU within L∞ ≤ 10⁻³.',
+        'Pipeline optimization: All major transformer blocks run on XDNA1 AIE tiles (CPU fallback for the action head). Kernel fusion (im2col + GEMM, Pixel-Shuffle + GEMM, fused RoPE), higher parallel tile utilization, and unified stage-level C++ hosts reusing a single XRT context eliminated per-dispatch overhead across 21,783 calls.',
       ],
       contributions: [
-        'Implemented the connector and preprocessing components, including the Pixel-Shuffle kernel, and diagnosed a precision issue in the connector.',
-        'Ported model components to bf16 and built the optimized unified-connector and preprocessing C++ binaries that eliminated per-dispatch XRT re-initialization overhead.',
-        'Built a CPU reference implementation for numerical correctness checking and added per-stage timing instrumentation across the end-to-end pipeline.',
-      ],
-      challenges: [
-        'Non-monotonic GEMM tiling: Optimal (m, n, k) configurations switch irregularly across SmolVLA\'s dynamic shape space under 64 KB local memory and AIE-ML sub-tile constraints, ruling out closed-form heuristics or exhaustive runtime search.',
-        'SIMD-unfriendly lookup tables: Scalar LUT implementations for GeLU, SiLU, sine, and cosine required data-dependent indirect memory accesses that AIE SIMD load units cannot parallelize; rewriting them as polynomial approximations unlocked 16×–32× vectorization.',
-        'XRT dispatch overhead: A single SmolVLA inference initially issued 21,783 standalone kernel dispatches (14,592 in preprocessing alone), each incurring ~28 ms of fixed overhead (~90% XRT device/XCLBIN/DMA re-initialization) — roughly 610 s of pure setup before kernel fusion and a unified C++ host.',
+        'Implemented the connector and preprocessing stages, including the Pixel-Shuffle kernel, and fixed a connector precision bug.',
+        'Ported model components to bf16 and built the unified connector and preprocessing C++ binaries that removed per-dispatch XRT re-initialization.',
+        'Built a CPU reference pipeline for numerical verification and added per-stage timing instrumentation.',
       ],
       results: [
-        'Awarded 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge and published in the IEEE FCCM 2026 proceedings.',
-        'Verified end-to-end functional correctness on the PushT robotic manipulation simulation, with the NPU-backed model generating accurate action sequences to complete the task.',
-        'Cut end-to-end NPU wall-clock latency 130× from 654 s down to 5 s across cumulative optimization stages (654 s → 104 s with kernel fusion → 59 s with increased tile utilization → 5 s with unified C++ host binaries: 0.16 s preprocessing, 3.5 s Vision Encoder, 0.18 s Connector, 1.59 s Joint Transformer).',
-        'Achieved 8–54× speedups over scalar LUT baselines on XDNA1 AIE element-wise and normalization kernels (GeLU ~54×, SiLU ~31×, Cosine ~23×, Sine ~21×, LayerNorm/RMSNorm ~12×, Softmax ~8×).',
-        'Evaluated on 50 held-out unseen GEMM shapes, the LLM-assisted tiling agent matched empirically optimal configurations 58–68% of the time with no search (3–13% penalty on misses, and 13–27% of mismatches outperforming the finite offline sweep).',
+        '2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in IEEE FCCM 2026); verified end-to-end on the PushT simulation task.',
+        '130× end-to-end NPU latency reduction from 654 s to 5 s (654 s → 104 s fused → 59 s tile utilization → 5 s unified C++ host).',
+        '8–54× speedups on vectorized AIE kernels over scalar LUT baselines (GeLU ~54×, SiLU ~31×, Cos ~23×, Sin ~21×, LN/RMSNorm ~12×, Softmax ~8×).',
+        'Dynamic GEMM tiling agent matched optimal configs on 58–68% of 50 held-out unseen shapes with no search (3–13% penalty on misses).',
       ],
     },
   },
@@ -155,17 +142,16 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'Pico de Gallo is a physical take on Angry Birds: pull a real slingshot, release, and watch the rooster fly on a VGA monitor. Two Pico 2 W (RP2350) boards share the work — one inside the slingshot reading force and tilt, the other running the game and drawing video — linked wirelessly over UDP.',
+        'A physical take on Angry Birds using two RP2350 (Pico 2 W) boards linked over Wi-Fi UDP: a slingshot controller measuring pull force and tilt, and a console board running custom physics and 640×480 VGA output.',
       problem:
-        'The goal was a game you feel in your hands: aim by tilting the slingshot, control power by actually pulling it, get haptic feedback on release. That meant marrying analog sensing and wireless input to a hand-rolled physics engine and a software-generated VGA signal — all within hard real-time budgets on a microcontroller.',
+        'Deliver a tactile slingshot game — tilt to aim, pull for power, haptics on release — by combining analog sensing, wireless telemetry, rigid-body physics, and software-generated VGA within tight microcontroller real-time budgets.',
       architecture: [
-        'Handheld board: one core polls an MPU6050 IMU (~1 kHz, complementary filter for tilt) and two HX711 load-cell ADCs; the other core streams readings to the VGA board at 100 packets/s over UDP and drives PWM vibration patterns. Release detection uses the drop from a recent pull peak — slow releases fizzle.',
-        'VGA board: core 0 runs the game logic, input, and rendering cooperatively under protothreads; core 1 runs rigid-body physics — contact detection, bounce/friction/spin resolution, 8 substeps with 4 contact passes — on a semaphore handoff. The renderer draws from a snapshot while physics mutates the live world.',
-        'Video is generated in software: DMA feeds pixel bytes to PIO state machines that drive hsync/vsync/RGB timing for 640×480, 16-color VGA with double buffering and a cached background. Audio is synthesized and streamed over SPI to an MCP4822 DAC.',
-        'The same UF2 firmware runs both boards — grounding one GPIO selects the handheld-vs-VGA role at boot. The slingshot enclosure was designed in Onshape.',
+        'Handheld board: one core polls an MPU6050 IMU (~1 kHz complementary filter) and two HX711 load cells; the other streams UDP packets at 100 Hz, detects snap releases from pull peaks, and drives PWM haptics.',
+        'Console board: core 0 runs game logic and rendering under protothreads while core 1 steps rigid-body physics (8 substeps, 4 contact passes) via semaphore handoff. DMA + PIO state machines generate double-buffered 640×480 16-color VGA, and SPI drives an MCP4822 audio DAC.',
+        'A single UF2 binary runs both boards (role selected by one grounded GPIO at boot) inside a custom 3D-printed Onshape enclosure.',
       ],
       results: [
-        'Gameplay at ~60 fps on software-generated 640×480 VGA with wireless controller input at 100 packets/s.',
+        '~60 fps gameplay on software-generated 640×480 VGA with 100 packets/s wireless slingshot telemetry.',
       ],
       // Slideshow — real artifacts from docs/images/ in the repo.
       gallery: [
@@ -255,32 +241,27 @@ export const projects: Project[] = [
     teamNote: '2-person',
     links: [
       { label: 'GitHub', href: 'https://github.com/davidlin39/Multicore-RISC-V-Processor' },
+      { label: 'Lab Report', href: '/reports/multicore-riscv-report.pdf' },
     ],
     caseStudy: {
       overview:
-        'A complete single-core baseline and 4-core TinyRV2 RISC-V system built in Verilog RTL (ECE 4750 at Cornell), composing custom processor cores, private instruction caches, a shared 4-bank data cache, and six parameterized ring networks over latency-insensitive val/rdy interfaces. Verified end-to-end in PyMTL against functional-level models and evaluated on five cross-compiled C microbenchmarks, including custom single- and multi-threaded merge sort implementations.',
+        'Single-core and 4-core TinyRV2 RISC-V systems built in Verilog RTL (ECE 4750 at Cornell), combining custom processor cores, private I-caches, a shared 4-bank D-cache, and six ring networks. Verified in PyMTL and benchmarked on five cross-compiled C workloads.',
       problem:
-        'Scaling single-core instruction-level parallelism through wider superscalar and out-of-order pipelines incurs superlinear hardware growth in issue queues, bypass networks, and reorder buffers. Exploiting thread-level parallelism across multiple cores avoids that scaling wall, but introduces shared-memory bank contention, interconnect latency, and Amdahl\'s-law limits from serial program phases. We built both a single-core baseline and a 4-core system to measure those hardware-software trade-offs directly in cycle-accurate RTL simulation.',
+        'Wider superscalar/out-of-order single cores suffer superlinear hardware growth in issue queues and bypass networks. Multicore thread-level parallelism scales better, but adds interconnect latency and Amdahl\'s-law serial limits — trade-offs we measured directly in cycle-accurate RTL.',
       architecture: [
-        'System topology: The single-core baseline wires one TinyRV2 processor (32-bit core-to-cache interface, 128-bit cache-line memory interface) directly to a private I-cache and D-cache. The 4-core alternative pairs four processors with four private read-only instruction caches (eliminating instruction-fetch network traffic) and a shared four-bank data cache so concurrent accesses to different address banks proceed in parallel without a coherence protocol.',
-        'Ring networks & message routing: Six instances of a modular 4-router ring network form three request/response network pairs — a CacheNet connecting the 4 cores to the 4 D-cache banks, plus two MemNets connecting the 4 I-caches and 4 D-cache banks to main memory\'s two ports. Each router contains three 4-entry input queues, three clockwise-only route units (eject on router-ID match, else forward), and three fixed-priority switch units favoring in-flight ring traffic over local injection to prevent queue saturation. Upstream adapters route using the address\'s two bank bits and tag the source core ID; downstream adapters preserve that ID in the cache\'s opaque field so responses return to the requesting core.',
-        'Multi-threaded C merge sort: The single-threaded baseline implements a top-down merge sort (guaranteed O(n log n) with sequential, cache-friendly accesses) using a single pre-allocated scratch buffer. The multi-threaded version splits the array into four blocks with dedicated scratch slices, spawns blocks 1–3 onto worker cores while core 0 sorts block 0, joins the workers, and performs two pairwise merges into the scratch array followed by a final merge back in place (falling back to serial execution when fewer workers are available).',
-        'Incremental verification: Assertion-based PyMTL harnesses validated every layer bottom-up — route units, switch units, routers, and the full ring network (all source–destination pairs, many-to-one contention, and seeded random traffic with unordered sink matching and delays) — followed by cache/memory integration tests, FL-vs-RTL TinyRV2 assembly suites, shared-line multicore memory tests, and native plus simulated C sort tests checking element-wise correctness and zero net heap usage.',
+        'Topology: Baseline wires one core directly to private I/D caches (32-bit core interface, 128-bit cache lines). The 4-core system gives each core a private read-only I-cache and shares a 4-bank D-cache for parallel memory access without a coherence protocol.',
+        'Ring networks: Six modular 4-router rings form three request/response pairs (CacheNet for cores ↔ D-cache banks; two MemNets for I/D-cache refills to main memory). Routers use 4-entry input queues, clockwise-only routing, and fixed-priority arbitration favoring in-flight ring traffic; adapters route on bank bits and preserve source core IDs in the opaque field.',
+        'Software & verification: Implemented single- and 4-worker C merge sort (parallel block sorting with pairwise merges on core 0) and bottom-up PyMTL assertion tests covering routers, rings, shared-line multicore memory, and FL-vs-RTL assembly execution.',
       ],
       contributions: [
-        'Implemented the verification test suites across the ring network, cache/memory integration, and single-/multicore FL-vs-RTL system tests (353 hardware tests and 12 C sorting tests).',
-        'Implemented the final single-threaded and multi-threaded C merge sort algorithms and unit tests covering edge cases, duplicate and negative keys, scratch-buffer guard checks, and 1–4 worker scaling.',
-        'Ran and analyzed the full RTL benchmark evaluation across all five microbenchmarks (25 configurations), quantifying cycle counts, speedups, and core-0 CPI trade-offs.',
-      ],
-      challenges: [
-        'Interconnect latency overhead: Clockwise-only routing keeps the route unit to a simple 2-way eject/forward decision, but forces every non-local core-to-bank round trip around all 4 hops — increasing cycle counts on serial programs by 16.5%–44.6% on the 4-core hardware.',
-        'Shared-line memory correctness: Ensuring concurrent writes from different cores never clobbered neighboring words on the same 16-byte cache line required targeted multicore memory tests with strided dirty-line evictions, randomized reloads, and injected stalls/delays.',
-        'Amdahl\'s-law serial bottleneck: Even with 4-way parallel block sorting, core 0 still performs scratch allocation, worker synchronization, and two serial full-array merge passes, capping overall sort speedup at 1.88× over the single-core baseline.',
+        'Built the verification suites across the ring network, cache/memory integration, and single-/multicore FL-vs-RTL tests (353 hardware + 12 C tests).',
+        'Implemented the final single- and multi-threaded C merge sort algorithms and unit tests.',
+        'Ran and analyzed the 25-configuration RTL benchmark evaluation (cycles, speedups, and core-0 CPI).',
       ],
       results: [
-        'Passed all 353 hardware/system tests (9 route unit, 6 switch unit, 18 router, 13 ring network, 59 cache/memory integration, 116 single-core FL/RTL, 118 multicore FL/RTL, 12 multicore memory, 2 basic) and all 12 C sorting tests.',
-        'All 25 RTL benchmark runs passed across vvadd, mfilt, cmult, bsearch, and sort, reaching a 1.97× mean speedup with 4 workers over the single-core baseline (bsearch 2.29×, mfilt 2.16×, cmult 2.16×, sort 1.88×, vvadd 1.47×).',
-        'Cut 100-element sort cycles by 46.8% versus the single-core baseline (75,598 → 40,206 cycles) and achieved a 2.36× speedup over 1-worker execution on the same 4-core hardware (94,697 → 40,206 cycles), reducing core 0\'s committed instructions from 14,794 to 6,377.',
+        '100% pass rate across 353 hardware/system tests and 12 C sorting tests.',
+        '1.97× mean 4-worker speedup over single-core RTL across 5 benchmarks (bsearch 2.29×, mfilt 2.16×, cmult 2.16×, sort 1.88×, vvadd 1.47×).',
+        '46.8% cycle reduction on 100-element sort vs. single-core (75,598 → 40,206 cycles) and 2.36× speedup vs. 1 worker on 4-core hardware (94,697 → 40,206 cycles).',
       ],
     },
   },
