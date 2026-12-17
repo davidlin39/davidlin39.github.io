@@ -1,0 +1,19 @@
+import { useCallback, useEffect, useState } from 'react';
+
+export function useTheme() {
+  const [dark, setDark] = useState<boolean>(() =>
+    document.documentElement.classList.contains('dark'),
+  );
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {
+      /* private mode — ignore */
+    }
+  }, [dark]);
+
+  const toggle = useCallback(() => setDark((d) => !d), []);
+  return { dark, toggle };
+}
