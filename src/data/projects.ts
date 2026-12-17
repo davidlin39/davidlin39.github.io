@@ -125,7 +125,7 @@ export const projects: Project[] = [
     description:
       'Our take on Angry Birds — a rooster launched from a real slingshot controller. Two RP2350 boards linked over Wi-Fi, custom rigid-body physics, and software-generated VGA at 640×480.',
     categories: ['hardware', 'software'],
-    tags: ['C', 'RP2350', 'MPU6050', 'HX711', 'VGA', 'Wi-Fi', 'Onshape'],
+    tags: ['C', 'RP2350', 'MPU6050 (IMU)', 'HX711 (load cell)', 'VGA', 'Wi-Fi', 'Onshape'],
     image: {
       // Real photo — gameplay rendered by the board's software-generated VGA.
       src: '/images/projects/pico/ab_screen.jpg',
