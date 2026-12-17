@@ -71,11 +71,6 @@ export const projects: Project[] = [
         'An Expo + React Native grocery assistant backed by FastAPI, Supabase, and the OpenAI API. Scans fridge photos and recipes, tracks inventory and expiry, and generates personalized shopping lists.',
       problem:
         'Static shopping lists ignore what is already in the fridge, recurring staples, and meal-plan requirements. Fridge Check turns the list into an automated output of inventory, habits, and planned meals.',
-      architecture: [
-        'Five-tab Expo app (Home, My Fridge, Scan, Meals, Shopping List) with pure, unit-tested TypeScript domain modules decoupled from the UI.',
-        'FastAPI backend handles secrets and image scanning (/api/scan/fridge, /api/scan/recipe) via OpenAI structured JSON outputs without storing uploads; Supabase provides Postgres with row-level security and auth.',
-        'Local deterministic personalization blends scan frequency, purchase cadence, and recency decay into staple scores and EWMA restock predictions; meal planning subtracts inventory once and updates lists idempotently.',
-      ],
       results: [
         'Working Expo Go mobile app with live camera scanning, editable AI detections, and AsyncStorage persistence.',
         'Live FastAPI scan endpoints with schema-validated outputs, mocked pytest coverage, and Supabase cloud sync.',
@@ -105,11 +100,6 @@ export const projects: Project[] = [
         'End-to-end deployment of SmolVLA (450M parameters) on an AMD Ryzen 9 7940HS XDNA1 NPU using Allo (an MLIR dataflow accelerator DSL) and custom C++ AI Engine kernels. Won 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in FCCM 2026).',
       problem:
         'Real-time VLA inference (10–100 Hz) typically relies on power-hungry GPUs unsuitable for battery-powered robots. AMD\'s XDNA1 NPU offers TOPS-class throughput at single-digit watts, but mapping a full VLA stack requires custom bf16 kernels, dynamic GEMM tiling within 64 KB local tile memories, and low-overhead host orchestration.',
-      architecture: [
-        'Profiling & GEMM tiling: Roofline and PyTorch CPU profiling showed GEMM takes 66% of runtime (140–192 FLOPs/Byte in the SigLIP ViT vision encoder). GEMMs map spatially across AIE tiles with on-chip temporal K-reduction; an offline profiling DB paired with an LLM-assisted tiling agent selects tilings across SmolVLA\'s wide shape space (M = 1–1024, K = 32–3072, N = 32–2560).',
-        'Vectorized AIE kernels: Implemented Conv2d, GEMM, LayerNorm, RMSNorm, GeLU, SiLU, Softmax, and RoPE sin/cos in C++ (aie::vector intrinsics) lowered via Allo. Replaced lookup tables with 16×–32× vectorized polynomial approximations, verified against PyTorch CPU within L∞ ≤ 10⁻³.',
-        'Pipeline optimization: All major transformer blocks run on XDNA1 AIE tiles (CPU fallback for the action head). Kernel fusion (im2col + GEMM, Pixel-Shuffle + GEMM, fused RoPE), higher parallel tile utilization, and unified stage-level C++ hosts reusing a single XRT context eliminated per-dispatch overhead across 21,783 calls.',
-      ],
       contributions: [
         'Implemented the connector and preprocessing stages, including the Pixel-Shuffle kernel, and fixed a connector precision bug.',
         'Ported model components to bf16 and built the unified connector and preprocessing C++ binaries that removed per-dispatch XRT re-initialization.',
@@ -145,11 +135,6 @@ export const projects: Project[] = [
         'A physical take on Angry Birds using two RP2350 (Pico 2 W) boards linked over Wi-Fi UDP: a slingshot controller measuring pull force and tilt, and a console board running custom physics and 640×480 VGA output.',
       problem:
         'Deliver a tactile slingshot game — tilt to aim, pull for power, haptics on release — by combining analog sensing, wireless telemetry, rigid-body physics, and software-generated VGA within tight microcontroller real-time budgets.',
-      architecture: [
-        'Handheld board: one core polls an MPU6050 IMU (~1 kHz complementary filter) and two HX711 load cells; the other streams UDP packets at 100 Hz, detects snap releases from pull peaks, and drives PWM haptics.',
-        'Console board: core 0 runs game logic and rendering under protothreads while core 1 steps rigid-body physics (8 substeps, 4 contact passes) via semaphore handoff. DMA + PIO state machines generate double-buffered 640×480 16-color VGA, and SPI drives an MCP4822 audio DAC.',
-        'A single UF2 binary runs both boards (role selected by one grounded GPIO at boot) inside a custom 3D-printed Onshape enclosure.',
-      ],
       results: [
         '~60 fps gameplay on software-generated 640×480 VGA with 100 packets/s wireless slingshot telemetry.',
       ],
@@ -248,11 +233,6 @@ export const projects: Project[] = [
         'Single-core and 4-core TinyRV2 RISC-V systems built in Verilog RTL (ECE 4750 at Cornell), combining custom processor cores, private I-caches, a shared 4-bank D-cache, and six ring networks. Verified in PyMTL and benchmarked on five cross-compiled C workloads.',
       problem:
         'Wider superscalar/out-of-order single cores suffer superlinear hardware growth in issue queues and bypass networks. Multicore thread-level parallelism scales better, but adds interconnect latency and Amdahl\'s-law serial limits — trade-offs we measured directly in cycle-accurate RTL.',
-      architecture: [
-        'Topology: Baseline wires one core directly to private I/D caches (32-bit core interface, 128-bit cache lines). The 4-core system gives each core a private read-only I-cache and shares a 4-bank D-cache for parallel memory access without a coherence protocol.',
-        'Ring networks: Six modular 4-router rings form three request/response pairs (CacheNet for cores ↔ D-cache banks; two MemNets for I/D-cache refills to main memory). Routers use 4-entry input queues, clockwise-only routing, and fixed-priority arbitration favoring in-flight ring traffic; adapters route on bank bits and preserve source core IDs in the opaque field.',
-        'Software & verification: Implemented single- and 4-worker C merge sort (parallel block sorting with pairwise merges on core 0) and bottom-up PyMTL assertion tests covering routers, rings, shared-line multicore memory, and FL-vs-RTL assembly execution.',
-      ],
       contributions: [
         'Built the verification suites across the ring network, cache/memory integration, and single-/multicore FL-vs-RTL tests (353 hardware + 12 C tests).',
         'Implemented the final single- and multi-threaded C merge sort algorithms and unit tests.',
