@@ -32,9 +32,6 @@ export function Hero() {
                 <span className="size-1.5 rounded-full bg-accent" />
                 {profile.eyebrow}
               </p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted/70">
-                42.45°N · 76.47°W
-              </p>
             </motion.div>
 
           <motion.h1
@@ -122,9 +119,8 @@ export function Hero() {
                 className="aspect-[4/5] w-full object-cover"
               />
             </FigureFrame>
-            <figcaption className="mt-4 flex justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
-              <span>FIG. 00</span>
-              <span>{profile.portrait.caption}</span>
+            <figcaption className="mt-4 text-right font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+              {profile.portrait.caption}
             </figcaption>
           </motion.figure>
         </div>

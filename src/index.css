@@ -20,6 +20,8 @@
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-cat-software: var(--cat-software);
+  --color-cat-hardware: var(--cat-hardware);
 }
 
 :root {
@@ -30,6 +32,8 @@
   --subtle: #f0eee7;
   --accent: #b31b1b;
   --accent-fg: #faf9f6;
+  --cat-software: #44679c;
+  --cat-hardware: #b31b1b;
 }
 
 .dark {
@@ -40,6 +44,8 @@
   --subtle: #211f1b;
   --accent: #d4584f;
   --accent-fg: #171613;
+  --cat-software: #89a8cf;
+  --cat-hardware: #d4584f;
 }
 
 html {

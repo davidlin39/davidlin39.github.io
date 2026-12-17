@@ -9,14 +9,13 @@ export function Experience() {
 
   return (
     <section id="experience" className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
-      <SectionHeading index="01" title="Experience" />
+      <SectionHeading title="Experience" />
       <div>
         {visibleExperience.map((entry, i) => (
           <Reveal key={`${entry.org}-${entry.role}`} delay={i * 0.06}>
             <div className="grid gap-4 border-t border-line py-10 last:border-b md:grid-cols-12 md:gap-8">
-              <div className="flex items-baseline gap-3 font-mono text-sm text-muted md:col-span-1">
-                <span>{String(i + 1).padStart(2, '0')}</span>
-                <span aria-hidden className="hidden w-5 border-t border-line md:inline-block" />
+              <div className="font-mono text-sm text-muted md:col-span-1">
+                {String(i + 1).padStart(2, '0')}
               </div>
               <div className="md:col-span-4">
                 <h3 className="font-serif text-2xl leading-tight md:text-3xl">
