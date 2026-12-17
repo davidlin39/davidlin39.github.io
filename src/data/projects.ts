@@ -247,14 +247,14 @@ export const projects: Project[] = [
   },
   {
     slug: 'cmos-audio-driver',
-    title: '1 V CMOS Audio Driver',
+    title: 'Low-Voltage Audio Driver',
     description:
       'A 1 V wireless earbud audio driver in 45 nm CMOS — 8-bit resistor-ladder DAC, two-pole reconstruction filter, and selectable 0/6 dB amplifier driving 1.01 mW into 32 Ω.',
     categories: ['hardware'],
     tags: ['Cadence Virtuoso', '45nm CMOS', 'Analog IC Design'],
     image: {
       src: '/images/projects/cmos-audio-driver.svg',
-      alt: '1 V CMOS audio driver schematic',
+      alt: 'Low-voltage audio driver schematic',
     },
     team: true,
     teamNote: '4-person',
