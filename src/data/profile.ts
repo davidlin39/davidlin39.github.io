@@ -37,7 +37,7 @@ export const profile: Profile = {
     'at Cornell University',
   ],
   intro:
-    "Hi, I'm David! I'm an engineering student at Cornell interested in building systems across the hardware-software stack. My interests range from computer architecture and digital circuit design to full-stack development and machine learning.",
+    "I build systems across the hardware-software stack — from custom AI accelerators, multicore processors, and embedded/analog hardware to full-stack applications. Previously, I researched NPU deployment in the Zhang Research Group, interned in failure analysis at Power Integrations, and TA'd circuits at Cornell.",
   portrait: {
     src: '/images/portrait.jpg',
     alt: 'Portrait of David Lin',
