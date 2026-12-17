@@ -78,37 +78,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'vla-to-npu',
-    title: 'VLA to NPU',
-    description:
-      'End-to-end deployment of the 450M-parameter SmolVLA model on an AMD Ryzen AI XDNA1 NPU — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
-    categories: ['software', 'hardware'],
-    tags: ['Python', 'C++', 'SmolVLA'],
-    image: {
-      src: '/images/projects/vla-to-npu.svg',
-      alt: 'VLA to NPU kernel pipeline',
-    },
-    team: true,
-    teamNote: '4-person',
-    award: '2nd Place · IEEE FCCM 2026 RCC',
-    links: [
-      { label: 'GitHub', href: 'https://github.com/davidlin39/vla-to-npu' },
-      { label: 'FCCM Paper', href: 'https://doi.org/10.1109/FCCM68464.2026.00075' },
-    ],
-    caseStudy: {
-      overview:
-        'End-to-end deployment of SmolVLA (450M parameters) on an AMD Ryzen 9 7940HS XDNA1 NPU using Allo (an MLIR dataflow accelerator DSL) and custom C++ AI Engine kernels. Won 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in FCCM 2026).',
-      problem:
-        'Real-time VLA inference (10–100 Hz) typically relies on power-hungry GPUs unsuitable for battery-powered robots. AMD\'s XDNA1 NPU offers TOPS-class throughput at single-digit watts, but mapping a full VLA stack requires custom bf16 kernels, dynamic GEMM tiling within 64 KB local tile memories, and low-overhead host orchestration.',
-      results: [
-        '2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in IEEE FCCM 2026); verified end-to-end on the PushT simulation task.',
-        '130× end-to-end NPU latency reduction from 654 s to 5 s (654 s → 104 s fused → 59 s tile utilization → 5 s unified C++ host).',
-        '8–54× speedups on vectorized AIE kernels over scalar LUT baselines (GeLU ~54×, SiLU ~31×, Cos ~23×, Sin ~21×, LN/RMSNorm ~12×, Softmax ~8×).',
-        'Dynamic GEMM tiling agent matched optimal configs on 58–68% of 50 held-out unseen shapes with no search (3–13% penalty on misses).',
-      ],
-    },
-  },
-  {
     slug: 'pico-de-gallo',
     title: 'Pico de Gallo',
     description:
@@ -203,6 +172,63 @@ export const projects: Project[] = [
           src: '/images/projects/pico/ab_cores_diagram.png',
           alt: 'How the work splits across the two cores on each board',
         },
+      ],
+    },
+  },
+  {
+    slug: 'reaction-time-game',
+    title: 'Reaction Time Game',
+    description:
+      'Bare-metal 1- and 2-player reaction-time game on the FRDM-KL46Z microcontroller with millisecond SysTick timing, randomized delays, false-start detection, and three difficulty modes.',
+    categories: ['software', 'hardware'],
+    tags: ['C', 'FRDM-KL46Z', 'Embedded Systems'],
+    image: {
+      src: '/images/projects/reaction-time-game.svg',
+      alt: 'Reaction Time Game FSM and timing diagram',
+    },
+    links: [
+      { label: 'GitHub', href: 'https://github.com/davidlin39/Reaction-Time-Game' },
+    ],
+    caseStudy: {
+      overview:
+        'A 1- and 2-player embedded reaction-time game written in bare-metal C on the NXP FRDM-KL46Z (ARM Cortex-M0+). Uses register-level GPIO for buttons and LEDs, a 1 ms SysTick hardware timer for millisecond reaction measurement, and a 6-state FSM over a serial console menu.',
+      problem:
+        'Building a responsive head-to-head reaction game on a bare-metal microcontroller requires accurate millisecond timing, unpredictable go-signal delays, button debouncing, and deterministic false-start handling without an OS.',
+      results: [
+        '6-state FSM (MENU, WAIT_START, ARMED, GO, RESULT, GAME_OVER) with register-level GPIO for onboard switches (PORTC with pull-ups) and LEDs (green GO signal on PTD5, red false-start indicator on PTE29).',
+        '1 ms SysTick interrupt timer driving millisecond reaction-time readouts, 50 ms button-release debouncing, and a timestamp-seeded LCG PRNG for randomized wait intervals.',
+        'Three UART-configurable difficulty levels: Easy (2.5–5.0 s delay, false start restarts, first to 3), Medium (1.5–3.5 s, false start loses, first to 5), and Hard (0.5–2.0 s, false start loses, first to 7).',
+      ],
+    },
+  },
+  {
+    slug: 'vla-to-npu',
+    title: 'VLA to NPU',
+    description:
+      'End-to-end deployment of the 450M-parameter SmolVLA model on an AMD Ryzen AI XDNA1 NPU — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
+    categories: ['software', 'hardware'],
+    tags: ['Python', 'C++', 'SmolVLA'],
+    image: {
+      src: '/images/projects/vla-to-npu.svg',
+      alt: 'VLA to NPU kernel pipeline',
+    },
+    team: true,
+    teamNote: '4-person',
+    award: '2nd Place · IEEE FCCM 2026 RCC',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/davidlin39/vla-to-npu' },
+      { label: 'FCCM Paper', href: 'https://doi.org/10.1109/FCCM68464.2026.00075' },
+    ],
+    caseStudy: {
+      overview:
+        'End-to-end deployment of SmolVLA (450M parameters) on an AMD Ryzen 9 7940HS XDNA1 NPU using Allo (an MLIR dataflow accelerator DSL) and custom C++ AI Engine kernels. Won 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in FCCM 2026).',
+      problem:
+        'Real-time VLA inference (10–100 Hz) typically relies on power-hungry GPUs unsuitable for battery-powered robots. AMD\'s XDNA1 NPU offers TOPS-class throughput at single-digit watts, but mapping a full VLA stack requires custom bf16 kernels, dynamic GEMM tiling within 64 KB local tile memories, and low-overhead host orchestration.',
+      results: [
+        '2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in IEEE FCCM 2026); verified end-to-end on the PushT simulation task.',
+        '130× end-to-end NPU latency reduction from 654 s to 5 s (654 s → 104 s fused → 59 s tile utilization → 5 s unified C++ host).',
+        '8–54× speedups on vectorized AIE kernels over scalar LUT baselines (GeLU ~54×, SiLU ~31×, Cos ~23×, Sin ~21×, LN/RMSNorm ~12×, Softmax ~8×).',
+        'Dynamic GEMM tiling agent matched optimal configs on 58–68% of 50 held-out unseen shapes with no search (3–13% penalty on misses).',
       ],
     },
   },

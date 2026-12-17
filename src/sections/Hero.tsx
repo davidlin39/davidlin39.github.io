@@ -11,18 +11,35 @@ const GREETING = "Hey, I'm David.";
 function TypedGreeting() {
   const prefersReducedMotion = useReducedMotion();
   const [count, setCount] = useState(() => (prefersReducedMotion ? GREETING.length : 0));
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (prefersReducedMotion || count >= GREETING.length) return;
-    const prevChar = count > 0 ? GREETING[count - 1] : '';
-    const delay = count === 0 ? 280 : prevChar === ',' ? 240 : 75;
-    const id = window.setTimeout(() => setCount((c) => c + 1), delay);
+    if (prefersReducedMotion) return;
+
+    if (!deleting) {
+      if (count >= GREETING.length) {
+        const id = window.setTimeout(() => setDeleting(true), 2200);
+        return () => window.clearTimeout(id);
+      }
+      const prevChar = count > 0 ? GREETING[count - 1] : '';
+      const delay = count === 0 ? 350 : prevChar === ',' ? 240 : 75;
+      const id = window.setTimeout(() => setCount((c) => c + 1), delay);
+      return () => window.clearTimeout(id);
+    }
+
+    if (count <= 0) {
+      const id = window.setTimeout(() => setDeleting(false), 450);
+      return () => window.clearTimeout(id);
+    }
+
+    const id = window.setTimeout(() => setCount((c) => c - 1), 45);
     return () => window.clearTimeout(id);
-  }, [count, prefersReducedMotion]);
+  }, [count, deleting, prefersReducedMotion]);
 
   const visibleCount = prefersReducedMotion ? GREETING.length : count;
   const typed = GREETING.slice(0, visibleCount);
   const done = visibleCount >= GREETING.length;
+  const paused = (!deleting && done) || (deleting && visibleCount === 0);
   const body = done ? typed.slice(0, -1) : typed;
 
   return (
@@ -42,7 +59,7 @@ function TypedGreeting() {
         {!prefersReducedMotion && (
           <span
             className={`ml-1 inline-block h-[0.78em] w-[2px] align-[-0.06em] bg-accent ${
-              done ? 'typing-cursor' : ''
+              paused ? 'typing-cursor' : ''
             }`}
           />
         )}
