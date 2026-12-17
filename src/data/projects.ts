@@ -47,6 +47,8 @@ export interface Project {
   team?: boolean;
   /** Badge text next to the icon, e.g. "2-person", "4-person". */
   teamNote?: string;
+  /** Optional award or recognition badge, e.g. "2nd Place · FCCM 2026 RCC". */
+  award?: string;
   links: ProjectLink[];
   caseStudy: CaseStudy;
 }
@@ -90,32 +92,47 @@ export const projects: Project[] = [
     slug: 'vla-to-npu',
     title: 'VLA to NPU',
     description:
-      'Optimized inference of a Vision-Language-Action model on AMD Phoenix NPUs — hand-written bf16 kernels and an end-to-end pipeline built with the Allo accelerator DSL.',
+      'End-to-end deployment of the 450M-parameter SmolVLA model on an AMD Ryzen AI XDNA1 NPU using Allo and hand-written bf16 AIE kernels — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
     categories: ['software', 'hardware'],
-    tags: ['MLIR', 'AMD NPU', 'Allo', 'AI Acceleration', 'C++', 'bf16'],
+    tags: ['MLIR', 'AMD XDNA NPU', 'Allo', 'SmolVLA', 'C++', 'bf16'],
     image: {
       src: '/images/projects/vla-to-npu.svg',
       alt: 'VLA to NPU kernel pipeline',
     },
     team: true,
     teamNote: '4-person',
-    links: [{ label: 'GitHub', href: 'https://github.com/davidlin39/vla-to-npu' }],
+    award: '2nd Place · IEEE FCCM 2026 RCC',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/davidlin39/vla-to-npu' },
+      { label: 'FCCM Paper', href: 'https://doi.org/10.1109/FCCM68464.2026.00075' },
+    ],
     caseStudy: {
       overview:
-        'VLA-to-NPU maps an embodied-AI Vision-Language-Action model onto AMD Phoenix NPU AI engines. The repo holds 20+ hand-written bf16 kernels — SiLU, RMSNorm, LayerNorm, GELU, GEMM, RoPE, flash attention variants — built with Allo (an MLIR-based composable accelerator DSL), plus an optimized end-to-end C++ inference pipeline.',
+        'VLA-to-NPU is an end-to-end deployment of SmolVLA (450M parameters) on an AMD Ryzen 9 7940HS XDNA1 NPU using Allo (a Python-embedded MLIR dataflow accelerator DSL) and custom C++ AI Engine kernels. Built for and awarded 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in FCCM 2026), it delivers a numerically verified bf16 inference pipeline that completes the PushT robotic manipulation benchmark.',
       problem:
-        'VLA models are transformer stacks — vision encoder, connector, joint transformer, action expert — and none of that ships ready to run on a spatial dataflow accelerator. Getting real inference on NPU means writing numerically correct bf16 kernels tile by tile and composing them into a pipeline that actually schedules.',
+        'Vision-Language-Action (VLA) models unify perception, language understanding, and low-level robot control, but real-time inference (10–100 Hz) currently relies on power-hungry GPUs that are impractical for battery-powered mobile robots. Spatial dataflow NPUs like AMD\'s XDNA1 (a 4×5 grid of AI Engine tiles delivering TOPS-class matrix throughput at single-digit watts) are a compelling edge target, yet deploying a full three-module VLA stack means fitting dynamic transformer shapes into 64 KB local tile memories, vectorizing transcendental kernels without hardware support, and eliminating host dispatch overhead.',
       architecture: [
-        'Layered structure: per-kernel Allo implementations with PyTorch-referenced test suites (bf16 tolerances, atol/rtol 0.1), model-level components (vision encoder, text encoder, connector, action expert, fused FFN, preprocessing), and a standalone end-to-end pipeline that wires components to optimized C++ kernel binaries.',
-        'Kernels target the Phoenix NPU\'s AIE tile array in bf16, with vectorized implementations for tile shapes matching the model — e.g. SiLU on [4][128] tiles and RMSNorm on [1][960] tokens — plus flash-attention variants for the ViT, LLM, and cross-attention paths.',
+        'Workload characterization: SmolVLA combines a 93M-parameter SigLIP ViT vision encoder (12 layers with Pixel Shuffle compression), a 250M-parameter SmolLM-2 text encoder (RMSNorm, GQA with RoPE, SwiGLU), and a 100M-parameter flow-matching action expert with early cross-attention. Analytical roofline modeling and PyTorch CPU profiling showed GEMM accounts for 66% of inference time and is strongly compute-bound (140–192 FLOPs/Byte in the vision encoder; 20 FLOPs/Byte in the action expert), while normalization, activations, and softmax are memory-bound (OI ≤ 2), guiding our NPU mapping priorities.',
+        'Spatial GEMM & dynamic tiling: Matrix multiplications map onto a logical Pk × Pm × Pn tile grid with spatial parallelism across Pm × Pn AIE tiles and sequential temporal K-reduction so FP32 partial sums stay on-chip while BF16 input sub-tiles fit in 64 KB local memory. Because SmolVLA spans wide, irregular shapes (M = 1–1024, K = 32–3072, N = 32–2560), we paired an offline profiling database of power-of-two shapes with an LLM-assisted tiling agent (guided by the database, an analytic cost model, and AIE architecture insights) that proposes, benchmarks, and caches optimal (m, n, k) tilings for unseen shapes.',
+        'Vectorized AIE kernels: Single-tile compute kernels are written in C++ using AMD\'s AIE API (aie::vector intrinsics) and lowered to the tile array via Allo\'s Mapping, Layout, and Streaming abstractions. We implemented Conv2d, GEMM, LayerNorm, RMSNorm, GeLU, SiLU, Softmax, and RoPE sin/cos — replacing lookup tables with vectorized polynomial approximations (vectorization factors 16–32) and verifying every kernel against PyTorch CPU within L∞ ≤ 10⁻³ for bf16.',
+        'End-to-end runtime & optimization: All major transformer blocks execute on XDNA1 AIE tiles with CPU fallback for the flow-matching action head. Three cumulative optimizations closed the initial dispatch bottleneck: kernel fusion (two-phase im2col + GEMM preprocessing, batched Pixel-Shuffle + GEMM connector, fused RoPE), increased parallel AIE tile utilization on non-GEMM kernels (e.g., scaling Softmax from 4 to 16 tiles), and stitching Allo\'s per-kernel host files into unified stage-level C++ binaries that acquire and reuse a single XRT context.',
       ],
       contributions: [
-        'Implemented the connector and preprocessing components, including the pixel-shuffle kernel, and investigated a precision issue in the connector.',
-        'Ported model components to bf16 and built the optimized unified-connector and preprocessing binaries.',
-        'Built a CPU reference implementation for correctness checking and added per-stage timing instrumentation to the pipeline.',
+        'Implemented the connector and preprocessing components, including the Pixel-Shuffle kernel, and diagnosed a precision issue in the connector.',
+        'Ported model components to bf16 and built the optimized unified-connector and preprocessing C++ binaries that eliminated per-dispatch XRT re-initialization overhead.',
+        'Built a CPU reference implementation for numerical correctness checking and added per-stage timing instrumentation across the end-to-end pipeline.',
+      ],
+      challenges: [
+        'Non-monotonic GEMM tiling: Optimal (m, n, k) configurations switch irregularly across SmolVLA\'s dynamic shape space under 64 KB local memory and AIE-ML sub-tile constraints, ruling out closed-form heuristics or exhaustive runtime search.',
+        'SIMD-unfriendly lookup tables: Scalar LUT implementations for GeLU, SiLU, sine, and cosine required data-dependent indirect memory accesses that AIE SIMD load units cannot parallelize; rewriting them as polynomial approximations unlocked 16×–32× vectorization.',
+        'XRT dispatch overhead: A single SmolVLA inference initially issued 21,783 standalone kernel dispatches (14,592 in preprocessing alone), each incurring ~28 ms of fixed overhead (~90% XRT device/XCLBIN/DMA re-initialization) — roughly 610 s of pure setup before kernel fusion and a unified C++ host.',
       ],
       results: [
-        'The standalone end-to-end pipeline runs the full VLA stack — preprocessing, 12-layer vision encoder, connector, 12-layer joint transformer, postprocessing — in roughly 6 seconds (~6.16 s reported in the repo).',
+        'Awarded 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge and published in the IEEE FCCM 2026 proceedings.',
+        'Verified end-to-end functional correctness on the PushT robotic manipulation simulation, with the NPU-backed model generating accurate action sequences to complete the task.',
+        'Cut end-to-end NPU wall-clock latency 130× from 654 s down to 5 s across cumulative optimization stages (654 s → 104 s with kernel fusion → 59 s with increased tile utilization → 5 s with unified C++ host binaries: 0.16 s preprocessing, 3.5 s Vision Encoder, 0.18 s Connector, 1.59 s Joint Transformer).',
+        'Achieved 8–54× speedups over scalar LUT baselines on XDNA1 AIE element-wise and normalization kernels (GeLU ~54×, SiLU ~31×, Cosine ~23×, Sine ~21×, LayerNorm/RMSNorm ~12×, Softmax ~8×).',
+        'Evaluated on 50 held-out unseen GEMM shapes, the LLM-assisted tiling agent matched empirically optimal configurations 58–68% of the time with no search (3–13% penalty on misses, and 13–27% of mismatches outperforming the finite offline sweep).',
       ],
     },
   },

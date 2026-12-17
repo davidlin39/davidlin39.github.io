@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Users } from 'lucide-react';
+import { ArrowUpRight, Trophy, Users } from 'lucide-react';
 import { CategoryBadge } from '../components/CategoryBadge';
 import { FigureFrame } from '../components/FigureFrame';
 import { SectionHeading } from '../components/SectionHeading';
@@ -112,11 +112,21 @@ export function Projects() {
                     className="mt-1.5 shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                   />
                 </div>
-                {p.team && (
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-                    <Users size={12} />
-                    {p.teamNote || 'Team project'}
-                  </p>
+                {(p.team || p.award) && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    {p.team && (
+                      <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                        <Users size={12} />
+                        {p.teamNote || 'Team project'}
+                      </p>
+                    )}
+                    {p.award && (
+                      <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+                        <Trophy size={12} />
+                        {p.award}
+                      </p>
+                    )}
+                  </div>
                 )}
                 <p className="mt-2.5 max-w-lg text-[15px] leading-relaxed text-muted">
                   {p.description}
