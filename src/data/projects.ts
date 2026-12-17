@@ -226,7 +226,7 @@ export const projects: Project[] = [
     teamNote: '2-person',
     links: [
       { label: 'GitHub', href: 'https://github.com/davidlin39/Multicore-RISC-V-Processor' },
-      { label: 'Lab Report', href: '/reports/multicore-riscv-report.pdf' },
+      { label: 'Report', href: '/reports/multicore-riscv-report.pdf' },
     ],
     caseStudy: {
       overview:
@@ -247,21 +247,31 @@ export const projects: Project[] = [
   },
   {
     slug: 'cmos-audio-driver',
-    title: 'CMOS Class AB Audio Driver',
+    title: '1 V CMOS Audio Driver',
     description:
-      'A class AB audio output driver designed at the transistor level in 45 nm CMOS — schematic, layout, and Spectre simulation in Cadence Virtuoso.',
+      'A 1 V wireless earbud audio driver in 45 nm CMOS — 8-bit resistor-ladder DAC, two-pole reconstruction filter, and selectable 0/6 dB amplifier driving 1.01 mW into 32 Ω.',
     categories: ['hardware'],
     tags: ['Cadence Virtuoso', '45nm CMOS', 'Analog IC Design'],
     image: {
       src: '/images/projects/cmos-audio-driver.svg',
-      alt: 'Class AB audio driver schematic',
+      alt: '1 V CMOS audio driver schematic',
     },
-    links: [],
+    team: true,
+    teamNote: '4-person',
+    links: [
+      { label: 'Poster', href: '/reports/audio-driver-poster.pdf' },
+    ],
     caseStudy: {
-      // PLACEHOLDER — fill in the spec you designed to (load, swing, THD,
-      // quiescent current), topology choices, and measured/simulated results.
       overview:
-        'Transistor-level design of a class AB audio output driver in a 45 nm CMOS process, from schematic through layout and Spectre verification in Cadence Virtuoso. This case study is a scaffold — details will be added as the write-up is prepared.',
+        'A 1 V wireless earbud audio driver designed at the transistor level in 45 nm CMOS (GPDK045) in Cadence Virtuoso and Spectre (ECE 4530 at Cornell). Chains an 8-bit registered inverted resistor-ladder DAC, a two-pole RC reconstruction filter, and a selectable-gain (0 / 6 dB) two-stage amplifier driving a 32 Ω speaker load.',
+      problem:
+        'Low-voltage (1 V) earbud drivers must supply ≥1 mW (179 mV RMS, 7.9 mA peak) into a 32 Ω speaker across the 20 Hz–20 kHz audio band while meeting tight idle-power (≤7 mW), distortion, and phase-margin (≥60°) targets.',
+      results: [
+        'Monotonic 8-bit DAC across all 256 codes (227–770 mV, 2.13 mV/LSB) with peak |INL| / |DNL| of 0.341 / 0.363 LSB; registering digital inputs reduced switching glitch from 13.87 mV to 9.02 mV.',
+        'Achieved 0.066 dB / 5.962 dB gain at 1 kHz (0 / 6 dB modes) with 105° / 132° nominal phase margin (target ≥60°).',
+        'Delivered 1.01 mW (180 mV AC RMS) into 32 Ω at 1 kHz (DAC bypassed) with ~6.61 mW full-system idle power (target ≤7 mW) and 3.66% THD (2nd–5th harmonics).',
+        'All physical layouts through the DAC level (transmission gates, 4-to-16 decoder, and ladder) pass DRC and LVS in 45 nm CMOS.',
+      ],
     },
   },
 ];
