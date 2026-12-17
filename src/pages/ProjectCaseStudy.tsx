@@ -155,17 +155,17 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           </Section>
         )}
         {cs.problem && (
-          <Section index={num()} title="Problem & motivation">
+          <Section index={num()} title="Problem">
             <p>{cs.problem}</p>
           </Section>
         )}
         {cs.architecture && cs.architecture.length > 0 && (
-          <Section index={num()} title="Technical architecture">
+          <Section index={num()} title="Architecture">
             <Paragraphs items={cs.architecture} />
           </Section>
         )}
         {cs.contributions && cs.contributions.length > 0 && (
-          <Section index={num()} title={project.team ? 'My contributions' : 'Contributions'}>
+          <Section index={num()} title="Contributions">
             <BulletList items={cs.contributions} />
           </Section>
         )}
@@ -175,7 +175,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           </Section>
         )}
         {cs.results && cs.results.length > 0 && (
-          <Section index={num()} title="Results & measurements">
+          <Section index={num()} title="Results">
             <BulletList items={cs.results} />
           </Section>
         )}
