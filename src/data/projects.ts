@@ -43,9 +43,9 @@ export interface Project {
   categories: Category[];
   tags: string[];
   image: { src: string; alt: string };
-  /** Show a "Team project" badge and enable team language. */
+  /** Show a team badge and enable team language. */
   team?: boolean;
-  /** e.g. "2-person team", "4-person team". */
+  /** Badge text next to the icon, e.g. "2-person", "4-person". */
   teamNote?: string;
   links: ProjectLink[];
   caseStudy: CaseStudy;
@@ -98,7 +98,7 @@ export const projects: Project[] = [
       alt: 'VLA to NPU kernel pipeline',
     },
     team: true,
-    teamNote: '4-person team',
+    teamNote: '4-person',
     links: [{ label: 'GitHub', href: 'https://github.com/davidlin39/vla-to-npu' }],
     caseStudy: {
       overview:
@@ -132,7 +132,7 @@ export const projects: Project[] = [
       alt: 'Pico Angry Birds gameplay on a VGA monitor',
     },
     team: true,
-    teamNote: '2-person team',
+    teamNote: '2-person',
     links: [
       { label: 'GitHub', href: 'https://github.com/davidlin39/Pico-Angry-Birds' },
     ],
