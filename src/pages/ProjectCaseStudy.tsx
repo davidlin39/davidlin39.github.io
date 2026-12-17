@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight, Users } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Trophy, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { CategoryBadge } from '../components/CategoryBadge';
 import { FigureFrame } from '../components/FigureFrame';
@@ -98,6 +98,12 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
               <Users size={12} />
               {project.teamNote || 'Team project'}
+            </span>
+          )}
+          {project.award && (
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
+              <Trophy size={12} />
+              {project.award}
             </span>
           )}
         </div>
