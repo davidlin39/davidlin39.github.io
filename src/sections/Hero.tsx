@@ -119,9 +119,11 @@ export function Hero() {
                 className="aspect-[4/5] w-full object-cover"
               />
             </FigureFrame>
-            <figcaption className="mt-4 text-right font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
-              {profile.portrait.caption}
-            </figcaption>
+            {profile.portrait.caption && (
+              <figcaption className="mt-4 text-right font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+                {profile.portrait.caption}
+              </figcaption>
+            )}
           </motion.figure>
         </div>
       </div>

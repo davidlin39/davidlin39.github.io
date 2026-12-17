@@ -31,9 +31,9 @@ export interface Profile {
 
 export const profile: Profile = {
   name: 'David Lin',
-  eyebrow: 'Ithaca, NY',
+  eyebrow: 'NYC',
   subtitle: [
-    'Electrical & Computer Engineering + Computer Science',
+    'Electrical & Computer Engineering and Computer Science',
     'at Cornell University',
   ],
   intro:
@@ -42,12 +42,12 @@ export const profile: Profile = {
     // PLACEHOLDER image — swap in a real portrait photo.
     src: '/images/portrait.svg',
     alt: 'Portrait of David Lin',
-    caption: 'Cornell University',
+    caption: '',
   },
   links: {
     github: 'https://github.com/davidlin39',
     linkedin: null, // PLACEHOLDER — hidden until set
-    email: null, // PLACEHOLDER — hidden until set
+    email: 'dlin224055@gmail.com',
     resume: '/resume.pdf',
   },
 };
