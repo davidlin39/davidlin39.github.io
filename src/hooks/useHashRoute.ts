@@ -45,9 +45,14 @@ export function scrollToSection(id: string) {
 export function useHomeNav() {
   return useCallback((id: string) => {
     if (window.location.hash.startsWith('#/project/')) {
-      // Go home first, then scroll after render.
+      // Go home first, then scroll once the section has rendered.
       window.location.hash = '';
-      requestAnimationFrame(() => scrollToSection(id));
+      let tries = 0;
+      const attempt = () => {
+        if (document.getElementById(id)) scrollToSection(id);
+        else if (++tries < 20) setTimeout(attempt, 50);
+      };
+      setTimeout(attempt, 50);
     } else {
       history.replaceState(null, '', `#${id}`);
       scrollToSection(id);

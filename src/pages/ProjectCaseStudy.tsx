@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Tag } from '../components/Tag';
 import { projects, type Project } from '../data/projects';
+import { useHomeNav } from '../hooks/useHashRoute';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -61,6 +62,7 @@ function BulletList({ items }: { items: string[] }) {
 
 export function ProjectCaseStudy({ project }: { project: Project }) {
   const cs = project.caseStudy;
+  const goTo = useHomeNav();
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(idx + 1) % projects.length];
   let n = 0;
@@ -75,6 +77,10 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       >
         <a
           href="#projects"
+          onClick={(e) => {
+            e.preventDefault();
+            goTo('projects');
+          }}
           className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted transition-colors hover:text-fg"
         >
           <ArrowLeft size={13} />
