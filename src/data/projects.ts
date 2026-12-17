@@ -120,25 +120,25 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'pico-angry-birds',
-    title: 'Pico Angry Birds',
+    slug: 'pico-de-gallo',
+    title: 'Pico de Gallo',
     description:
-      'Angry Birds on a pair of RP2350 microcontrollers: a physical slingshot controller, Wi-Fi-linked dual boards, custom rigid-body physics, and PIO/DMA-driven VGA at 640×480.',
+      'Our take on Angry Birds — a rooster launched from a real slingshot controller. Two RP2350 boards linked over Wi-Fi, custom rigid-body physics, and software-generated VGA at 640×480.',
     categories: ['hardware', 'software'],
     tags: ['C', 'RP2350', 'MPU6050', 'HX711', 'VGA', 'Wi-Fi', 'Onshape'],
     image: {
       // Real photo — gameplay rendered by the board's software-generated VGA.
       src: '/images/projects/pico/ab_screen.jpg',
-      alt: 'Pico Angry Birds gameplay on a VGA monitor',
+      alt: 'Pico de Gallo gameplay on a VGA monitor',
     },
     team: true,
-    teamNote: '2-person',
+    teamNote: '3-person',
     links: [
       { label: 'GitHub', href: 'https://github.com/davidlin39/Pico-Angry-Birds' },
     ],
     caseStudy: {
       overview:
-        'A physical Angry Birds game: pull a real slingshot, release, and watch the bird fly on a VGA monitor. Two Pico 2 W (RP2350) boards share the work — one inside the slingshot reading force and tilt, the other running the game and drawing video — linked wirelessly over UDP.',
+        'Pico de Gallo is a physical take on Angry Birds: pull a real slingshot, release, and watch the rooster fly on a VGA monitor. Two Pico 2 W (RP2350) boards share the work — one inside the slingshot reading force and tilt, the other running the game and drawing video — linked wirelessly over UDP.',
       problem:
         'The goal was a game you feel in your hands: aim by tilting the slingshot, control power by actually pulling it, get haptic feedback on release. That meant marrying analog sensing and wireless input to a hand-rolled physics engine and a software-generated VGA signal — all within hard real-time budgets on a microcontroller.',
       architecture: [
@@ -150,30 +150,75 @@ export const projects: Project[] = [
       results: [
         'Gameplay at ~60 fps on software-generated 640×480 VGA with wireless controller input at 100 packets/s.',
       ],
+      // Slideshow — real artifacts from docs/images/ in the repo.
       gallery: [
         {
-          src: '/images/projects/pico/ab_system.jpg',
-          alt: 'Assembled system — breadboard, VGA link, and 3D-printed slingshot',
+          src: '/images/projects/pico/ab_screen.jpg',
+          alt: 'Aiming preview on the VGA display at 45° and 50% power',
         },
         {
-          src: '/images/projects/pico/ab_board_top.jpg',
-          alt: 'Hand-soldered buzzer/driver board on the printed frame',
+          src: '/images/projects/pico/ab_gameplay1.jpg',
+          alt: 'First shot — pigs airborne as the fort starts to collapse; the dotted line shows the rooster’s path',
+        },
+        {
+          src: '/images/projects/pico/ab_gameplay2.jpg',
+          alt: 'The crowned pig pops as the fort comes down, earning 5,000 points',
+        },
+        {
+          src: '/images/projects/pico/ab_end_game.jpg',
+          alt: 'Level-clear screen — three stars for clearing the level in four shots',
+        },
+        {
+          src: '/images/projects/pico/ab_system.jpg',
+          alt: 'Assembled system — console breadboard left of the slingshot; controller electronics inside the blue grip',
+        },
+        {
+          src: '/images/projects/pico/ab_system_diagram.png',
+          alt: 'System overview — handheld and VGA boards linked over Wi-Fi',
         },
         {
           src: '/images/projects/pico/ab_cad.jpg',
-          alt: 'Onshape CAD model of the slingshot frame',
+          alt: 'Final CAD model — the wider grip leaves room for the stacked controller boards',
+        },
+        {
+          src: '/images/projects/pico/ab_slicer.jpg',
+          alt: 'The final grip and frame in the slicer, before printing',
         },
         {
           src: '/images/projects/pico/ab_slingshot.png',
-          alt: 'Slingshot assembly sketch — load cells, IMU, band anchors',
+          alt: 'Each band pulls on a separate load cell; the IMU moves with the ball holder',
+        },
+        {
+          src: '/images/projects/pico/ab_old_cad.jpg',
+          alt: 'First printed handle — narrow, with sensor wires running down the outside',
+        },
+        {
+          src: '/images/projects/pico/ab_breadboards.jpg',
+          alt: 'Breadboard prototype — the two HX711 modules along the near edge',
+        },
+        {
+          src: '/images/projects/pico/ab_both_boards.jpg',
+          alt: 'The two boards side by side — BLK and BLU mark the connections between them',
+        },
+        {
+          src: '/images/projects/pico/ab_board_top.jpg',
+          alt: 'Top view of the soldered board stack, showing the vibration motor circuit',
         },
         {
           src: '/images/projects/pico/ab_wiring.jpg',
-          alt: 'Wiring diagrams for the handheld and buzzer boards',
+          alt: 'Handheld-board wiring — Pico 2 W, two HX711 load cells, IMU, and buzzer board',
         },
         {
           src: '/images/projects/pico/ab_vga_wiring.jpg',
-          alt: 'VGA board wiring diagram — breadboard, VGA PCB, DAC',
+          alt: 'VGA board layout — VGA PCB and plug, DAC, and audio on the console breadboard',
+        },
+        {
+          src: '/images/projects/pico/ab_vga.png',
+          alt: 'Console layout — the VGA adapter carries video and the DAC supplies the audio jack',
+        },
+        {
+          src: '/images/projects/pico/ab_cores_diagram.png',
+          alt: 'How the work splits across the two cores on each board',
         },
       ],
     },

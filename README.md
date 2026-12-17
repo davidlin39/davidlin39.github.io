@@ -34,7 +34,7 @@ components to update the site.
 - **Resume** — replace `public/resume.pdf` (currently a placeholder PDF).
 - **Project images** — covers in `public/images/projects/` are generated
   placeholders styled per category (software → app/terminal screenshot,
-  hardware → schematic sheet/die layout/scope trace). Pico Angry Birds uses
+  hardware → schematic sheet/die layout/scope trace). Pico de Gallo uses
   real photos and drawings from the repo. Swap in real screenshots/photos
   (keep the same filenames, or update `image.src` in `projects.ts`).
 - **Experience** — `experience.ts` ships with one example entry marked
