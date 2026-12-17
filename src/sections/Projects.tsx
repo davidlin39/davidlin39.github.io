@@ -115,7 +115,7 @@ export function Projects() {
                 {p.team && (
                   <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
                     <Users size={12} />
-                    Team project{p.teamNote ? ` · ${p.teamNote}` : ''}
+                    {p.teamNote || 'Team project'}
                   </p>
                 )}
                 <p className="mt-2.5 max-w-lg text-[15px] leading-relaxed text-muted">

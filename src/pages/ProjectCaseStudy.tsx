@@ -96,7 +96,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           {project.team && (
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
               <Users size={12} />
-              Team project{project.teamNote ? ` · ${project.teamNote}` : ''}
+              {project.teamNote || 'Team project'}
             </span>
           )}
         </div>
