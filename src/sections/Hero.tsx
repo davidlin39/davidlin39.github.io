@@ -94,14 +94,16 @@ export function Hero() {
             ))}
           </motion.p>
 
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.24, ease }}
-            className="mt-8 max-w-md text-[15px] leading-relaxed text-muted"
+            className="mt-8 max-w-md space-y-4 text-[15px] leading-relaxed text-muted"
           >
-            {profile.intro}
-          </motion.p>
+            {profile.intro.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}

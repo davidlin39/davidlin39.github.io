@@ -12,8 +12,8 @@ export interface Profile {
   eyebrow: string;
   /** One-line subtitle under the name. */
   subtitle: string[];
-  /** Intro paragraph in the hero. */
-  intro: string;
+  /** Intro paragraphs in the hero. */
+  intro: string[];
   /** Portrait image. Replace public/images/portrait.svg with a real photo
    *  (e.g. public/images/portrait.jpg) and update `src` below. */
   portrait: { src: string; alt: string; caption: string };
@@ -36,8 +36,10 @@ export const profile: Profile = {
     'Electrical & Computer Engineering and Computer Science',
     'at Cornell University',
   ],
-  intro:
-    "I build systems across the hardware-software stack — from custom AI accelerators, multicore processors, and embedded/analog hardware to full-stack applications. Previously, I researched NPU deployment in the Zhang Research Group, interned in failure analysis at Power Integrations, and TA'd circuits at Cornell.",
+  intro: [
+    "Hi, I'm David! I'm an engineering student at Cornell interested in building systems across the hardware-software stack. My interests range from computer architecture and digital circuit design to full-stack development and machine learning.",
+    'When I’m away from my keyboard, I’m usually checking out a stand-up comedy show, getting lost in a playlist, or exploring a new trail.',
+  ],
   portrait: {
     src: '/images/portrait.jpg',
     alt: 'Portrait of David Lin',
