@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>David Lin — ECE + CS @ Cornell</title>
+    <meta
+      name="description"
+      content="David Lin is an Electrical & Computer Engineering and Computer Science student at Cornell University, building systems across the hardware–software stack."
+    />
+    <meta name="theme-color" content="#FAF9F6" />
+    <link rel="canonical" href="https://davidlin39.github.io/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://davidlin39.github.io/" />
+    <meta property="og:title" content="David Lin — ECE + CS @ Cornell" />
+    <meta
+      property="og:description"
+      content="Engineering student at Cornell building systems across the hardware–software stack: computer architecture, digital design, full-stack development, and machine learning."
+    />
+    <meta property="og:image" content="https://davidlin39.github.io/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="David Lin — ECE + CS @ Cornell" />
+    <meta
+      name="twitter:description"
+      content="Engineering student at Cornell building systems across the hardware–software stack."
+    />
+    <meta name="twitter:image" content="https://davidlin39.github.io/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "David Lin",
+        "url": "https://davidlin39.github.io/",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Cornell University"
+        },
+        "sameAs": ["https://github.com/davidlin39"]
+      }
+    </script>
+
+    <!-- Set the theme before first paint to avoid a flash of the wrong mode. -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var dark =
+            stored === 'dark' ||
+            (stored !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
