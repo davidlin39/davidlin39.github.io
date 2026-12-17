@@ -22,10 +22,10 @@ function Section({
 }) {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.55, ease }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.45, ease }}
       className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-8 md:py-12"
     >
       <div className="md:col-span-4">
@@ -155,7 +155,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           </Section>
         )}
         {cs.problem && (
-          <Section index={num()} title="Problem">
+          <Section index={num()} title="Motivation">
             <p>{cs.problem}</p>
           </Section>
         )}
@@ -196,10 +196,10 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       <motion.a
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.4 }}
         href={`#/project/${next.slug}`}
-        className="group mt-8 flex items-center justify-between border border-line px-6 py-6 transition-colors hover:border-fg md:px-8"
+        className="group mt-8 flex items-center justify-between rounded-xl border border-line px-6 py-6 transition-colors hover:border-fg md:px-8"
       >
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">

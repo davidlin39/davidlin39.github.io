@@ -1,4 +1,4 @@
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/profile';
 import { Reveal } from '../components/Reveal';
 
@@ -6,7 +6,6 @@ export function Footer() {
   const { links } = profile;
   const contacts = [
     { href: links.email ? `mailto:${links.email}` : null, label: 'Email', icon: Mail },
-    { href: links.github, label: 'GitHub', icon: Github },
     { href: links.linkedin, label: 'LinkedIn', icon: Linkedin },
   ].filter((l): l is { href: string; label: string; icon: typeof Mail } => Boolean(l.href));
 
