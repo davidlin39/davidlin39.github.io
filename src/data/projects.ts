@@ -86,7 +86,7 @@ export const projects: Project[] = [
     slug: 'vla-to-npu',
     title: 'VLA to NPU',
     description:
-      'End-to-end deployment of the 450M-parameter SmolVLA model on an AMD Ryzen AI XDNA1 NPU using Allo and hand-written bf16 AIE kernels — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
+      'End-to-end deployment of the 450M-parameter SmolVLA model on an AMD Ryzen AI XDNA1 NPU — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
     categories: ['software', 'hardware'],
     tags: ['Python', 'C++', 'MLIR', 'AMD XDNA NPU', 'Allo', 'SmolVLA'],
     image: {
