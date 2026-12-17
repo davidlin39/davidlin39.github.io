@@ -101,7 +101,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
             </span>
           )}
           {project.award && (
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-award">
               <Trophy size={12} />
               {project.award}
             </span>
