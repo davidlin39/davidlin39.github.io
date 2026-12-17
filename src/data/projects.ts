@@ -244,20 +244,44 @@ export const projects: Project[] = [
     slug: 'riscv-multicore',
     title: 'Multicore RISC-V Processor',
     description:
-      'A multicore RISC-V processor designed and verified in Verilog — multiple cores sharing memory over an interconnect, validated against architectural tests and benchmarks.',
+      '4-core TinyRV2 RISC-V processor in Verilog with private instruction caches, a shared 4-bank data cache over six ring networks, 365 passing tests, and 1.97× mean speedup across multi-threaded C benchmarks.',
     categories: ['hardware'],
-    tags: ['Verilog', 'RISC-V', 'Computer Architecture'],
+    tags: ['Verilog', 'RISC-V', 'C', 'PyMTL', 'Computer Architecture'],
     image: {
       src: '/images/projects/riscv-multicore.svg',
       alt: 'Multicore RISC-V processor block diagram',
     },
-    links: [],
+    team: true,
+    teamNote: '2-person',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/davidlin39/Multicore-RISC-V-Processor' },
+    ],
     caseStudy: {
-      // PLACEHOLDER — fill in details you can stand behind:
-      // pipeline depth, cache/coherence scheme, ISA subset, verification
-      // strategy, and measured results (IPC, area, benchmark outcomes).
       overview:
-        'Design and verification of a multicore RISC-V processor in Verilog. This case study is a scaffold — details will be added as the write-up is prepared.',
+        'A complete single-core baseline and 4-core TinyRV2 RISC-V system built in Verilog RTL (ECE 4750 at Cornell), composing custom processor cores, private instruction caches, a shared 4-bank data cache, and six parameterized ring networks over latency-insensitive val/rdy interfaces. Verified end-to-end in PyMTL against functional-level models and evaluated on five cross-compiled C microbenchmarks, including custom single- and multi-threaded merge sort implementations.',
+      problem:
+        'Scaling single-core instruction-level parallelism through wider superscalar and out-of-order pipelines incurs superlinear hardware growth in issue queues, bypass networks, and reorder buffers. Exploiting thread-level parallelism across multiple cores avoids that scaling wall, but introduces shared-memory bank contention, interconnect latency, and Amdahl\'s-law limits from serial program phases. We built both a single-core baseline and a 4-core system to measure those hardware-software trade-offs directly in cycle-accurate RTL simulation.',
+      architecture: [
+        'System topology: The single-core baseline wires one TinyRV2 processor (32-bit core-to-cache interface, 128-bit cache-line memory interface) directly to a private I-cache and D-cache. The 4-core alternative pairs four processors with four private read-only instruction caches (eliminating instruction-fetch network traffic) and a shared four-bank data cache so concurrent accesses to different address banks proceed in parallel without a coherence protocol.',
+        'Ring networks & message routing: Six instances of a modular 4-router ring network form three request/response network pairs — a CacheNet connecting the 4 cores to the 4 D-cache banks, plus two MemNets connecting the 4 I-caches and 4 D-cache banks to main memory\'s two ports. Each router contains three 4-entry input queues, three clockwise-only route units (eject on router-ID match, else forward), and three fixed-priority switch units favoring in-flight ring traffic over local injection to prevent queue saturation. Upstream adapters route using the address\'s two bank bits and tag the source core ID; downstream adapters preserve that ID in the cache\'s opaque field so responses return to the requesting core.',
+        'Multi-threaded C merge sort: The single-threaded baseline implements a top-down merge sort (guaranteed O(n log n) with sequential, cache-friendly accesses) using a single pre-allocated scratch buffer. The multi-threaded version splits the array into four blocks with dedicated scratch slices, spawns blocks 1–3 onto worker cores while core 0 sorts block 0, joins the workers, and performs two pairwise merges into the scratch array followed by a final merge back in place (falling back to serial execution when fewer workers are available).',
+        'Incremental verification: Assertion-based PyMTL harnesses validated every layer bottom-up — route units, switch units, routers, and the full ring network (all source–destination pairs, many-to-one contention, and seeded random traffic with unordered sink matching and delays) — followed by cache/memory integration tests, FL-vs-RTL TinyRV2 assembly suites, shared-line multicore memory tests, and native plus simulated C sort tests checking element-wise correctness and zero net heap usage.',
+      ],
+      contributions: [
+        'Implemented the verification test suites across the ring network, cache/memory integration, and single-/multicore FL-vs-RTL system tests (353 hardware tests and 12 C sorting tests).',
+        'Implemented the final single-threaded and multi-threaded C merge sort algorithms and unit tests covering edge cases, duplicate and negative keys, scratch-buffer guard checks, and 1–4 worker scaling.',
+        'Ran and analyzed the full RTL benchmark evaluation across all five microbenchmarks (25 configurations), quantifying cycle counts, speedups, and core-0 CPI trade-offs.',
+      ],
+      challenges: [
+        'Interconnect latency overhead: Clockwise-only routing keeps the route unit to a simple 2-way eject/forward decision, but forces every non-local core-to-bank round trip around all 4 hops — increasing cycle counts on serial programs by 16.5%–44.6% on the 4-core hardware.',
+        'Shared-line memory correctness: Ensuring concurrent writes from different cores never clobbered neighboring words on the same 16-byte cache line required targeted multicore memory tests with strided dirty-line evictions, randomized reloads, and injected stalls/delays.',
+        'Amdahl\'s-law serial bottleneck: Even with 4-way parallel block sorting, core 0 still performs scratch allocation, worker synchronization, and two serial full-array merge passes, capping overall sort speedup at 1.88× over the single-core baseline.',
+      ],
+      results: [
+        'Passed all 353 hardware/system tests (9 route unit, 6 switch unit, 18 router, 13 ring network, 59 cache/memory integration, 116 single-core FL/RTL, 118 multicore FL/RTL, 12 multicore memory, 2 basic) and all 12 C sorting tests.',
+        'All 25 RTL benchmark runs passed across vvadd, mfilt, cmult, bsearch, and sort, reaching a 1.97× mean speedup with 4 workers over the single-core baseline (bsearch 2.29×, mfilt 2.16×, cmult 2.16×, sort 1.88×, vvadd 1.47×).',
+        'Cut 100-element sort cycles by 46.8% versus the single-core baseline (75,598 → 40,206 cycles) and achieved a 2.36× speedup over 1-worker execution on the same 4-core hardware (94,697 → 40,206 cycles), reducing core 0\'s committed instructions from 14,794 to 6,377.',
+      ],
     },
   },
   {
