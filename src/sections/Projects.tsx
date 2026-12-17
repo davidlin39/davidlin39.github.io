@@ -121,7 +121,7 @@ export function Projects() {
                       </p>
                     )}
                     {p.award && (
-                      <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+                      <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-award">
                         <Trophy size={12} />
                         {p.award}
                       </p>

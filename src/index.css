@@ -22,6 +22,7 @@
   --color-accent-fg: var(--accent-fg);
   --color-cat-software: var(--cat-software);
   --color-cat-hardware: var(--cat-hardware);
+  --color-award: var(--award);
 }
 
 :root {
@@ -34,6 +35,7 @@
   --accent-fg: #faf9f6;
   --cat-software: #44679c;
   --cat-hardware: #b31b1b;
+  --award: #8a5628;
 }
 
 .dark {
@@ -46,6 +48,7 @@
   --accent-fg: #171613;
   --cat-software: #89a8cf;
   --cat-hardware: #d4584f;
+  --award: #c9945d;
 }
 
 html {
