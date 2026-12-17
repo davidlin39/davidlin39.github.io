@@ -39,8 +39,7 @@ export const profile: Profile = {
   intro:
     "Hi, I'm David! I'm an engineering student at Cornell interested in building systems across the hardware-software stack. My interests range from computer architecture and digital circuit design to full-stack development and machine learning.",
   portrait: {
-    // PLACEHOLDER image — swap in a real portrait photo.
-    src: '/images/portrait.svg',
+    src: '/images/portrait.jpg',
     alt: 'Portrait of David Lin',
     caption: '',
   },
