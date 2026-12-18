@@ -244,7 +244,6 @@ export const projects: Project[] = [
       results: [
         '100% on 353 hardware/system tests and 12 C sorting tests.',
         '1.97× average 4-worker speedup over single-core RTL across 5 benchmarks (bsearch 2.29×, mfilt 2.16×, cmult 2.16×, sort 1.88×, vvadd 1.47×).',
-        '46.8% cycle reduction on 100-element sort vs. single-core and 2.36× speedup vs. 1 worker on 4-core hardware.',
       ],
     },
   },
