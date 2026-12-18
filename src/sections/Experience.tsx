@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { Tag } from '../components/Tag';
@@ -26,9 +27,13 @@ export function Experience() {
                         href={entry.orgUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="underline-offset-4 hover:underline"
+                        className="group inline-flex items-baseline gap-1.5 underline-offset-4 transition-colors hover:text-accent hover:underline"
                       >
                         {entry.org}
+                        <ArrowUpRight
+                          size={18}
+                          className="shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                        />
                       </a>
                     ) : (
                       entry.org

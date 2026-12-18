@@ -30,11 +30,13 @@ export interface ExperienceEntry {
 export const experience: ExperienceEntry[] = [
   {
     org: 'Power Integrations, Inc.',
+    orgUrl: 'https://www.power.com/',
     role: 'Failure Analysis Intern',
     dates: 'Jun 2026 — Aug 2026',
   },
   {
     org: 'Zhang Research Group',
+    orgUrl: 'https://zhang.ece.cornell.edu/',
     role: 'Research Assistant',
     dates: 'Jan 2026 — May 2026',
   },
