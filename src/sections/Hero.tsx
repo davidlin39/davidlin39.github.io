@@ -58,10 +58,10 @@ function TypedGreeting() {
       </span>
       <span aria-hidden="true" className="absolute inset-0">
         {typedPrefix}
-        {typedName && <span className="text-blue-600 dark:text-blue-400">{typedName}</span>}
+        {typedName && <span className="text-accent">{typedName}</span>}
         {!prefersReducedMotion && (
           <span
-            className={`ml-1 inline-block h-[0.78em] w-[2px] align-[-0.06em] bg-blue-600 dark:bg-blue-400 ${
+            className={`ml-1 inline-block h-[0.78em] w-[2px] align-[-0.06em] bg-accent ${
               paused ? 'typing-cursor' : ''
             }`}
           />
