@@ -44,7 +44,7 @@ export function Nav({ onHome }: NavProps) {
             if (onHome) handleSection('top');
             else window.location.hash = '';
           }}
-          className="font-serif text-2xl tracking-tight"
+          className="font-script text-3xl font-semibold tracking-normal"
         >
           David Lin<span className="text-accent">.</span>
         </a>
