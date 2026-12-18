@@ -46,7 +46,7 @@ export function Nav({ onHome }: NavProps) {
           }}
           className="font-script text-3xl font-semibold tracking-normal"
         >
-          David Lin<span className="text-accent">.</span>
+          David Lin
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
