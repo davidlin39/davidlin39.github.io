@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { Tag } from '../components/Tag';
@@ -16,19 +17,20 @@ export function Experience() {
           return (
             <Reveal key={`${entry.org}-${entry.role}`} delay={i * 0.06}>
               <div className="grid gap-4 border-t border-line py-8 last:border-b md:grid-cols-12 md:gap-8">
-                <div className="font-mono text-sm text-muted md:col-span-1 md:pt-1">
-                  {String(i + 1).padStart(2, '0')}
-                </div>
-                <div className={hasDetails ? 'md:col-span-4' : 'md:col-span-7'}>
+                <div className={hasDetails ? 'md:col-span-5' : 'md:col-span-8'}>
                   <h3 className="font-serif text-2xl leading-tight md:text-3xl">
                     {entry.orgUrl ? (
                       <a
                         href={entry.orgUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="underline-offset-4 hover:underline"
+                        className="group inline-flex items-baseline gap-1.5 underline-offset-4 transition-colors hover:text-accent hover:underline"
                       >
                         {entry.org}
+                        <ArrowUpRight
+                          size={18}
+                          className="shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                        />
                       </a>
                     ) : (
                       entry.org
