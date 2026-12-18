@@ -65,7 +65,10 @@ export const projects: Project[] = [
       src: '/images/projects/fridge-check.png',
       alt: 'Fridge Check mobile app screenshots',
     },
-    links: [{ label: 'GitHub', href: 'https://github.com/davidlin39/Fridge-Check' }],
+    links: [
+      { label: 'Live Demo', href: 'https://fridge-check-15qf.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/davidlin39/Fridge-Check' },
+    ],
     caseStudy: {
       overview:
         'An Expo + React Native grocery assistant backed by FastAPI, Supabase, and the OpenAI API. Scans fridge photos and recipes, tracks inventory and expiry, and generates personalized shopping lists.',
