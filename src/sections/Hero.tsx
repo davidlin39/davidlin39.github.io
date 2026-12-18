@@ -6,7 +6,9 @@ import { useHomeNav } from '../hooks/useHashRoute';
 import { FigureFrame } from '../components/FigureFrame';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const GREETING = "Hey, I'm David";
+const GREETING_PREFIX = "Hey, I'm ";
+const GREETING_NAME = 'David';
+const GREETING = GREETING_PREFIX + GREETING_NAME;
 
 function TypedGreeting() {
   const prefersReducedMotion = useReducedMotion();
@@ -38,6 +40,8 @@ function TypedGreeting() {
 
   const visibleCount = prefersReducedMotion ? GREETING.length : count;
   const typed = GREETING.slice(0, visibleCount);
+  const typedPrefix = typed.slice(0, GREETING_PREFIX.length);
+  const typedName = typed.slice(GREETING_PREFIX.length);
   const done = visibleCount >= GREETING.length;
   const paused = (!deleting && done) || (deleting && visibleCount === 0);
 
@@ -53,7 +57,8 @@ function TypedGreeting() {
         {GREETING}
       </span>
       <span aria-hidden="true" className="absolute inset-0">
-        {typed}
+        {typedPrefix}
+        {typedName && <span className="text-blue-600 dark:text-blue-400">{typedName}</span>}
         {!prefersReducedMotion && (
           <span
             className={`ml-1 inline-block h-[0.78em] w-[2px] align-[-0.06em] bg-accent ${
