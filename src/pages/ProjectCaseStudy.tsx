@@ -136,7 +136,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           <img
             src={project.image.src}
             alt={project.image.alt}
-            className="aspect-[16/9] w-full object-cover"
+            className="aspect-[4/3] w-full object-cover"
           />
         </FigureFrame>
       </motion.div>
