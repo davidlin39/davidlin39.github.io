@@ -242,7 +242,7 @@ export const projects: Project[] = [
       problem:
         'Wider superscalar/out-of-order single cores suffer superlinear hardware growth in issue queues and bypass networks. Multicore thread-level parallelism scales better, but adds interconnect latency and serial limits — trade-offs we measured directly in RTL.',
       results: [
-        '100% pass rate on 353 hardware/system tests and 12 C sorting tests.',
+        '100% on 353 hardware/system tests and 12 C sorting tests.',
         '1.97× average 4-worker speedup over single-core RTL across 5 benchmarks (bsearch 2.29×, mfilt 2.16×, cmult 2.16×, sort 1.88×, vvadd 1.47×).',
         '46.8% cycle reduction on 100-element sort vs. single-core and 2.36× speedup vs. 1 worker on 4-core hardware.',
       ],
@@ -270,7 +270,7 @@ export const projects: Project[] = [
       problem:
         'Low-voltage earbud drivers must supply ≥1 mW into a 32 Ω speaker across an audio band while meeting tight idle-power, distortion, and phase-margin targets.',
       results: [
-        'Monotonic 8-bit DAC across all 256 inputs (227–770 mV, 2.13 mV/LSB) with peak |INL| / |DNL| of 0.341 / 0.363 LSB; registering digital inputs reduced switching glitch from 13.87 mV to 9.02 mV.',
+        'Monotonic 8-bit DAC with minimal switching glitches.',
         'Achieved 0.066 dB / 5.962 dB gain at 1 kHz (0 / 6 dB modes) with 105° / 132° nominal phase margin (target ≥60°).',
         'Delivered 1.01 mW (target ≥1 mW) into 32 Ω at 1 kHz with ~6.61 mW idle power (target ≤7 mW) and 3.66% THD (2nd–5th harmonics).',
         'All physical layouts through the DAC level (transmission gates, 4-to-16 decoder, and ladder) pass DRC and LVS in 45 nm CMOS.',
