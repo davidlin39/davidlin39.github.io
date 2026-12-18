@@ -38,7 +38,7 @@ export const profile: Profile = {
   ],
   intro: [
     "Hi, I'm David! I'm an engineering student at Cornell interested in building systems across the hardware-software stack. My interests range from computer architecture and digital circuit design to full-stack development and machine learning.",
-    'When I’m away from my keyboard, I’m usually checking out a stand-up comedy show, getting lost in a playlist, or exploring a new trail.',
+    'When I’m away from my keyboard, I’m usually getting lost in a playlist or exploring a new trail.',
   ],
   portrait: {
     src: '/images/portrait.jpg',
