@@ -94,7 +94,6 @@ def vla():
             if c < 3:
                 yy = y+s/2
                 b += f'<line x1="{x+s}" y1="{yy}" x2="{x+s+g}" y2="{yy}" stroke="{INK}" stroke-width="2.5" opacity="0.55"/><circle cx="{x+s+g/2}" cy="{yy}" r="4" fill="{INK}" opacity="0.55"/>'
-    b += titleblock("DL-02","VLA-NPU")
     return svg(b)
 
 # ── HARDWARE: timing waveform ────────────────────────────────────────────────
@@ -115,7 +114,6 @@ def reaction():
           f'<polygon points="490,575 504,568 504,582" fill="{ACCENT}"/>'
           f'<polygon points="720,575 706,568 706,582" fill="{ACCENT}"/>'
           f'<text x="605" y="618" font-size="24" text-anchor="middle" letter-spacing="2" fill="{ACCENT}">Δt</text>')
-    b += titleblock("DL-03","REACTION TIME")
     return svg(b)
 
 # ── HARDWARE: SoC block diagram ──────────────────────────────────────────────
@@ -135,7 +133,6 @@ def riscv_mc():
           f'<line x1="625" y1="{y0+284}" x2="625" y2="{y0+344}" stroke="{INK}" stroke-width="2.5" opacity="0.6"/>'
           f'<rect x="475" y="{y0+344}" width="300" height="70" fill="none" stroke="{INK}" stroke-width="3.5"/>'
           f'<text x="625" y="{y0+388}" font-size="21" text-anchor="middle" letter-spacing="4" fill="{INK}">MEM</text>')
-    b += titleblock("DL-04","RV32 MULTICORE")
     return svg(b)
 
 # ── HARDWARE: schematic sheet ────────────────────────────────────────────────
