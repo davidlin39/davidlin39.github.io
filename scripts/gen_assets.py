@@ -94,7 +94,6 @@ def vla():
             if c < 3:
                 yy = y+s/2
                 b += f'<line x1="{x+s}" y1="{yy}" x2="{x+s+g}" y2="{yy}" stroke="{INK}" stroke-width="2.5" opacity="0.55"/><circle cx="{x+s+g/2}" cy="{yy}" r="4" fill="{INK}" opacity="0.55"/>'
-    b += f'<text x="{x0}" y="{y0+3*(s+g)+54}" font-size="20" letter-spacing="5" fill="{MUTED}">PHOENIX AIE ARRAY · BF16 KERNELS</text>'
     b += titleblock("DL-02","VLA-NPU")
     return svg(b)
 
