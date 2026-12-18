@@ -81,7 +81,7 @@ export const projects: Project[] = [
     slug: 'pico-de-gallo',
     title: 'Pico de Gallo',
     description:
-      'Our take on Angry Birds — a rooster launched from a real slingshot controller. Two RP2350 boards linked over Wi-Fi, custom rigid-body physics, and software-generated VGA at 640×480.',
+      'Our take on Angry Birds — a rooster launched from a real slingshot controller. Two RP2350 boards linked over Wi-Fi, custom physics, and software-generated VGA.',
     categories: ['software', 'hardware'],
     tags: ['C', 'RP2350', 'VGA', 'Wi-Fi', 'Onshape'],
     image: {
@@ -99,7 +99,7 @@ export const projects: Project[] = [
       overview:
         'A physical take on Angry Birds using two RP2350 (Pico 2 W) boards linked over Wi-Fi UDP: a slingshot controller measuring pull force and tilt, and a console board running custom physics and 640×480 VGA output.',
       problem:
-        'Deliver a tactile slingshot game — tilt to aim, pull for power, haptics on release — by combining analog sensing, wireless telemetry, rigid-body physics, and software-generated VGA within tight microcontroller real-time budgets.',
+        'Deliver a tactile slingshot game — tilt to aim, pull for power, haptics on release — by combining analog sensing, wireless telemetry, custom physics, and software-generated VGA within tight microcontroller real-time budgets.',
       results: [
         '~60 fps gameplay on software-generated 640×480 VGA with 100 packets/s wireless slingshot telemetry.',
       ],
@@ -107,71 +107,59 @@ export const projects: Project[] = [
       gallery: [
         {
           src: '/images/projects/pico/ab_screen.jpg',
-          alt: 'Aiming preview on the VGA display at 45° and 50% power',
+          alt: 'Starting screen',
         },
         {
           src: '/images/projects/pico/ab_gameplay1.jpg',
-          alt: 'First shot',
+          alt: 'Whoosh!',
         },
         {
           src: '/images/projects/pico/ab_gameplay2.jpg',
-          alt: 'The crowned pig pops as the fort comes down, earning 5,000 points',
+          alt: 'Victory!',
         },
         {
           src: '/images/projects/pico/ab_end_game.jpg',
-          alt: 'Level-clear screen',
-        },
-        {
-          src: '/images/projects/pico/ab_system.jpg',
-          alt: 'Assembled system',
+          alt: 'End screen',
         },
         {
           src: '/images/projects/pico/ab_system_diagram.png',
           alt: 'System overview',
         },
         {
-          src: '/images/projects/pico/ab_cad.jpg',
-          alt: 'Final CAD model',
-        },
-        {
-          src: '/images/projects/pico/ab_slicer.jpg',
-          alt: 'The final grip and frame in the slicer, before printing',
+          src: '/images/projects/pico/ab_system.jpg',
+          alt: 'Assembled system',
         },
         {
           src: '/images/projects/pico/ab_slingshot.png',
-          alt: 'Each band pulls on a separate load cell; the IMU moves with the ball holder',
+          alt: 'Final CAD sketch',
         },
         {
-          src: '/images/projects/pico/ab_old_cad.jpg',
-          alt: 'First printed handle',
+          src: '/images/projects/pico/ab_cad.jpg',
+          alt: 'Final CAD',
         },
         {
-          src: '/images/projects/pico/ab_breadboards.jpg',
-          alt: 'Breadboard prototype',
-        },
-        {
-          src: '/images/projects/pico/ab_both_boards.jpg',
-          alt: 'The two boards side by side',
-        },
-        {
-          src: '/images/projects/pico/ab_board_top.jpg',
-          alt: 'Top view of the soldered board stack, showing the vibration motor circuit',
-        },
-        {
-          src: '/images/projects/pico/ab_wiring.jpg',
-          alt: 'Handheld-board wiring',
+          src: '/images/projects/pico/ab_slicer.jpg',
+          alt: 'Preparing for print',
         },
         {
           src: '/images/projects/pico/ab_vga_wiring.jpg',
-          alt: 'VGA board layout',
+          alt: 'Breadboard layout',
         },
         {
-          src: '/images/projects/pico/ab_vga.png',
-          alt: 'Console layout',
+          src: '/images/projects/pico/ab_breadboards.jpg',
+          alt: 'Breadboard',
+        },
+        {
+          src: '/images/projects/pico/ab_both_boards.jpg',
+          alt: 'Individual PCBs',
+        },
+        {
+          src: '/images/projects/pico/ab_board_top.jpg',
+          alt: 'PCB stack',
         },
         {
           src: '/images/projects/pico/ab_cores_diagram.png',
-          alt: 'How the work splits across the two cores on each board',
+          alt: 'Workload between cores',
         },
       ],
     },
@@ -180,7 +168,7 @@ export const projects: Project[] = [
     slug: 'reaction-time-game',
     title: 'Reaction Time Game',
     description:
-      'Bare-metal 1- and 2-player reaction-time game on the FRDM-KL46Z microcontroller with millisecond SysTick timing, randomized delays, false-start detection, and three difficulty modes.',
+      '1- and 2-player reaction-time game on the FRDM-KL46Z microcontroller with randomized delays, false-start detection, and three difficulty modes.',
     categories: ['software', 'hardware'],
     tags: ['C', 'FRDM-KL46Z', 'Embedded Systems'],
     image: {
@@ -192,12 +180,12 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'A 1- and 2-player embedded reaction-time game written in bare-metal C on the NXP FRDM-KL46Z (ARM Cortex-M0+). Uses register-level GPIO for buttons and LEDs, a 1 ms SysTick hardware timer for millisecond reaction measurement, and a 6-state FSM over a serial console menu.',
+        'A 1- and 2-player embedded reaction-time game written in C on the FRDM-KL46Z (ARM Cortex-M0+). Uses register-level GPIO for buttons and LEDs, a hardware timer for reaction measurement, and a 6-state FSM over a serial console menu.',
       problem:
-        'Building a responsive head-to-head reaction game on a bare-metal microcontroller requires accurate millisecond timing, unpredictable go-signal delays, button debouncing, and deterministic false-start handling without an OS.',
+        'Building a reaction-time game requires accurate timing, unpredictable go-signal delays, button debouncing, and deterministic false-start handling.',
       results: [
         '6-state FSM (MENU, WAIT_START, ARMED, GO, RESULT, GAME_OVER) with register-level GPIO for onboard switches (PORTC with pull-ups) and LEDs (green GO signal on PTD5, red false-start indicator on PTE29).',
-        '1 ms SysTick interrupt timer driving millisecond reaction-time readouts, 50 ms button-release debouncing, and a timestamp-seeded LCG PRNG for randomized wait intervals.',
+        'Hardware interrupt timer driving reaction-time readouts, 50 ms button-release debouncing, and a timestamp-seeded LCG PRNG for randomized wait intervals.',
         'Three UART-configurable difficulty levels: Easy (2.5–5.0 s delay, false start restarts, first to 3), Medium (1.5–3.5 s, false start loses, first to 5), and Hard (0.5–2.0 s, false start loses, first to 7).',
       ],
     },
@@ -206,7 +194,7 @@ export const projects: Project[] = [
     slug: 'vla-to-npu',
     title: 'VLA to NPU',
     description:
-      'End-to-end deployment of the 450M-parameter SmolVLA model on an AMD Ryzen AI XDNA1 NPU — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
+      'End-to-end deployment of a SmolVLA model on an AMD Ryzen AI XDNA1 NPU — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
     categories: ['software', 'hardware'],
     tags: ['Python', 'C++', 'SmolVLA'],
     image: {
@@ -237,7 +225,7 @@ export const projects: Project[] = [
     slug: 'riscv-multicore',
     title: 'Multicore RISC-V Processor',
     description:
-      '4-core TinyRV2 RISC-V processor in Verilog with private instruction caches, a shared 4-bank data cache over six ring networks, 365 passing tests, and 1.97× mean speedup across multi-threaded C benchmarks.',
+      '4-core TinyRV2 RISC-V processor in Verilog with private instruction caches and a shared 4-bank data cache over six ring networks.',
     categories: ['hardware'],
     tags: ['Verilog', 'RISC-V', 'C', 'Computer Architecture'],
     image: {
