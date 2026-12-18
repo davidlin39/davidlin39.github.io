@@ -180,8 +180,7 @@ export const projects: Project[] = [
     caseStudy: {
       overview:
         'A 1- and 2-player embedded reaction-time game written in C on the FRDM-KL46Z (ARM Cortex-M0+). Uses register-level GPIO for buttons and LEDs, a hardware timer for reaction measurement, and a 6-state FSM over a serial console menu.',
-      problem:
-        'Building a reaction-time game requires accurate timing, unpredictable go-signal delays, button debouncing, and deterministic false-start handling.',
+      problem: 'Build a reaction-time game on a microcontroller.',
       results: [
         '6-state FSM (MENU, WAIT_START, ARMED, GO, RESULT, GAME_OVER) with register-level GPIO for onboard switches and LEDs (green GO signal and red false start).',
         'Hardware interrupt timer driving reaction-time readouts, button debouncing, and randomized wait intervals.',
@@ -214,9 +213,9 @@ export const projects: Project[] = [
         'Real-time VLA inference (10–100 Hz) typically relies on power-hungry GPUs unsuitable for battery-powered robots. AMD\'s XDNA1 NPU delivers high throughput at low power, but mapping a full VLA stack requires custom bf16 kernels, dynamic GEMM tiling within 64 KB local tile memories, and low-overhead host orchestration.',
       results: [
         '2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in IEEE FCCM 2026); verified end-to-end on the PushT simulation task.',
-        '130× end-to-end NPU latency reduction from 654 s to 5 s (tile optimizations and unified C++ host).',
+        '130× end-to-end NPU latency reduction (tile optimizations and unified C++ host).',
         '8–54× speedups on vectorized AIE kernels over scalar LUT baselines (GeLU ~54×, SiLU ~31×, Cos ~23×, Sin ~21×, LN/RMSNorm ~12×, Softmax ~8×).',
-        'Dynamic GEMM tiling agent matched optimal configs on 58–68% of unseen shapes with no search (3–13% penalty on misses).',
+        'Dynamic GEMM tiling agent matched optimal configs on 58–68% of unseen shapes.',
       ],
     },
   },
