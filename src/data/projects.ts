@@ -93,6 +93,7 @@ export const projects: Project[] = [
     teamNote: '3-person',
     links: [
       { label: 'GitHub', href: 'https://github.com/davidlin39/Pico-Angry-Birds' },
+      { label: 'Video', href: 'https://youtu.be/dS0gstd5zM0' },
     ],
     caseStudy: {
       overview:
