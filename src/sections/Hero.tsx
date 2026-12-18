@@ -93,7 +93,7 @@ export function Hero() {
               transition={{ duration: 0.6, ease }}
               className="mb-8 flex flex-wrap items-center gap-3"
             >
-              <p className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+              <p className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
                 <span className="size-1.5 rounded-full bg-accent" />
                 {profile.eyebrow}
               </p>
@@ -105,10 +105,11 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.16, ease }}
-            className="mt-6 font-serif text-xl leading-snug text-muted md:text-2xl"
+            className="mt-6 text-lg leading-snug text-muted text-balance md:text-xl"
           >
             {profile.subtitle.map((line, i) => (
-              <span key={i} className={`block ${i === 1 ? 'italic' : ''}`}>
+              <span key={i} className={i === 1 ? 'italic md:block' : 'md:block'}>
+                {i > 0 && <span className="md:hidden"> </span>}
                 {line}
               </span>
             ))}
@@ -133,7 +134,7 @@ export function Hero() {
           >
             <button
               onClick={() => goTo('projects')}
-              className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-bg transition-colors hover:bg-accent"
+              className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-bg transition-colors hover:bg-accent"
             >
               Projects
               <ArrowDown size={14} className="transition-transform group-hover:translate-y-0.5" />
@@ -143,7 +144,7 @@ export function Hero() {
                 href={links.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-fg px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 rounded-full border border-fg px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] transition-colors hover:border-accent hover:text-accent"
               >
                 <FileText size={14} />
                 Resume
@@ -167,12 +168,12 @@ export function Hero() {
         </div>
 
           <motion.figure
-            initial={{ opacity: 0, y: 32, rotate: 2 }}
-            animate={{ opacity: 1, y: 0, rotate: 1.5 }}
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease }}
             className="mx-auto w-full max-w-sm md:justify-self-end"
           >
-            <FigureFrame>
+            <FigureFrame className="md:rotate-[1.5deg]">
               <img
                 src={profile.portrait.src}
                 alt={profile.portrait.alt}
@@ -180,7 +181,7 @@ export function Hero() {
               />
             </FigureFrame>
             {profile.portrait.caption && (
-              <figcaption className="mt-4 text-right font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+              <figcaption className="mt-4 text-right text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
                 {profile.portrait.caption}
               </figcaption>
             )}

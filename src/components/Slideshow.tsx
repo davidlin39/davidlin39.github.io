@@ -61,7 +61,7 @@ export function Slideshow({ images }: { images: Slide[] }) {
           </button>
         </div>
       </FigureFrame>
-      <div className="mt-4 flex items-baseline justify-between gap-6 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+      <div className="mt-4 flex items-baseline justify-between gap-6 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
         <span className="shrink-0">
           {String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
         </span>

@@ -22,27 +22,14 @@ components to update the site.
 | File                    | What it controls                                                        |
 | ----------------------- | ----------------------------------------------------------------------- |
 | `src/data/profile.ts`   | Name, subtitle, intro, portrait, and links (GitHub/LinkedIn/email/resume) |
-| `src/data/experience.ts`| The numbered experience timeline                                        |
+| `src/data/experience.ts`| Experience timeline                                                     |
 | `src/data/projects.ts`  | Project cards, filters, and case-study pages                            |
 
-### Placeholders to fill in
+### Remaining placeholders
 
-- **LinkedIn / email** — set `links.linkedin` and `links.email` in
-  `profile.ts`. Any link left as `null` is automatically hidden.
-- **Portrait** — replace `public/images/portrait.svg` with a real photo and
-  update `portrait.src` in `profile.ts`.
-- **Resume** — replace `public/resume.pdf` (currently a placeholder PDF).
-- **Project images** — covers in `public/images/projects/` are generated
-  placeholders styled per category (software → app/terminal screenshot,
-  hardware → schematic sheet/die layout/scope trace). Pico de Gallo uses
-  real photos and drawings from the repo. Swap in real screenshots/photos
-  (keep the same filenames, or update `image.src` in `projects.ts`).
-- **Experience** — `experience.ts` ships with one example entry marked
-  `placeholder: true`; it renders in dev but is excluded from production
-  builds. Replace it with real entries.
-- **Case studies** — several projects have scaffolded `caseStudy` blocks.
-  Sections left `undefined` simply don't render; fill in only what you can
-  stand behind.
+- **LinkedIn** — set `links.linkedin` in `profile.ts` (left as `null` to stay hidden until set).
+- **Project images** — Pico de Gallo uses real photos and drawings; other project covers in `public/images/projects/` are generated placeholders that can be swapped with real screenshots/photos.
+- **Case studies** — optional sections (`architecture`, `contributions`, `challenges`, `gallery`) left `undefined` simply don't render.
 
 ### Projects
 
@@ -82,5 +69,5 @@ scripts/
 ## Design
 
 Warm off-white `#FAF9F6`, near-black `#181818`, muted Cornell red `#B31B1B`;
-Instrument Serif headings, Inter body, JetBrains Mono labels. Light/dark
-modes, reduced-motion support, responsive.
+Dancing Script display headings and Inter body/UI. Light/dark modes,
+reduced-motion support, responsive.
