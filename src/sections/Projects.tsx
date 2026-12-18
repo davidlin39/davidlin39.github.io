@@ -9,8 +9,8 @@ import { projects, type Category } from '../data/projects';
 
 type Filter = 'all' | Category;
 
-const FILTERS: { key: Filter; label: string; dot: string }[] = [
-  { key: 'all', label: 'All', dot: 'bg-fg' },
+const FILTERS: { key: Filter; label: string; dot: string; activeDot?: string }[] = [
+  { key: 'all', label: 'All', dot: 'bg-fg', activeDot: 'bg-bg' },
   { key: 'software', label: 'Software', dot: 'bg-cat-software' },
   { key: 'hardware', label: 'Hardware', dot: 'bg-cat-hardware' },
 ];
@@ -46,7 +46,12 @@ function FilterBar({
             />
           )}
           <span className="relative z-10 inline-flex items-center gap-2">
-            <span aria-hidden className={`size-[7px] rounded-[1px] ${f.dot}`} />
+            <span
+              aria-hidden
+              className={`size-[7px] rounded-[1px] transition-colors ${
+                active === f.key && f.activeDot ? f.activeDot : f.dot
+              }`}
+            />
             {f.label}
           </span>
         </button>
