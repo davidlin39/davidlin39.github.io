@@ -100,20 +100,17 @@ def vla():
 def reaction():
     b = frame()
     # LED trace
-    b += (f'<text x="210" y="346" font-size="20" text-anchor="end" letter-spacing="3" fill="{MUTED}">LED</text>'
-          f'<polyline points="240,370 490,370 490,305 790,305 790,370 960,370" fill="none" stroke="{INK}" stroke-width="3.5"/>')
+    b += f'<polyline points="220,385 480,385 480,315 790,315 790,385 980,385" fill="none" stroke="{INK}" stroke-width="3.5"/>'
     # Button trace
-    b += (f'<text x="210" y="486" font-size="20" text-anchor="end" letter-spacing="3" fill="{MUTED}">BUTTON</text>'
-          f'<polyline points="240,510 720,510 720,445 790,445 790,510 960,510" fill="none" stroke="{ACCENT}" stroke-width="3.5"/>')
-    # Timing markers & delta-t
-    b += (f'<line x1="490" y1="280" x2="490" y2="590" stroke="{INK}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>'
-          f'<line x1="720" y1="280" x2="720" y2="590" stroke="{ACCENT}" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>'
-          f'<circle cx="490" cy="305" r="4.5" fill="{INK}"/>'
-          f'<circle cx="720" cy="445" r="4.5" fill="{ACCENT}"/>'
-          f'<line x1="498" y1="575" x2="712" y2="575" stroke="{ACCENT}" stroke-width="2.5"/>'
-          f'<polygon points="490,575 504,568 504,582" fill="{ACCENT}"/>'
-          f'<polygon points="720,575 706,568 706,582" fill="{ACCENT}"/>'
-          f'<text x="605" y="618" font-size="24" text-anchor="middle" letter-spacing="2" fill="{ACCENT}">Δt</text>')
+    b += f'<polyline points="220,525 710,525 710,455 790,455 790,525 980,525" fill="none" stroke="{ACCENT}" stroke-width="3.5"/>'
+    # Timing markers & reaction interval arrow
+    b += (f'<line x1="480" y1="290" x2="480" y2="605" stroke="{INK}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>'
+          f'<line x1="710" y1="290" x2="710" y2="605" stroke="{ACCENT}" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>'
+          f'<circle cx="480" cy="315" r="4.5" fill="{INK}"/>'
+          f'<circle cx="710" cy="455" r="4.5" fill="{ACCENT}"/>'
+          f'<line x1="488" y1="590" x2="702" y2="590" stroke="{ACCENT}" stroke-width="2.5"/>'
+          f'<polygon points="480,590 494,583 494,597" fill="{ACCENT}"/>'
+          f'<polygon points="710,590 696,583 696,597" fill="{ACCENT}"/>')
     return svg(b)
 
 # ── HARDWARE: SoC block diagram ──────────────────────────────────────────────

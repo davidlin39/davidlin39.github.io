@@ -171,7 +171,7 @@ export const projects: Project[] = [
     categories: ['software', 'hardware'],
     tags: ['C', 'FRDM-KL46Z', 'Embedded Systems'],
     image: {
-      src: '/images/projects/reaction-time-game.svg',
+      src: '/images/projects/reaction-time-game.svg?v=2',
       alt: 'Reaction Time Game timing diagram',
     },
     links: [
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     categories: ['software', 'hardware'],
     tags: ['Python', 'C++', 'SmolVLA'],
     image: {
-      src: '/images/projects/vla-to-npu.svg',
+      src: '/images/projects/vla-to-npu.svg?v=2',
       alt: 'VLA to NPU kernel pipeline',
     },
     team: true,
@@ -227,7 +227,7 @@ export const projects: Project[] = [
     categories: ['hardware'],
     tags: ['Verilog', 'RISC-V', 'C', 'Computer Architecture'],
     image: {
-      src: '/images/projects/riscv-multicore.svg',
+      src: '/images/projects/riscv-multicore.svg?v=2',
       alt: 'Multicore RISC-V processor block diagram',
     },
     team: true,
