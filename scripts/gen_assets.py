@@ -94,12 +94,26 @@ def vla():
             if c < 3:
                 yy = y+s/2
                 b += f'<line x1="{x+s}" y1="{yy}" x2="{x+s+g}" y2="{yy}" stroke="{INK}" stroke-width="2.5" opacity="0.55"/><circle cx="{x+s+g/2}" cy="{yy}" r="4" fill="{INK}" opacity="0.55"/>'
-    # pin stubs
-    for i in range(8):
-        x = x0+20+i*62
-        b += f'<line x1="{x}" y1="{y0-34}" x2="{x}" y2="{y0}" stroke="{INK}" stroke-width="3" opacity="0.5"/>'
-    b += f'<text x="{x0}" y="{y0+3*(s+g)+54}" font-size="20" letter-spacing="5" fill="{MUTED}">PHOENIX AIE ARRAY · BF16 KERNELS</text>'
-    b += titleblock("DL-02","VLA-NPU")
+    return svg(b)
+
+# ── HARDWARE: timing waveform ────────────────────────────────────────────────
+def reaction():
+    b = frame()
+    # LED trace
+    b += (f'<text x="210" y="346" font-size="20" text-anchor="end" letter-spacing="3" fill="{MUTED}">LED</text>'
+          f'<polyline points="240,370 490,370 490,305 790,305 790,370 960,370" fill="none" stroke="{INK}" stroke-width="3.5"/>')
+    # Button trace
+    b += (f'<text x="210" y="486" font-size="20" text-anchor="end" letter-spacing="3" fill="{MUTED}">BUTTON</text>'
+          f'<polyline points="240,510 720,510 720,445 790,445 790,510 960,510" fill="none" stroke="{ACCENT}" stroke-width="3.5"/>')
+    # Timing markers & delta-t
+    b += (f'<line x1="490" y1="280" x2="490" y2="590" stroke="{INK}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>'
+          f'<line x1="720" y1="280" x2="720" y2="590" stroke="{ACCENT}" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>'
+          f'<circle cx="490" cy="305" r="4.5" fill="{INK}"/>'
+          f'<circle cx="720" cy="445" r="4.5" fill="{ACCENT}"/>'
+          f'<line x1="498" y1="575" x2="712" y2="575" stroke="{ACCENT}" stroke-width="2.5"/>'
+          f'<polygon points="490,575 504,568 504,582" fill="{ACCENT}"/>'
+          f'<polygon points="720,575 706,568 706,582" fill="{ACCENT}"/>'
+          f'<text x="605" y="618" font-size="24" text-anchor="middle" letter-spacing="2" fill="{ACCENT}">Δt</text>')
     return svg(b)
 
 # ── HARDWARE: SoC block diagram ──────────────────────────────────────────────
@@ -119,7 +133,6 @@ def riscv_mc():
           f'<line x1="625" y1="{y0+284}" x2="625" y2="{y0+344}" stroke="{INK}" stroke-width="2.5" opacity="0.6"/>'
           f'<rect x="475" y="{y0+344}" width="300" height="70" fill="none" stroke="{INK}" stroke-width="3.5"/>'
           f'<text x="625" y="{y0+388}" font-size="21" text-anchor="middle" letter-spacing="4" fill="{INK}">MEM</text>')
-    b += titleblock("DL-04","RV32 MULTICORE")
     return svg(b)
 
 # ── HARDWARE: schematic sheet ────────────────────────────────────────────────
@@ -183,10 +196,9 @@ def cmos():
     return svg(b)
 
 files = {
-    f"public/images/projects/fridge-check.svg": fridge(),
     f"public/images/projects/vla-to-npu.svg": vla(),
+    f"public/images/projects/reaction-time-game.svg": reaction(),
     f"public/images/projects/riscv-multicore.svg": riscv_mc(),
-    f"public/images/projects/cmos-audio-driver.svg": cmos(),
 }
 for path, content in files.items():
     open(path,"w").write(content)
