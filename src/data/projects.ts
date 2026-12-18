@@ -70,7 +70,7 @@ export const projects: Project[] = [
       overview:
         'An Expo + React Native grocery assistant backed by FastAPI, Supabase, and the OpenAI API. Scans fridge photos and recipes, tracks inventory and expiry, and generates personalized shopping lists.',
       problem:
-        'Static shopping lists ignore what is already in the fridge, recurring staples, and meal-plan requirements. Fridge Check turns the list into an automated output of inventory, habits, and planned meals.',
+        'See what you need to buy based on what’s in your fridge and what you’re craving right now.',
       results: [
         'Working Expo Go mobile app with live camera scanning, editable AI detections, and AsyncStorage persistence.',
         'Live FastAPI scan endpoints with schema-validated outputs, mocked pytest coverage, and Supabase cloud sync.',
