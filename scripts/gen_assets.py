@@ -200,11 +200,9 @@ def cmos():
     return svg(b)
 
 files = {
-    f"public/images/projects/fridge-check.svg": fridge(),
     f"public/images/projects/vla-to-npu.svg": vla(),
     f"public/images/projects/reaction-time-game.svg": reaction(),
     f"public/images/projects/riscv-multicore.svg": riscv_mc(),
-    f"public/images/projects/cmos-audio-driver.svg": cmos(),
 }
 for path, content in files.items():
     open(path,"w").write(content)

@@ -62,8 +62,8 @@ export const projects: Project[] = [
     categories: ['software'],
     tags: ['React Native', 'TypeScript', 'FastAPI', 'Supabase'],
     image: {
-      src: '/images/projects/fridge-check.svg',
-      alt: 'Fridge Check mobile app',
+      src: '/images/projects/fridge-check.png',
+      alt: 'Fridge Check mobile app screenshots',
     },
     links: [{ label: 'GitHub', href: 'https://github.com/davidlin39/Fridge-Check' }],
     caseStudy: {
@@ -255,8 +255,8 @@ export const projects: Project[] = [
     categories: ['hardware'],
     tags: ['Cadence Virtuoso', '45nm CMOS', 'Analog IC Design'],
     image: {
-      src: '/images/projects/cmos-audio-driver.svg',
-      alt: 'Low-voltage audio driver schematic',
+      src: '/images/projects/cmos-audio-driver.png',
+      alt: 'Low-voltage audio driver Cadence Virtuoso schematic',
     },
     team: true,
     teamNote: '4-person',
