@@ -10,13 +10,11 @@ import { useHomeNav } from '../hooks/useHashRoute';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Editorial two-column block: mono label left, content right. */
+/** Editorial two-column block: heading left, content right. */
 function Section({
-  index,
   title,
   children,
 }: {
-  index: string;
   title: string;
   children: ReactNode;
 }) {
@@ -29,10 +27,7 @@ function Section({
       className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-8 md:py-12"
     >
       <div className="md:col-span-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
-          {index}
-        </p>
-        <h2 className="mt-1 font-serif text-2xl tracking-tight md:text-3xl">
+        <h2 className="font-serif text-2xl tracking-tight md:text-3xl">
           {title}
         </h2>
       </div>
@@ -68,8 +63,6 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
   const goTo = useHomeNav();
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(idx + 1) % projects.length];
-  let n = 0;
-  const num = () => String(++n).padStart(2, '0');
 
   return (
     <article className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:px-10 md:pt-36">
@@ -150,37 +143,37 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
 
       <div className="mt-10">
         {cs.overview && (
-          <Section index={num()} title="Overview">
+          <Section title="Overview">
             <p>{cs.overview}</p>
           </Section>
         )}
         {cs.problem && (
-          <Section index={num()} title="Motivation">
+          <Section title="Motivation">
             <p>{cs.problem}</p>
           </Section>
         )}
         {cs.architecture && cs.architecture.length > 0 && (
-          <Section index={num()} title="Architecture">
+          <Section title="Architecture">
             <Paragraphs items={cs.architecture} />
           </Section>
         )}
         {cs.contributions && cs.contributions.length > 0 && (
-          <Section index={num()} title="Contributions">
+          <Section title="Contributions">
             <BulletList items={cs.contributions} />
           </Section>
         )}
         {cs.challenges && cs.challenges.length > 0 && (
-          <Section index={num()} title="Engineering challenges">
+          <Section title="Engineering challenges">
             <BulletList items={cs.challenges} />
           </Section>
         )}
         {cs.results && cs.results.length > 0 && (
-          <Section index={num()} title="Results">
+          <Section title="Results">
             <BulletList items={cs.results} />
           </Section>
         )}
         {cs.gallery && cs.gallery.length > 0 && (
-          <Section index={num()} title="Gallery">
+          <Section title="Gallery">
             <Slideshow images={cs.gallery} />
           </Section>
         )}
