@@ -27,14 +27,14 @@ function FilterBar({
   // leave the active label (text-bg) unreadable. Give each bar its own id.
   const pillId = `${useId()}-filter-pill`;
   return (
-    <div className="flex gap-1" role="tablist" aria-label="Filter projects">
+    <div className="flex flex-wrap gap-1" role="tablist" aria-label="Filter projects">
       {FILTERS.map((f) => (
         <button
           key={f.key}
           role="tab"
           aria-selected={active === f.key}
           onClick={() => onChange(f.key)}
-          className={`relative rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
+          className={`relative rounded-full px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.08em] transition-colors sm:px-4 sm:text-xs sm:tracking-[0.16em] ${
             active === f.key ? 'text-bg' : 'text-muted hover:text-fg'
           }`}
         >
@@ -45,7 +45,7 @@ function FilterBar({
               transition={{ type: 'spring', stiffness: 400, damping: 32 }}
             />
           )}
-          <span className="relative z-10 inline-flex items-center gap-2">
+          <span className="relative z-10 inline-flex items-center gap-1.5 sm:gap-2">
             <span
               aria-hidden
               className={`size-[7px] rounded-[1px] transition-colors ${
