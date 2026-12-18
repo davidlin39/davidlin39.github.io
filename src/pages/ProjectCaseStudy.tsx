@@ -27,7 +27,7 @@ function Section({
       className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-8 md:py-12"
     >
       <div className="md:col-span-4">
-        <h2 className="font-serif text-2xl tracking-tight md:text-3xl">
+        <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
           {title}
         </h2>
       </div>
@@ -77,7 +77,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
             e.preventDefault();
             goTo('projects');
           }}
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted transition-colors hover:text-fg"
+          className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-muted transition-colors hover:text-fg"
         >
           <ArrowLeft size={13} />
           All projects
@@ -88,20 +88,20 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
             <CategoryBadge key={c} category={c} />
           ))}
           {project.team && (
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
               <Users size={12} />
               {project.teamNote || 'Team project'}
             </span>
           )}
           {project.award && (
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-award">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-award">
               <Trophy size={12} />
               {project.award}
             </span>
           )}
         </div>
 
-        <h1 className="mt-4 font-serif text-5xl leading-[1.02] tracking-tight md:text-7xl">
+        <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">
           {project.title}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
@@ -116,7 +116,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
                 href={l.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-fg px-5 py-2.5 font-mono text-xs uppercase tracking-[0.2em] transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 rounded-full border border-fg px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] transition-colors hover:border-accent hover:text-accent"
               >
                 {l.label}
                 <ArrowUpRight size={14} />
@@ -195,10 +195,10 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         className="group mt-8 flex items-center justify-between rounded-xl border border-line px-6 py-6 transition-colors hover:border-fg md:px-8"
       >
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
             Next project
           </p>
-          <p className="mt-1 font-serif text-3xl tracking-tight">{next.title}</p>
+          <p className="mt-1 text-2xl font-semibold tracking-tight">{next.title}</p>
         </div>
         <ArrowUpRight
           size={26}

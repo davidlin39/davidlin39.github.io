@@ -4,21 +4,21 @@ import { SectionHeading } from '../components/SectionHeading';
 import { Tag } from '../components/Tag';
 import { visibleExperience } from '../data/experience';
 
-/** Numbered editorial timeline. Renders nothing when there's no real data. */
+/** Editorial timeline. Renders nothing when there's no real data. */
 export function Experience() {
   if (visibleExperience.length === 0) return null;
 
   return (
-    <section id="experience" className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
+    <section id="experience" className="mx-auto max-w-6xl px-6 py-14 md:px-10 md:py-20">
       <SectionHeading title="Experience" />
       <div>
         {visibleExperience.map((entry, i) => {
           const hasDetails = Boolean(entry.summary) || Boolean(entry.tags && entry.tags.length > 0);
           return (
             <Reveal key={`${entry.org}-${entry.role}`} delay={i * 0.06}>
-              <div className="grid gap-4 border-t border-line py-8 last:border-b md:grid-cols-12 md:gap-8">
+              <div className="grid gap-1.5 border-t border-line py-4 last:border-b md:grid-cols-12 md:gap-8 md:py-5">
                 <div className={hasDetails ? 'md:col-span-5' : 'md:col-span-8'}>
-                  <h3 className="font-serif text-2xl leading-tight md:text-3xl">
+                  <h3 className="text-lg font-medium leading-snug tracking-tight md:text-xl">
                     {entry.orgUrl ? (
                       <a
                         href={entry.orgUrl}
@@ -28,7 +28,7 @@ export function Experience() {
                       >
                         {entry.org}
                         <ArrowUpRight
-                          size={18}
+                          size={16}
                           className="shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                         />
                       </a>
@@ -36,9 +36,9 @@ export function Experience() {
                       entry.org
                     )}
                   </h3>
-                  <p className="mt-1.5 text-[15px] text-muted">{entry.role}</p>
+                  <p className="mt-0.5 text-sm text-muted">{entry.role}</p>
                   {hasDetails && (
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                    <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                       {entry.dates}
                       {entry.location ? ` · ${entry.location}` : ''}
                     </p>
@@ -47,12 +47,12 @@ export function Experience() {
                 {hasDetails ? (
                   <div className="md:col-span-7">
                     {entry.summary && (
-                      <p className="max-w-xl text-[15px] leading-relaxed text-muted">
+                      <p className="max-w-xl text-sm leading-relaxed text-muted">
                         {entry.summary}
                       </p>
                     )}
                     {entry.tags && entry.tags.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-1.5">
+                      <div className="mt-3 flex flex-wrap gap-1.5">
                         {entry.tags.map((t) => (
                           <Tag key={t} label={t} />
                         ))}
@@ -60,7 +60,7 @@ export function Experience() {
                     )}
                   </div>
                 ) : (
-                  <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted md:col-span-4 md:self-center md:text-right">
+                  <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted md:col-span-4 md:self-center md:text-right">
                     {entry.dates}
                     {entry.location ? ` · ${entry.location}` : ''}
                   </div>

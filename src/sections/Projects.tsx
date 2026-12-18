@@ -34,7 +34,7 @@ function FilterBar({
           role="tab"
           aria-selected={active === f.key}
           onClick={() => onChange(f.key)}
-          className={`relative rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] transition-colors ${
+          className={`relative rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
             active === f.key ? 'text-bg' : 'text-muted hover:text-fg'
           }`}
         >
@@ -104,7 +104,7 @@ export function Projects() {
                   ))}
                 </div>
                 <div className="mt-3 flex items-start justify-between gap-4">
-                  <h3 className="font-serif text-3xl leading-tight tracking-tight decoration-accent decoration-[3px] underline-offset-8 group-hover:underline">
+                  <h3 className="text-2xl font-semibold leading-tight tracking-tight decoration-accent decoration-[3px] underline-offset-8 group-hover:underline">
                     {p.title}
                   </h3>
                   <ArrowUpRight
@@ -115,13 +115,13 @@ export function Projects() {
                 {(p.team || p.award) && (
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
                     {p.team && (
-                      <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                      <p className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                         <Users size={12} />
                         {p.teamNote || 'Team project'}
                       </p>
                     )}
                     {p.award && (
-                      <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-award">
+                      <p className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-award">
                         <Trophy size={12} />
                         {p.award}
                       </p>

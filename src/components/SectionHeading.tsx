@@ -16,7 +16,7 @@ export function SectionHeading({ title, aside }: SectionHeadingProps) {
   return (
     <Reveal>
       <div className="mb-8 flex items-end justify-between gap-6 md:mb-10">
-        <h2 className="font-serif text-5xl leading-none tracking-tight md:text-6xl">
+        <h2 className="text-4xl font-semibold leading-none tracking-tight md:text-5xl">
           {title}
         </h2>
         {aside && <div className="hidden shrink-0 md:block">{aside}</div>}

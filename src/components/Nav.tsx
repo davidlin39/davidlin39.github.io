@@ -60,7 +60,7 @@ export function Nav({ onHome }: NavProps) {
                   e.preventDefault();
                   handleSection(i.target);
                 }}
-                className={`relative font-mono text-xs uppercase tracking-[0.2em] transition-colors hover:text-fg ${
+                className={`relative text-xs font-medium uppercase tracking-[0.16em] transition-colors hover:text-fg ${
                   onHome && active === i.target ? 'text-fg' : 'text-muted'
                 }`}
               >
@@ -78,7 +78,7 @@ export function Nav({ onHome }: NavProps) {
               href={profile.links.resume}
               target="_blank"
               rel="noreferrer"
-              className="font-mono text-xs uppercase tracking-[0.2em] text-muted transition-colors hover:text-fg"
+              className="text-xs font-medium uppercase tracking-[0.16em] text-muted transition-colors hover:text-fg"
             >
               Resume
             </a>
@@ -131,7 +131,7 @@ export function Nav({ onHome }: NavProps) {
                       e.preventDefault();
                       handleSection(i.target);
                     }}
-                    className="border-b border-line py-3 font-mono text-xs uppercase tracking-[0.2em] text-muted last:border-0"
+                    className="border-b border-line py-3 text-xs font-medium uppercase tracking-[0.16em] text-muted last:border-0"
                   >
                     {i.label}
                   </a>
@@ -142,7 +142,7 @@ export function Nav({ onHome }: NavProps) {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setOpen(false)}
-                  className="py-3 font-mono text-xs uppercase tracking-[0.2em] text-muted"
+                  className="py-3 text-xs font-medium uppercase tracking-[0.16em] text-muted"
                 >
                   Resume
                 </a>
