@@ -97,11 +97,11 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'A physical take on Angry Birds using two RP2350 (Pico 2 W) boards linked over Wi-Fi UDP: a slingshot controller measuring pull force and tilt, and a console board running custom physics and 640×480 VGA output.',
+        'A physical take on Angry Birds using two RP2350 (Pico 2 W) boards linked over Wi-Fi: a slingshot controller measuring pull and tilt, and a console board running custom physics and VGA output.',
       problem:
         'Deliver a tactile slingshot game — tilt to aim, pull for power, haptics on release — by combining analog sensing, wireless telemetry, custom physics, and software-generated VGA within tight microcontroller real-time budgets.',
       results: [
-        '~60 fps gameplay on software-generated 640×480 VGA with 100 packets/s wireless slingshot telemetry.',
+        '~60 fps gameplay on software-generated VGA with 100 packets/s wireless slingshot telemetry.',
       ],
       // Slideshow — real artifacts from docs/images/ in the repo.
       gallery: [
@@ -124,6 +124,10 @@ export const projects: Project[] = [
         {
           src: '/images/projects/pico/ab_system_diagram.png',
           alt: 'System overview',
+        },
+        {
+          src: '/images/projects/pico/ab_cores_diagram.png',
+          alt: 'Workload between cores',
         },
         {
           src: '/images/projects/pico/ab_system.jpg',
@@ -157,10 +161,6 @@ export const projects: Project[] = [
           src: '/images/projects/pico/ab_board_top.jpg',
           alt: 'PCB stack',
         },
-        {
-          src: '/images/projects/pico/ab_cores_diagram.png',
-          alt: 'Workload between cores',
-        },
       ],
     },
   },
@@ -184,8 +184,8 @@ export const projects: Project[] = [
       problem:
         'Building a reaction-time game requires accurate timing, unpredictable go-signal delays, button debouncing, and deterministic false-start handling.',
       results: [
-        '6-state FSM (MENU, WAIT_START, ARMED, GO, RESULT, GAME_OVER) with register-level GPIO for onboard switches (PORTC with pull-ups) and LEDs (green GO signal on PTD5, red false-start indicator on PTE29).',
-        'Hardware interrupt timer driving reaction-time readouts, 50 ms button-release debouncing, and a timestamp-seeded LCG PRNG for randomized wait intervals.',
+        '6-state FSM (MENU, WAIT_START, ARMED, GO, RESULT, GAME_OVER) with register-level GPIO for onboard switches and LEDs (green GO signal and red false start).',
+        'Hardware interrupt timer driving reaction-time readouts, button debouncing, and randomized wait intervals.',
         'Three UART-configurable difficulty levels: Easy (2.5–5.0 s delay, false start restarts, first to 3), Medium (1.5–3.5 s, false start loses, first to 5), and Hard (0.5–2.0 s, false start loses, first to 7).',
       ],
     },
@@ -210,14 +210,14 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'End-to-end deployment of SmolVLA (450M parameters) on an AMD Ryzen 9 7940HS XDNA1 NPU using Allo (an MLIR dataflow accelerator DSL) and custom C++ AI Engine kernels. Won 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in FCCM 2026).',
+        'End-to-end deployment of SmolVLA (450M parameters) on an AMD XDNA1 NPU using Allo (an MLIR dataflow accelerator DSL) and custom C++ AI Engine kernels. Won 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in FCCM 2026).',
       problem:
-        'Real-time VLA inference (10–100 Hz) typically relies on power-hungry GPUs unsuitable for battery-powered robots. AMD\'s XDNA1 NPU offers TOPS-class throughput at single-digit watts, but mapping a full VLA stack requires custom bf16 kernels, dynamic GEMM tiling within 64 KB local tile memories, and low-overhead host orchestration.',
+        'Real-time VLA inference (10–100 Hz) typically relies on power-hungry GPUs unsuitable for battery-powered robots. AMD\'s XDNA1 NPU delivers high throughput at low power, but mapping a full VLA stack requires custom bf16 kernels, dynamic GEMM tiling within 64 KB local tile memories, and low-overhead host orchestration.',
       results: [
         '2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge (published in IEEE FCCM 2026); verified end-to-end on the PushT simulation task.',
-        '130× end-to-end NPU latency reduction from 654 s to 5 s (654 s → 104 s fused → 59 s tile utilization → 5 s unified C++ host).',
+        '130× end-to-end NPU latency reduction from 654 s to 5 s (tile optimizations and unified C++ host).',
         '8–54× speedups on vectorized AIE kernels over scalar LUT baselines (GeLU ~54×, SiLU ~31×, Cos ~23×, Sin ~21×, LN/RMSNorm ~12×, Softmax ~8×).',
-        'Dynamic GEMM tiling agent matched optimal configs on 58–68% of 50 held-out unseen shapes with no search (3–13% penalty on misses).',
+        'Dynamic GEMM tiling agent matched optimal configs on 58–68% of unseen shapes with no search (3–13% penalty on misses).',
       ],
     },
   },
@@ -240,13 +240,13 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'Single-core and 4-core TinyRV2 RISC-V systems built in Verilog RTL (ECE 4750 at Cornell), combining custom processor cores, private I-caches, a shared 4-bank D-cache, and six ring networks. Verified in PyMTL and benchmarked on five cross-compiled C workloads.',
+        'Single-core and 4-core TinyRV2 RISC-V systems built in RTL (ECE 4750 at Cornell), combining custom processor cores, private I-caches, a shared 4-bank D-cache, and six ring networks. Verified in PyMTL and benchmarked on five cross-compiled C workloads.',
       problem:
-        'Wider superscalar/out-of-order single cores suffer superlinear hardware growth in issue queues and bypass networks. Multicore thread-level parallelism scales better, but adds interconnect latency and Amdahl\'s-law serial limits — trade-offs we measured directly in cycle-accurate RTL.',
+        'Wider superscalar/out-of-order single cores suffer superlinear hardware growth in issue queues and bypass networks. Multicore thread-level parallelism scales better, but adds interconnect latency and serial limits — trade-offs we measured directly in RTL.',
       results: [
-        '100% pass rate across 353 hardware/system tests and 12 C sorting tests.',
-        '1.97× mean 4-worker speedup over single-core RTL across 5 benchmarks (bsearch 2.29×, mfilt 2.16×, cmult 2.16×, sort 1.88×, vvadd 1.47×).',
-        '46.8% cycle reduction on 100-element sort vs. single-core (75,598 → 40,206 cycles) and 2.36× speedup vs. 1 worker on 4-core hardware (94,697 → 40,206 cycles).',
+        '100% pass rate on 353 hardware/system tests and 12 C sorting tests.',
+        '1.97× average 4-worker speedup over single-core RTL across 5 benchmarks (bsearch 2.29×, mfilt 2.16×, cmult 2.16×, sort 1.88×, vvadd 1.47×).',
+        '46.8% cycle reduction on 100-element sort vs. single-core and 2.36× speedup vs. 1 worker on 4-core hardware.',
       ],
     },
   },
@@ -270,11 +270,11 @@ export const projects: Project[] = [
       overview:
         'A 1 V wireless earbud audio driver designed at the transistor level in 45 nm CMOS (GPDK045) in Cadence Virtuoso and Spectre (ECE 4530 at Cornell). Chains an 8-bit registered inverted resistor-ladder DAC, a two-pole RC reconstruction filter, and a selectable-gain (0 / 6 dB) two-stage amplifier driving a 32 Ω speaker load.',
       problem:
-        'Low-voltage (1 V) earbud drivers must supply ≥1 mW (179 mV RMS, 7.9 mA peak) into a 32 Ω speaker across the 20 Hz–20 kHz audio band while meeting tight idle-power (≤7 mW), distortion, and phase-margin (≥60°) targets.',
+        'Low-voltage earbud drivers must supply ≥1 mW into a 32 Ω speaker across an audio band while meeting tight idle-power, distortion, and phase-margin targets.',
       results: [
-        'Monotonic 8-bit DAC across all 256 codes (227–770 mV, 2.13 mV/LSB) with peak |INL| / |DNL| of 0.341 / 0.363 LSB; registering digital inputs reduced switching glitch from 13.87 mV to 9.02 mV.',
+        'Monotonic 8-bit DAC across all 256 inputs (227–770 mV, 2.13 mV/LSB) with peak |INL| / |DNL| of 0.341 / 0.363 LSB; registering digital inputs reduced switching glitch from 13.87 mV to 9.02 mV.',
         'Achieved 0.066 dB / 5.962 dB gain at 1 kHz (0 / 6 dB modes) with 105° / 132° nominal phase margin (target ≥60°).',
-        'Delivered 1.01 mW (180 mV AC RMS) into 32 Ω at 1 kHz (DAC bypassed) with ~6.61 mW full-system idle power (target ≤7 mW) and 3.66% THD (2nd–5th harmonics).',
+        'Delivered 1.01 mW (target ≥1 mW) into 32 Ω at 1 kHz with ~6.61 mW idle power (target ≤7 mW) and 3.66% THD (2nd–5th harmonics).',
         'All physical layouts through the DAC level (transmission gates, 4-to-16 decoder, and ladder) pass DRC and LVS in 45 nm CMOS.',
       ],
     },
