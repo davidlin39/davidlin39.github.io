@@ -110,7 +110,7 @@ export const projects: Project[] = [
         },
         {
           src: '/images/projects/pico/ab_gameplay1.jpg',
-          alt: 'First shot — pigs airborne as the fort starts to collapse; the dotted line shows the rooster’s path',
+          alt: 'First shot',
         },
         {
           src: '/images/projects/pico/ab_gameplay2.jpg',
@@ -118,19 +118,19 @@ export const projects: Project[] = [
         },
         {
           src: '/images/projects/pico/ab_end_game.jpg',
-          alt: 'Level-clear screen — three stars for clearing the level in four shots',
+          alt: 'Level-clear screen',
         },
         {
           src: '/images/projects/pico/ab_system.jpg',
-          alt: 'Assembled system — console breadboard left of the slingshot; controller electronics inside the blue grip',
+          alt: 'Assembled system',
         },
         {
           src: '/images/projects/pico/ab_system_diagram.png',
-          alt: 'System overview — handheld and VGA boards linked over Wi-Fi',
+          alt: 'System overview',
         },
         {
           src: '/images/projects/pico/ab_cad.jpg',
-          alt: 'Final CAD model — the wider grip leaves room for the stacked controller boards',
+          alt: 'Final CAD model',
         },
         {
           src: '/images/projects/pico/ab_slicer.jpg',
@@ -142,15 +142,15 @@ export const projects: Project[] = [
         },
         {
           src: '/images/projects/pico/ab_old_cad.jpg',
-          alt: 'First printed handle — narrow, with sensor wires running down the outside',
+          alt: 'First printed handle',
         },
         {
           src: '/images/projects/pico/ab_breadboards.jpg',
-          alt: 'Breadboard prototype — the two HX711 modules along the near edge',
+          alt: 'Breadboard prototype',
         },
         {
           src: '/images/projects/pico/ab_both_boards.jpg',
-          alt: 'The two boards side by side — BLK and BLU mark the connections between them',
+          alt: 'The two boards side by side',
         },
         {
           src: '/images/projects/pico/ab_board_top.jpg',
@@ -158,15 +158,15 @@ export const projects: Project[] = [
         },
         {
           src: '/images/projects/pico/ab_wiring.jpg',
-          alt: 'Handheld-board wiring — Pico 2 W, two HX711 load cells, IMU, and buzzer board',
+          alt: 'Handheld-board wiring',
         },
         {
           src: '/images/projects/pico/ab_vga_wiring.jpg',
-          alt: 'VGA board layout — VGA PCB and plug, DAC, and audio on the console breadboard',
+          alt: 'VGA board layout',
         },
         {
           src: '/images/projects/pico/ab_vga.png',
-          alt: 'Console layout — the VGA adapter carries video and the DAC supplies the audio jack',
+          alt: 'Console layout',
         },
         {
           src: '/images/projects/pico/ab_cores_diagram.png',
