@@ -172,7 +172,7 @@ export const projects: Project[] = [
     tags: ['C', 'FRDM-KL46Z', 'Embedded Systems'],
     image: {
       src: '/images/projects/reaction-time-game.svg',
-      alt: 'Reaction Time Game FSM and timing diagram',
+      alt: 'Reaction Time Game timing diagram',
     },
     links: [
       { label: 'GitHub', href: 'https://github.com/davidlin39/Reaction-Time-Game' },
