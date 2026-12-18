@@ -98,8 +98,7 @@ export const projects: Project[] = [
     caseStudy: {
       overview:
         'A physical take on Angry Birds using two RP2350 (Pico 2 W) boards linked over Wi-Fi: a slingshot controller measuring pull and tilt, and a console board running custom physics and VGA output.',
-      problem:
-        'Deliver a tactile slingshot game — tilt to aim, pull for power, haptics on release — by combining analog sensing, wireless telemetry, custom physics, and software-generated VGA within tight microcontroller real-time budgets.',
+      problem: 'Recreate Angry Birds with a physical slingshot.',
       results: [
         '~60 fps gameplay on software-generated VGA with 100 packets/s wireless slingshot telemetry.',
       ],
