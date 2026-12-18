@@ -6,7 +6,7 @@ import { useHomeNav } from '../hooks/useHashRoute';
 import { FigureFrame } from '../components/FigureFrame';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const GREETING = "Hey, I'm David.";
+const GREETING = "Hey, I'm David";
 
 function TypedGreeting() {
   const prefersReducedMotion = useReducedMotion();
@@ -40,7 +40,6 @@ function TypedGreeting() {
   const typed = GREETING.slice(0, visibleCount);
   const done = visibleCount >= GREETING.length;
   const paused = (!deleting && done) || (deleting && visibleCount === 0);
-  const body = done ? typed.slice(0, -1) : typed;
 
   return (
     <motion.h1
@@ -48,14 +47,13 @@ function TypedGreeting() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.08, ease }}
-      className="relative font-serif text-[clamp(3.25rem,8vw,6.75rem)] leading-[0.98] tracking-tight"
+      className="relative font-script text-[clamp(3.25rem,7.5vw,6rem)] font-semibold leading-[1.15] tracking-normal"
     >
       <span aria-hidden="true" className="invisible">
         {GREETING}
       </span>
       <span aria-hidden="true" className="absolute inset-0">
-        {body}
-        {done && <span className="text-accent">.</span>}
+        {typed}
         {!prefersReducedMotion && (
           <span
             className={`ml-1 inline-block h-[0.78em] w-[2px] align-[-0.06em] bg-accent ${

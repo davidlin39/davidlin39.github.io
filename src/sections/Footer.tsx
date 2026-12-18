@@ -16,8 +16,8 @@ export function Footer() {
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-accent">
             Contact
           </p>
-          <h2 className="font-serif text-5xl tracking-tight md:text-6xl">
-            Get in touch<span className="text-accent">.</span>
+          <h2 className="font-script text-5xl font-semibold tracking-normal md:text-6xl">
+            Get in touch<span className="text-accent">!</span>
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
