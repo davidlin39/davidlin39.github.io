@@ -1,12 +1,13 @@
-import type { Category } from '../data/projects';
+import type { CategoryLabel } from '../data/projects';
 
-const STYLES: Record<Category, { dot: string; text: string }> = {
+const STYLES: Record<CategoryLabel, { dot: string; text: string }> = {
   software: { dot: 'bg-cat-software', text: 'text-cat-software' },
   hardware: { dot: 'bg-cat-hardware', text: 'text-cat-hardware' },
+  embedded: { dot: 'bg-cat-embedded', text: 'text-cat-embedded' },
 };
 
 /** Small color-coded category marker — square pad + label. */
-export function CategoryBadge({ category }: { category: Category }) {
+export function CategoryBadge({ category }: { category: CategoryLabel }) {
   const s = STYLES[category];
   return (
     <span

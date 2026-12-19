@@ -19,6 +19,7 @@
   --color-accent-fg: var(--accent-fg);
   --color-cat-software: var(--cat-software);
   --color-cat-hardware: var(--cat-hardware);
+  --color-cat-embedded: var(--cat-embedded);
   --color-award: var(--award);
 }
 
@@ -32,6 +33,7 @@
   --accent-fg: #faf9f6;
   --cat-software: #44679c;
   --cat-hardware: #b31b1b;
+  --cat-embedded: #2f7a4f;
   --award: #8a5628;
 }
 
@@ -45,6 +47,7 @@
   --accent-fg: #171613;
   --cat-software: #89a8cf;
   --cat-hardware: #d4584f;
+  --cat-embedded: #6bc48e;
   --award: #c9945d;
 }
 
