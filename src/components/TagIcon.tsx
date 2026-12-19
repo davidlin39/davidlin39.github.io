@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, CircuitBoard, Coffee, FlaskConical, Layers, Monitor, Wifi } from 'lucide-react';
+import { Box, CircuitBoard, Coffee, Layers, Monitor, Wifi } from 'lucide-react';
 
 const ICON_CLASS = 'size-3.5 shrink-0';
 
@@ -180,12 +180,6 @@ const TAG_ICONS: Record<string, () => ReactNode> = {
     <Layers
       aria-hidden="true"
       className="size-3 shrink-0 text-[#059669] dark:text-[#34D399]"
-    />
-  ),
-  'JUnit 5': () => (
-    <FlaskConical
-      aria-hidden="true"
-      className="size-3 shrink-0 text-[#16A34A] dark:text-[#4ADE80]"
     />
   ),
 };

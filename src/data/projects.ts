@@ -86,7 +86,7 @@ export const projects: Project[] = [
     description:
       'A simulation of an artificial-life ecosystem on a hexagonal grid.',
     categories: ['software'],
-    tags: ['Java', 'JavaFX', 'JUnit 5', 'Gradle'],
+    tags: ['Java', 'JavaFX'],
     image: {
       src: '/images/projects/critter-world/simulation-dark.png',
       alt: 'Critter World simulation on a hexagonal grid',
@@ -102,21 +102,20 @@ export const projects: Project[] = [
       problem:
         'Simulate an evolving artificial-life ecosystem from a custom language up to an interactive GUI.',
       results: [
-        '130+ JUnit 5 tests covering parsing, AST mutations, simulation rules, and a custom BinaryHeap.',
-        '60 fps JavaFX Canvas interface with live population trends, dark/light themes, and a critter AST inspector.',
+        'JavaFX Canvas interface with live population trends, dark/light themes, and a critter AST inspector.',
       ],
       gallery: [
         {
-          src: '/images/projects/critter-world/simulation-dark.png',
-          alt: 'Savanna ecosystem (dark)',
+          src: '/images/projects/critter-world/menu-dashboard.png',
+          alt: 'Home Screen',
         },
         {
-          src: '/images/projects/critter-world/menu-dashboard.png',
-          alt: 'Scenario launcher',
+          src: '/images/projects/critter-world/simulation-dark.png',
+          alt: 'Example world #1',
         },
         {
           src: '/images/projects/critter-world/simulation-light.png',
-          alt: 'Predator arena (light)',
+          alt: 'Example world #2',
         },
         {
           src: '/images/projects/critter-world/interpreter-pipeline.svg',
@@ -226,7 +225,7 @@ export const projects: Project[] = [
     description:
       '1- and 2-player reaction-time game on the FRDM-KL46Z microcontroller with randomized delays, false-start detection, and three difficulty modes.',
     categories: ['software', 'hardware'],
-    tags: ['C', 'FRDM-KL46Z', 'Embedded Systems'],
+    tags: ['C', 'FRDM-KL46Z'],
     image: {
       src: '/images/projects/reaction-time-game.svg?v=2',
       alt: 'Reaction Time Game timing diagram',
@@ -251,7 +250,7 @@ export const projects: Project[] = [
     description:
       'End-to-end deployment of a SmolVLA model on an AMD Ryzen AI XDNA1 NPU — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
     categories: ['software', 'hardware'],
-    tags: ['Python', 'C++', 'SmolVLA'],
+    tags: ['Python', 'C++'],
     image: {
       src: '/images/projects/vla-to-npu.svg?v=2',
       alt: 'VLA to NPU kernel pipeline',
@@ -282,7 +281,7 @@ export const projects: Project[] = [
     description:
       '4-core TinyRV2 RISC-V processor in Verilog with private instruction caches and a shared 4-bank data cache over six ring networks.',
     categories: ['hardware'],
-    tags: ['Verilog', 'RISC-V', 'C', 'Computer Architecture'],
+    tags: ['Verilog', 'RISC-V', 'C'],
     image: {
       src: '/images/projects/riscv-multicore.svg?v=2',
       alt: 'Multicore RISC-V processor block diagram',
@@ -310,7 +309,7 @@ export const projects: Project[] = [
     description:
       'A 1 V wireless earbud audio driver in 45 nm CMOS — 8-bit resistor-ladder DAC, two-pole reconstruction filter, and selectable 0/6 dB amplifier driving 1.01 mW into 32 Ω.',
     categories: ['hardware'],
-    tags: ['Cadence Virtuoso', '45nm CMOS', 'Analog IC Design'],
+    tags: ['Cadence Virtuoso'],
     image: {
       src: '/images/projects/cmos-audio-driver.png',
       alt: 'Low-voltage audio driver Cadence Virtuoso schematic',
