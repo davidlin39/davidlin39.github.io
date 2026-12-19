@@ -84,12 +84,12 @@ export const projects: Project[] = [
     slug: 'critter-world',
     title: 'Critter World',
     description:
-      'Hexagonal artificial-life ecosystem simulator with a custom critter programming language, AST genetic mutations, Dijkstra food search, and a Canvas-accelerated JavaFX studio.',
+      'A simulation of an artificial-life ecosystem on a hexagonal grid.',
     categories: ['software'],
     tags: ['Java', 'JavaFX', 'JUnit 5', 'Gradle'],
     image: {
       src: '/images/projects/critter-world/simulation-dark.png',
-      alt: 'Critter World dark simulation studio showing a hexagonal ecosystem grid and critter inspector',
+      alt: 'Critter World simulation on a hexagonal grid',
     },
     team: true,
     teamNote: '3',
@@ -98,42 +98,37 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'A semester-long Cornell CS 2112 (Honors Object-Oriented Design & Data Structures) project simulating autonomous critters on a hexagonal grid. Each critter runs a program written in a custom rule-based language, navigates toward food via energy-weighted Dijkstra search, and evolves over generations through AST-level mutations.',
+        'A semester-long Cornell CS 2112 project where autonomous critters run programs in a custom language, search for food with Dijkstra’s algorithm, and evolve through AST mutations.',
       problem:
-        'Build an end-to-end artificial-life platform—from a hand-written lexer, recursive-descent parser, and AST mutator to a thread-safe simulation engine and interactive 60 FPS JavaFX visualizer.',
-      architecture: [
-        'Interpreter & Evolution Engine: Hand-written BacktrackScanner tokenizer, recursive-descent parser, round-trip pretty-printer, and six structural AST mutation operators (Insert, Remove, Replace, Swap, Duplicate, Transform) that preserve grammar invariants.',
-        'Simulation & Graph Search: Hex-grid physics engine with contract-driven ReadOnlyWorld / ReadOnlyCritter boundaries and an energy-weighted Dijkstra food search (ping / smell) backed by a custom adjustable-priority BinaryHeap.',
-        'Revamped JavaFX Studio: Hardware-accelerated Canvas renderer supporting pan/zoom, dual dark/light themes, curated ecosystem presets, live population sparklines, species filtering, and a real-time Hex & AST Inspector.',
-      ],
+        'Simulate an evolving artificial-life ecosystem from a custom language up to an interactive GUI.',
       results: [
-        '130+ JUnit 5 tests covering parsing, pretty-printer round-trips, AST mutations, simulation rules, and a custom BinaryHeap benchmarked up to 524,288 elements.',
-        'Smooth 60 FPS JavaFX Canvas rendering with synchronized tick stepping (1–60 tps), live critter AST inspection, and one-click PNG export.',
+        '130+ JUnit 5 tests covering parsing, AST mutations, simulation rules, and a custom BinaryHeap.',
+        '60 fps JavaFX Canvas interface with live population trends, dark/light themes, and a critter AST inspector.',
       ],
       gallery: [
         {
           src: '/images/projects/critter-world/simulation-dark.png',
-          alt: 'Obsidian Lab dark simulation studio running the Savanna Ecosystem preset',
+          alt: 'Savanna ecosystem (dark)',
         },
         {
           src: '/images/projects/critter-world/menu-dashboard.png',
-          alt: 'Scenario launcher dashboard with curated ecosystem presets and species seeding',
+          alt: 'Scenario launcher',
         },
         {
           src: '/images/projects/critter-world/simulation-light.png',
-          alt: 'Warm Parchment light theme running the Predator Arena preset',
+          alt: 'Predator arena (light)',
         },
         {
           src: '/images/projects/critter-world/interpreter-pipeline.svg',
-          alt: 'Critter language interpreter pipeline diagram',
+          alt: 'Interpreter pipeline',
         },
         {
           src: '/images/projects/critter-world/ast-mutation.svg',
-          alt: 'AST-level genetic mutation engine diagram',
+          alt: 'AST mutation engine',
         },
         {
           src: '/images/projects/critter-world/dijkstra-hex.svg',
-          alt: 'Dijkstra shortest-path food search on the hexagonal grid',
+          alt: 'Dijkstra food search',
         },
       ],
     },
