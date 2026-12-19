@@ -84,7 +84,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         </a>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-          {project.categories.map((c) => (
+          {(project.categoryBadges ?? project.categories).map((c) => (
             <CategoryBadge key={c} category={c} />
           ))}
           {project.team && (

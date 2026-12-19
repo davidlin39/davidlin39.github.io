@@ -15,6 +15,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type Category = 'software' | 'hardware';
+export type CategoryLabel = Category | 'embedded';
 
 export interface ProjectLink {
   label: string;
@@ -41,6 +42,8 @@ export interface Project {
   /** Short card description. */
   description: string;
   categories: Category[];
+  /** Optional override for displayed category badges (defaults to `categories`). */
+  categoryBadges?: CategoryLabel[];
   tags: string[];
   image: { src: string; alt: string };
   /** Show a team badge and enable team language. */
@@ -138,6 +141,7 @@ export const projects: Project[] = [
     description:
       'Our take on Angry Birds — a rooster launched from a real slingshot controller. Two RP2350 boards linked over Wi-Fi, custom physics, and software-generated VGA.',
     categories: ['software', 'hardware'],
+    categoryBadges: ['embedded'],
     tags: ['C', 'RP2350', 'VGA', 'Wi-Fi', 'Onshape'],
     image: {
       // Real photo — gameplay rendered by the board's software-generated VGA.
@@ -225,6 +229,7 @@ export const projects: Project[] = [
     description:
       '1- and 2-player reaction-time game on the FRDM-KL46Z microcontroller with randomized delays, false-start detection, and three difficulty modes.',
     categories: ['software', 'hardware'],
+    categoryBadges: ['embedded'],
     tags: ['C', 'FRDM-KL46Z'],
     image: {
       src: '/images/projects/reaction-time-game.svg?v=2',

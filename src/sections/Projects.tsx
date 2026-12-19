@@ -104,7 +104,7 @@ export function Projects() {
                   />
                 </FigureFrame>
                 <div className="mt-4 flex items-center gap-4">
-                  {p.categories.map((c) => (
+                  {(p.categoryBadges ?? p.categories).map((c) => (
                     <CategoryBadge key={c} category={c} />
                   ))}
                 </div>
