@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, CircuitBoard, Monitor, Wifi } from 'lucide-react';
+import { Box, CircuitBoard, Coffee, FlaskConical, Layers, Monitor, Wifi } from 'lucide-react';
 
 const ICON_CLASS = 'size-3.5 shrink-0';
 
@@ -168,6 +168,24 @@ const TAG_ICONS: Record<string, () => ReactNode> = {
     <CircuitBoard
       aria-hidden="true"
       className="size-3 shrink-0 text-[#B31B1B] dark:text-[#D4584F]"
+    />
+  ),
+  Java: () => (
+    <Coffee
+      aria-hidden="true"
+      className="size-3 shrink-0 text-[#EA580C] dark:text-[#FB923C]"
+    />
+  ),
+  JavaFX: () => (
+    <Layers
+      aria-hidden="true"
+      className="size-3 shrink-0 text-[#059669] dark:text-[#34D399]"
+    />
+  ),
+  'JUnit 5': () => (
+    <FlaskConical
+      aria-hidden="true"
+      className="size-3 shrink-0 text-[#16A34A] dark:text-[#4ADE80]"
     />
   ),
 };
