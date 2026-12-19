@@ -62,7 +62,7 @@ export const projects: Project[] = [
     categories: ['software'],
     tags: ['React Native', 'TypeScript', 'FastAPI', 'Supabase'],
     image: {
-      src: '/images/projects/fridge-check.png',
+      src: '/images/projects/fridge-check.png?v=2',
       alt: 'Fridge Check mobile app screenshots',
     },
     links: [
@@ -95,8 +95,9 @@ export const projects: Project[] = [
     team: true,
     teamNote: '3-person',
     links: [
-      { label: 'GitHub', href: 'https://github.com/davidlin39/Pico-Angry-Birds' },
+      { label: 'Website', href: 'https://ece4760.github.io/Projects/Fall2026/sjc364_sf646_dl2239/index.html' },
       { label: 'Video', href: 'https://youtu.be/dS0gstd5zM0' },
+      { label: 'GitHub', href: 'https://github.com/davidlin39/Pico-Angry-Birds' },
     ],
     caseStudy: {
       overview:
@@ -264,6 +265,7 @@ export const projects: Project[] = [
     team: true,
     teamNote: '4-person',
     links: [
+      { label: 'Report', href: '/reports/audio-driver-report.pdf' },
       { label: 'Poster', href: '/reports/audio-driver-poster.pdf' },
     ],
     caseStudy: {

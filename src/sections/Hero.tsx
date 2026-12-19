@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, FileText, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, FileText, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { profile } from '../data/profile';
 import { useHomeNav } from '../hooks/useHashRoute';
 import { FigureFrame } from '../components/FigureFrame';
@@ -20,7 +20,7 @@ function TypedGreeting() {
 
     if (!deleting) {
       if (count >= GREETING.length) {
-        const id = window.setTimeout(() => setDeleting(true), 2200);
+        const id = window.setTimeout(() => setDeleting(true), 4800);
         return () => window.clearTimeout(id);
       }
       const prevChar = count > 0 ? GREETING[count - 1] : '';
@@ -34,7 +34,7 @@ function TypedGreeting() {
       return () => window.clearTimeout(id);
     }
 
-    const id = window.setTimeout(() => setCount((c) => c - 1), 45);
+    const id = window.setTimeout(() => setCount((c) => c - 1), 75);
     return () => window.clearTimeout(id);
   }, [count, deleting, prefersReducedMotion]);
 
@@ -93,8 +93,8 @@ export function Hero() {
               transition={{ duration: 0.6, ease }}
               className="mb-8 flex flex-wrap items-center gap-3"
             >
-              <p className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
-                <span className="size-1.5 rounded-full bg-accent" />
+              <p className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
+                <MapPin size={12} aria-hidden="true" className="shrink-0 text-accent" />
                 {profile.eyebrow}
               </p>
             </motion.div>
