@@ -45,7 +45,7 @@ export interface Project {
   image: { src: string; alt: string };
   /** Show a team badge and enable team language. */
   team?: boolean;
-  /** Badge text next to the icon, e.g. "2-person", "4-person". */
+  /** Badge text next to the icon, e.g. "2", "4". */
   teamNote?: string;
   /** Optional award or recognition badge, e.g. "2nd Place · FCCM 2026 RCC". */
   award?: string;
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       alt: 'Pico de Gallo gameplay on a VGA monitor',
     },
     team: true,
-    teamNote: '3-person',
+    teamNote: '3',
     links: [
       { label: 'Website', href: 'https://ece4760.github.io/Projects/Fall2026/sjc364_sf646_dl2239/index.html' },
       { label: 'Video', href: 'https://youtu.be/dS0gstd5zM0' },
@@ -204,7 +204,7 @@ export const projects: Project[] = [
       alt: 'VLA to NPU kernel pipeline',
     },
     team: true,
-    teamNote: '4-person',
+    teamNote: '4',
     award: '2nd Place · IEEE FCCM 2026 RCC',
     links: [
       { label: 'GitHub', href: 'https://github.com/davidlin39/vla-to-npu' },
@@ -235,7 +235,7 @@ export const projects: Project[] = [
       alt: 'Multicore RISC-V processor block diagram',
     },
     team: true,
-    teamNote: '2-person',
+    teamNote: '2',
     links: [
       { label: 'GitHub', href: 'https://github.com/davidlin39/Multicore-RISC-V-Processor' },
       { label: 'Report', href: '/reports/multicore-riscv-report.pdf' },
@@ -263,7 +263,7 @@ export const projects: Project[] = [
       alt: 'Low-voltage audio driver Cadence Virtuoso schematic',
     },
     team: true,
-    teamNote: '4-person',
+    teamNote: '4',
     links: [
       { label: 'Report', href: '/reports/audio-driver-report.pdf' },
       { label: 'Poster', href: '/reports/audio-driver-poster.pdf' },
