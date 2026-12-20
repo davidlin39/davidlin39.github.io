@@ -65,7 +65,6 @@ export function Slideshow({ images }: { images: Slide[] }) {
         <span className="shrink-0">
           {String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
         </span>
-        <span className="text-right">{slide.alt}</span>
       </div>
     </div>
   );
