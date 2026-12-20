@@ -56,6 +56,7 @@ function TraceBus({
   hovered: boolean;
   animationKey: number;
 }) {
+  const prefersReducedMotion = useReducedMotion();
   const paths = direction === 'ltr' ? BUS_TRACES_LTR : BUS_TRACES_RTL;
 
   return (
@@ -101,35 +102,42 @@ function TraceBus({
           />
 
           {/* Energized signal propagating along the trace */}
-          {lit && (
-            <>
-              <motion.path
+          <AnimatePresence>
+            {lit && (
+              <motion.g
                 key={`lit-${animationKey}-${i}`}
-                d={d}
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                filter={`url(#glow-${id})`}
-                initial={{ pathLength: 0, opacity: 0.95 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.85, delay: i * 0.04, ease }}
-              />
-              <motion.path
-                key={`core-${animationKey}-${i}`}
-                d={d}
-                fill="none"
-                stroke="var(--bg)"
-                strokeWidth="1.25"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0, opacity: 0.9 }}
-                animate={{ pathLength: 1, opacity: 0.75 }}
-                transition={{ duration: 0.85, delay: i * 0.04, ease }}
-              />
-            </>
-          )}
+                initial={{ opacity: 1 }}
+                exit={{
+                  opacity: 0,
+                  transition: { duration: prefersReducedMotion ? 0 : 0.6, ease },
+                }}
+              >
+                <motion.path
+                  d={d}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  filter={`url(#glow-${id})`}
+                  initial={{ pathLength: 0, opacity: 0.95 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.85, delay: i * 0.04, ease }}
+                />
+                <motion.path
+                  d={d}
+                  fill="none"
+                  stroke="var(--bg)"
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={{ pathLength: 0, opacity: 0.9 }}
+                  animate={{ pathLength: 1, opacity: 0.75 }}
+                  transition={{ duration: 0.85, delay: i * 0.04, ease }}
+                />
+              </motion.g>
+            )}
+          </AnimatePresence>
         </g>
       ))}
 
@@ -143,7 +151,7 @@ function TraceBus({
           fill={lit ? 'var(--accent)' : 'var(--bg)'}
           stroke={lit || hovered ? 'var(--accent)' : BG_STROKE}
           strokeWidth="2"
-          className="transition-colors duration-300"
+          className="transition-colors duration-500"
         />
       ))}
     </svg>
@@ -474,7 +482,7 @@ function ChipPackage({
           <span
             key={y}
             style={{ top: `${y}px` }}
-            className={`absolute left-0 h-2 w-4 -translate-y-1/2 rounded-l-[2px] border border-r-0 transition-colors duration-300 ${
+            className={`absolute left-0 h-2 w-4 -translate-y-1/2 rounded-l-[2px] border border-r-0 transition-colors duration-500 ${
               litLeft ? 'border-accent bg-accent' : 'border-line bg-subtle'
             }`}
           />
@@ -490,7 +498,7 @@ function ChipPackage({
           <span
             key={y}
             style={{ top: `${y}px` }}
-            className={`absolute right-0 h-2 w-4 -translate-y-1/2 rounded-r-[2px] border border-l-0 transition-colors duration-300 ${
+            className={`absolute right-0 h-2 w-4 -translate-y-1/2 rounded-r-[2px] border border-l-0 transition-colors duration-500 ${
               litRight ? 'border-accent bg-accent' : 'border-line bg-subtle'
             }`}
           />
@@ -528,18 +536,34 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
   const wheelLockUntilRef = useRef(0);
   const wheelAccumRef = useRef(0);
   const wheelResetTimerRef = useRef<number | null>(null);
+  const fadeTimerRef = useRef<number | null>(null);
   const dragRef = useRef<{
     id: number;
     startX: number;
     startY: number;
   } | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+      }
+    };
+  }, []);
+
   const panTo = useCallback(
     (next: Station) => {
       if (next === station) return;
       setHoveredBus(null);
 
-      if (station === 'center' && next === 'experience') {
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+      }
+
+      if (next === 'center' && prefersReducedMotion) {
+        setLitBus(null);
+      } else if (station === 'center' && next === 'experience') {
         setLitBus('left');
         setBusDirection('rtl');
       } else if (station === 'experience' && next === 'center') {
@@ -553,10 +577,17 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
         setBusDirection('rtl');
       }
 
+      if (next === 'center' && !prefersReducedMotion) {
+        fadeTimerRef.current = window.setTimeout(() => {
+          setLitBus(null);
+          fadeTimerRef.current = null;
+        }, 950);
+      }
+
       setAnimKey((k) => k + 1);
       setStation(next);
     },
-    [station],
+    [station, prefersReducedMotion],
   );
 
   const stepStation = useCallback(
