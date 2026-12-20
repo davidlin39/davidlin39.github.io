@@ -67,17 +67,17 @@ export function Projects() {
   );
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
+    <section id="projects" className="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14">
       <SectionHeading
         title="Projects"
         aside={<FilterBar active={filter} onChange={setFilter} />}
       />
       {/* Filter row for small screens (the aside is hidden there). */}
-      <div className="mb-12 md:hidden">
+      <div className="mb-8 md:hidden">
         <FilterBar active={filter} onChange={setFilter} />
       </div>
 
-      <motion.div layout className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+      <motion.div layout className="grid gap-x-8 gap-y-12 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {shown.map((p) => {
             return (

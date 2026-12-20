@@ -11,7 +11,7 @@ export function Footer() {
 
   return (
     <footer id="contact" className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-6xl px-6 py-12 md:px-10 md:py-16">
         <Reveal>
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-accent">
             Contact

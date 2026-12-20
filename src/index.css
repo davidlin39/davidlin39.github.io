@@ -1,4 +1,5 @@
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource/dancing-script/500.css";
 @import "@fontsource/dancing-script/600.css";
 @import "tailwindcss";
@@ -8,6 +9,8 @@
 @theme inline {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
   --font-script: "Dancing Script", "Brush Script MT", cursive;
 
   --color-bg: var(--bg);
@@ -86,19 +89,19 @@ body {
 .dotgrid {
   background-image: radial-gradient(
     circle,
-    var(--line) 1.25px,
-    transparent 1.25px
+    color-mix(in srgb, var(--muted) 42%, var(--line)) 1.5px,
+    transparent 1.5px
   );
   background-size: 26px 26px;
   mask-image: radial-gradient(
-    ellipse 70% 80% at 50% 45%,
-    black 30%,
-    transparent 75%
+    ellipse 75% 85% at 50% 45%,
+    black 40%,
+    transparent 82%
   );
   -webkit-mask-image: radial-gradient(
-    ellipse 70% 80% at 50% 45%,
-    black 30%,
-    transparent 75%
+    ellipse 75% 85% at 50% 45%,
+    black 40%,
+    transparent 82%
   );
 }
 

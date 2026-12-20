@@ -84,7 +84,7 @@ export function Hero() {
   return (
     <section id="about" className="relative overflow-hidden">
       <div aria-hidden className="dotgrid pointer-events-none absolute right-0 top-24 hidden h-[560px] w-[42%] lg:block" />
-      <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-36 md:px-10 md:pb-32 md:pt-44">
+      <div className="relative mx-auto max-w-6xl px-6 pb-12 pt-28 md:px-10 md:pb-16 md:pt-32">
         <div className="grid items-start gap-14 md:grid-cols-[1.25fr_1fr] md:gap-10">
           <div>
             <motion.div

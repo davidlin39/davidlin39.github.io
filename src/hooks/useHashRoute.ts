@@ -1,12 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
 
+export type InteractiveSection = 'hub' | 'experience' | 'projects';
+
 export type Route =
   | { name: 'home' }
-  | { name: 'project'; slug: string };
+  | { name: 'project'; slug: string }
+  | { name: 'interactive'; section: InteractiveSection };
 
 function parseHash(hash: string): Route {
-  const match = /^#\/project\/([\w-]+)\/?$/.exec(hash);
-  if (match) return { name: 'project', slug: match[1] };
+  const projectMatch = /^#\/project\/([\w-]+)\/?$/.exec(hash);
+  if (projectMatch) return { name: 'project', slug: projectMatch[1] };
+  const interactiveMatch = /^#\/interactive(?:\/(experience|projects))?\/?$/.exec(hash);
+  if (interactiveMatch) {
+    return {
+      name: 'interactive',
+      section: (interactiveMatch[1] as InteractiveSection | undefined) ?? 'hub',
+    };
+  }
   return { name: 'home' };
 }
 
@@ -44,7 +54,7 @@ export function scrollToSection(id: string) {
 
 export function useHomeNav() {
   return useCallback((id: string) => {
-    if (window.location.hash.startsWith('#/project/')) {
+    if (window.location.hash.startsWith('#/')) {
       // Go home first, then scroll once the section has rendered.
       window.location.hash = '';
       let tries = 0;
