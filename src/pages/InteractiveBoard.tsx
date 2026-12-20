@@ -577,9 +577,25 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
     if (!hubEl) return;
 
     const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) return;
+
+      const isVertical = Math.abs(e.deltaY) > Math.abs(e.deltaX);
+      if (
+        isVertical &&
+        document.documentElement.scrollHeight > window.innerHeight
+      ) {
+        return;
+      }
+
+      const rawPrimary = isVertical ? e.deltaY : e.deltaX;
+      if (rawPrimary === 0) return;
+
       const primary =
-        Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (primary === 0) return;
+        e.deltaMode === 1
+          ? rawPrimary * 40
+          : e.deltaMode === 2
+            ? rawPrimary * 400
+            : rawPrimary;
 
       e.preventDefault();
 
@@ -669,7 +685,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}
             onPointerCancel={handlePointerEnd}
-            className="relative h-[calc(100vh-4rem)] w-full cursor-grab overflow-hidden select-none touch-none active:cursor-grabbing"
+            className="relative h-[calc(100vh-4rem)] min-h-[34rem] w-full cursor-grab overflow-hidden select-none [touch-action:pan-y_pinch-zoom] active:cursor-grabbing"
           >
             {/* Subtle PCB dot-grid backdrop */}
             <div
