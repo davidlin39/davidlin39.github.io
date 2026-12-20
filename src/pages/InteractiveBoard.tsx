@@ -17,28 +17,28 @@ const BG_FILL = 'color-mix(in srgb, var(--line) 48%, var(--subtle))';
  * depending on signal travel direction so pathLength animates along the journey.
  */
 const BUS_TRACES_LTR = [
-  'M 0 48 H 240 L 285 24 H 715 L 760 48 H 1000',
-  'M 0 96 H 310 L 345 78 H 655 L 690 96 H 1000',
-  'M 0 144 H 310 L 345 162 H 655 L 690 144 H 1000',
-  'M 0 192 H 240 L 285 216 H 715 L 760 192 H 1000',
+  'M 0 48 H 430 L 455 24 H 545 L 570 48 H 1000',
+  'M 0 96 H 445 L 465 78 H 535 L 555 96 H 1000',
+  'M 0 144 H 445 L 465 162 H 535 L 555 144 H 1000',
+  'M 0 192 H 430 L 455 216 H 545 L 570 192 H 1000',
 ];
 
 const BUS_TRACES_RTL = [
-  'M 1000 48 H 760 L 715 24 H 285 L 240 48 H 0',
-  'M 1000 96 H 690 L 655 78 H 345 L 310 96 H 0',
-  'M 1000 144 H 690 L 655 162 H 345 L 310 144 H 0',
-  'M 1000 192 H 760 L 715 216 H 285 L 240 192 H 0',
+  'M 1000 48 H 570 L 545 24 H 455 L 430 48 H 0',
+  'M 1000 96 H 555 L 535 78 H 465 L 445 96 H 0',
+  'M 1000 144 H 555 L 535 162 H 465 L 445 144 H 0',
+  'M 1000 192 H 570 L 545 216 H 455 L 430 192 H 0',
 ];
 
 const BUS_VIAS = [
-  { cx: 240, cy: 48 },
-  { cx: 760, cy: 48 },
-  { cx: 310, cy: 96 },
-  { cx: 690, cy: 96 },
-  { cx: 310, cy: 144 },
-  { cx: 690, cy: 144 },
-  { cx: 240, cy: 192 },
-  { cx: 760, cy: 192 },
+  { cx: 430, cy: 48 },
+  { cx: 570, cy: 48 },
+  { cx: 445, cy: 96 },
+  { cx: 555, cy: 96 },
+  { cx: 445, cy: 144 },
+  { cx: 555, cy: 144 },
+  { cx: 430, cy: 192 },
+  { cx: 570, cy: 192 },
 ];
 
 function TraceBus({
@@ -436,7 +436,7 @@ function ChipPackage({
   const topBottomPins = [0, 1, 2, 3, 4, 5];
 
   return (
-    <div className="relative flex size-60 items-center justify-center sm:size-72">
+    <div className="relative flex size-72 items-center justify-center">
       {/* Top pins */}
       <div
         aria-hidden="true"
@@ -605,7 +605,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
               </div>
 
               {/* Station 1 (Left): Experience Chip */}
-              <div className="relative flex h-full w-1/3 items-center justify-center px-6">
+              <div className="relative flex h-full w-1/3 items-center justify-center overflow-hidden px-6">
                 <StationBackdrop variant="side" />
                 <div className="relative z-20">
                   <ChipPackage
@@ -631,7 +631,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
               </div>
 
               {/* Station 2 (Center): Main Chip — only the light and center text */}
-              <div className="relative flex h-full w-1/3 items-center justify-center px-6">
+              <div className="relative flex h-full w-1/3 items-center justify-center overflow-hidden px-6">
                 <StationBackdrop variant="center" />
                 <div className="relative z-20">
                   <ChipPackage
@@ -649,7 +649,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                     />
                     {/* Center text */}
                     <div className="relative z-10 text-center">
-                      <p className="font-script text-4xl font-semibold leading-none text-fg sm:text-5xl">
+                      <p className="font-script text-5xl font-semibold leading-none text-fg">
                         David Lin
                       </p>
                       <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
@@ -661,7 +661,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
               </div>
 
               {/* Station 3 (Right): Projects Chip */}
-              <div className="relative flex h-full w-1/3 items-center justify-center px-6">
+              <div className="relative flex h-full w-1/3 items-center justify-center overflow-hidden px-6">
                 <StationBackdrop variant="side" />
                 <div className="relative z-20">
                   <ChipPackage
@@ -687,7 +687,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
               </div>
             </motion.div>
 
-            {/* Side navigation buttons */}
+            {/* Navigation buttons — bottom bar on mobile, left/right sides on desktop */}
             {station === 'center' && (
               <>
                 <button
@@ -695,7 +695,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   onMouseEnter={() => setHoveredBus('left')}
                   onMouseLeave={() => setHoveredBus(null)}
                   onClick={() => panTo('experience')}
-                  className="group absolute left-4 top-1/2 z-20 inline-flex -translate-y-1/2 items-center gap-2 rounded-full border border-line bg-bg/95 px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent sm:left-8 sm:px-5 sm:py-3"
+                  className="group absolute bottom-8 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-line bg-bg/95 px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent md:bottom-auto md:left-8 md:top-1/2 md:-translate-y-1/2 md:px-5 md:py-3"
                 >
                   <ArrowLeft
                     size={14}
@@ -708,7 +708,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   onMouseEnter={() => setHoveredBus('right')}
                   onMouseLeave={() => setHoveredBus(null)}
                   onClick={() => panTo('projects')}
-                  className="group absolute right-4 top-1/2 z-20 inline-flex -translate-y-1/2 items-center gap-2 rounded-full border border-line bg-bg/95 px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent sm:right-8 sm:px-5 sm:py-3"
+                  className="group absolute bottom-8 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-line bg-bg/95 px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent md:bottom-auto md:right-8 md:top-1/2 md:-translate-y-1/2 md:px-5 md:py-3"
                 >
                   Projects
                   <ArrowRight
@@ -725,7 +725,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                 onMouseEnter={() => setHoveredBus('left')}
                 onMouseLeave={() => setHoveredBus(null)}
                 onClick={() => panTo('center')}
-                className="group absolute right-4 top-1/2 z-20 inline-flex -translate-y-1/2 items-center gap-2 rounded-full border border-line bg-bg/95 px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent sm:right-8 sm:px-5 sm:py-3"
+                className="group absolute bottom-8 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-bg/95 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent md:bottom-auto md:left-auto md:right-8 md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:py-3"
               >
                 Home
                 <ArrowRight
@@ -741,7 +741,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                 onMouseEnter={() => setHoveredBus('right')}
                 onMouseLeave={() => setHoveredBus(null)}
                 onClick={() => panTo('center')}
-                className="group absolute left-4 top-1/2 z-20 inline-flex -translate-y-1/2 items-center gap-2 rounded-full border border-line bg-bg/95 px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent sm:left-8 sm:px-5 sm:py-3"
+                className="group absolute bottom-8 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-bg/95 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent md:bottom-auto md:left-8 md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:py-3"
               >
                 <ArrowLeft
                   size={14}
