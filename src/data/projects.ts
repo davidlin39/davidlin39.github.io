@@ -118,19 +118,7 @@ export const projects: Project[] = [
         },
         {
           src: '/images/projects/critter-world/simulation-light.png',
-          alt: 'Example world #2',
-        },
-        {
-          src: '/images/projects/critter-world/interpreter-pipeline.svg',
-          alt: 'Interpreter pipeline',
-        },
-        {
-          src: '/images/projects/critter-world/ast-mutation.svg',
-          alt: 'AST mutation engine',
-        },
-        {
-          src: '/images/projects/critter-world/dijkstra-hex.svg',
-          alt: 'Dijkstra food search',
+          alt: 'Example world #2 (3D)',
         },
       ],
     },
@@ -169,10 +157,6 @@ export const projects: Project[] = [
           alt: 'Starting screen',
         },
         {
-          src: '/images/projects/pico/ab_gameplay1.jpg',
-          alt: 'Whoosh!',
-        },
-        {
           src: '/images/projects/pico/ab_gameplay2.jpg',
           alt: 'Victory!',
         },
@@ -181,44 +165,8 @@ export const projects: Project[] = [
           alt: 'End screen',
         },
         {
-          src: '/images/projects/pico/ab_system_diagram.png',
-          alt: 'System overview',
-        },
-        {
-          src: '/images/projects/pico/ab_cores_diagram.png',
-          alt: 'Workload between cores',
-        },
-        {
           src: '/images/projects/pico/ab_system.jpg',
           alt: 'Assembled system',
-        },
-        {
-          src: '/images/projects/pico/ab_slingshot.png',
-          alt: 'Final CAD sketch',
-        },
-        {
-          src: '/images/projects/pico/ab_cad.jpg',
-          alt: 'Final CAD',
-        },
-        {
-          src: '/images/projects/pico/ab_slicer.jpg',
-          alt: 'Preparing for print',
-        },
-        {
-          src: '/images/projects/pico/ab_vga_wiring.jpg',
-          alt: 'Breadboard layout',
-        },
-        {
-          src: '/images/projects/pico/ab_breadboards.jpg',
-          alt: 'Breadboard',
-        },
-        {
-          src: '/images/projects/pico/ab_both_boards.jpg',
-          alt: 'Individual PCBs',
-        },
-        {
-          src: '/images/projects/pico/ab_board_top.jpg',
-          alt: 'PCB stack',
         },
       ],
     },
