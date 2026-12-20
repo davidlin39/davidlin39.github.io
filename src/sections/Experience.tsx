@@ -37,14 +37,12 @@ export function Experience() {
                     )}
                   </h3>
                   <p className="mt-0.5 text-sm text-muted">{entry.role}</p>
-                  {hasDetails && (
-                    <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-                      {entry.dates}
-                      {entry.location ? ` · ${entry.location}` : ''}
-                    </p>
-                  )}
+                  <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+                    {entry.dates}
+                    {entry.location ? ` · ${entry.location}` : ''}
+                  </p>
                 </div>
-                {hasDetails ? (
+                {hasDetails && (
                   <div className="md:col-span-7">
                     {entry.summary && (
                       <p className="max-w-xl text-sm leading-relaxed text-muted">
@@ -58,11 +56,6 @@ export function Experience() {
                         ))}
                       </div>
                     )}
-                  </div>
-                ) : (
-                  <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted md:col-span-4 md:self-center md:text-right">
-                    {entry.dates}
-                    {entry.location ? ` · ${entry.location}` : ''}
                   </div>
                 )}
               </div>
