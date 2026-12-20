@@ -56,14 +56,12 @@ src/
   data/          # content: profile, experience, projects
   components/    # Nav, Tag, Reveal, SectionHeading
   sections/      # Hero, Experience, Projects, Footer
-  pages/         # ProjectCaseStudy
-  hooks/         # useHashRoute, useTheme
+  pages/         # ProjectCaseStudy, InteractiveBoard
+  hooks/         # useHashRoute, useScrollSpy, useTheme
 public/
   images/        # portrait + project covers
+  reports/       # project PDFs
   resume.pdf
-scripts/
-  gen_assets.py  # regenerates placeholder artwork
-  screenshot.mjs # full-page screenshots via local Chrome (puppeteer-core)
 ```
 
 ## Design

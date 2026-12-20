@@ -48,6 +48,7 @@ export const experience: ExperienceEntry[] = [
     org: 'ECE 2100, Introduction to Circuits',
     role: 'Teaching Assistant',
     dates: 'Jan 2026 — May 2026',
+    summary: 'Led 6 labs and supported 100+ students.',
   },
 ];
 

@@ -695,11 +695,11 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   onMouseEnter={() => setHoveredBus('left')}
                   onMouseLeave={() => setHoveredBus(null)}
                   onClick={() => panTo('experience')}
-                  className="group absolute bottom-8 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-line bg-bg/95 px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent md:bottom-auto md:left-8 md:top-1/2 md:-translate-y-1/2 md:px-5 md:py-3"
+                  className="group absolute bottom-8 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:bottom-auto md:left-8 md:top-1/2 md:-translate-y-1/2 md:px-6 md:py-3"
                 >
                   <ArrowLeft
-                    size={14}
-                    className="transition-transform group-hover:-translate-x-0.5"
+                    size={15}
+                    className="transition-transform group-hover:-translate-x-1"
                   />
                   Experience
                 </button>
@@ -708,12 +708,12 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   onMouseEnter={() => setHoveredBus('right')}
                   onMouseLeave={() => setHoveredBus(null)}
                   onClick={() => panTo('projects')}
-                  className="group absolute bottom-8 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-line bg-bg/95 px-4 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent md:bottom-auto md:right-8 md:top-1/2 md:-translate-y-1/2 md:px-5 md:py-3"
+                  className="group absolute bottom-8 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:bottom-auto md:right-8 md:top-1/2 md:-translate-y-1/2 md:px-6 md:py-3"
                 >
                   Projects
                   <ArrowRight
-                    size={14}
-                    className="transition-transform group-hover:translate-x-0.5"
+                    size={15}
+                    className="transition-transform group-hover:translate-x-1"
                   />
                 </button>
               </>
@@ -725,12 +725,12 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                 onMouseEnter={() => setHoveredBus('left')}
                 onMouseLeave={() => setHoveredBus(null)}
                 onClick={() => panTo('center')}
-                className="group absolute bottom-8 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-bg/95 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent md:bottom-auto md:left-auto md:right-8 md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:py-3"
+                className="group absolute bottom-8 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-accent/20 bg-accent px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:bottom-auto md:left-auto md:right-8 md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:py-3"
               >
                 Home
                 <ArrowRight
-                  size={14}
-                  className="transition-transform group-hover:translate-x-0.5"
+                  size={15}
+                  className="transition-transform group-hover:translate-x-1"
                 />
               </button>
             )}
@@ -741,11 +741,11 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                 onMouseEnter={() => setHoveredBus('right')}
                 onMouseLeave={() => setHoveredBus(null)}
                 onClick={() => panTo('center')}
-                className="group absolute bottom-8 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-bg/95 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-fg shadow-sm backdrop-blur-sm transition-all hover:border-accent hover:text-accent md:bottom-auto md:left-8 md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:py-3"
+                className="group absolute bottom-8 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-accent/20 bg-accent px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:bottom-auto md:left-8 md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:py-3"
               >
                 <ArrowLeft
-                  size={14}
-                  className="transition-transform group-hover:-translate-x-0.5"
+                  size={15}
+                  className="transition-transform group-hover:-translate-x-1"
                 />
                 Home
               </button>
@@ -767,10 +767,13 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                     setStation(section);
                     window.location.hash = '#/interactive';
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg transition-colors hover:border-accent hover:text-accent"
+                  className="group inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_3px_12px_-2px_var(--accent)] transition-all hover:brightness-110"
                 >
-                  <ArrowLeft size={13} />
-                  Back to Chip
+                  <ArrowLeft
+                    size={13}
+                    className="transition-transform group-hover:-translate-x-0.5"
+                  />
+                  Back to View
                 </button>
 
                 <button
