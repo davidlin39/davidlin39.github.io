@@ -238,15 +238,17 @@ function PinHeader({
   y,
   rows,
   cols,
+  step = 16,
 }: {
   x: number;
   y: number;
   rows: number;
   cols: number;
+  step?: number;
 }) {
-  const step = 16;
-  const w = cols * step + 10;
-  const h = rows * step + 10;
+  const pad = 13;
+  const w = (cols - 1) * step + pad * 2;
+  const h = (rows - 1) * step + pad * 2;
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx="3" fill="var(--bg)" stroke={BG_STROKE} strokeWidth="1.5" />
@@ -254,8 +256,8 @@ function PinHeader({
         Array.from({ length: cols }).map((__, c) => (
           <circle
             key={`${r}-${c}`}
-            cx={x + 13 + c * step}
-            cy={y + 13 + r * step}
+            cx={x + pad + c * step}
+            cy={y + pad + r * step}
             r="3.2"
             fill={BG_FILL}
             stroke={BG_STROKE}
@@ -272,8 +274,7 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
   return (
     <svg
       viewBox="0 0 1280 760"
-      preserveAspectRatio="xMidYMid slice"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-95"
+      className="pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[1280px] -translate-x-1/2 -translate-y-1/2 opacity-95"
       aria-hidden="true"
     >
       {/* Corner mounting holes */}
@@ -284,55 +285,61 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
 
       {variant === 'center' ? (
         <>
-          {/* Top-left routed traces & vias */}
+          {/* Routed background traces — every endpoint aligned to exact pin/hole centers */}
           <g fill="none" stroke={BG_STROKE} strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M 205 162 V 205 L 250 250 H 355" />
-            <path d="M 235 162 V 195 L 270 230 H 410 L 445 195 V 135" />
-            <path d="M 265 162 V 185 L 290 210 H 395" />
-            <path d="M 205 90 V 68 H 130" />
-            <path d="M 265 90 V 68 H 360 L 390 98" />
-            {/* Top-center pins fanning up from main chip */}
-            <path d="M 555 220 V 145 L 520 110 H 460" />
-            <path d="M 590 220 V 130 L 570 110 V 88" />
-            <path d="M 625 220 V 88" />
-            <path d="M 660 220 V 88" />
-            <path d="M 695 220 V 130 L 715 110 V 88" />
-            <path d="M 730 220 V 150 L 765 115 H 845" />
-            {/* Top-right routed traces */}
-            <path d="M 885 115 H 965" />
-            <path d="M 885 135 H 965" />
-            <path d="M 885 155 H 965" />
-            <path d="M 1030 185 V 225 L 990 265 H 900" />
-            <path d="M 1060 185 V 245 L 1020 285 H 935" />
-            <path d="M 1090 120 H 1145 L 1170 145 V 210" />
-            {/* Bottom-left routed traces */}
-            <path d="M 185 570 V 525 L 230 480 H 330" />
-            <path d="M 215 570 V 538 L 250 503 H 365" />
-            <path d="M 245 570 V 550 L 275 520 H 385" />
-            <path d="M 285 625 H 350" />
-            <path d="M 140 625 H 100 V 560" />
-            {/* Bottom-center pins fanning down from main chip */}
-            <path d="M 555 540 V 615 L 520 650 H 460" />
-            <path d="M 590 540 V 635 L 570 655 V 685" />
-            <path d="M 625 540 V 665" />
+            {/* Top-left AuxChip (pins at x=192, 222, 252, 282; top y=90, bottom y=162) */}
+            <path d="M 192 90 V 68 H 130" />
+            <path d="M 282 90 V 68 H 360 L 390 98" />
+            <path d="M 192 162 V 205 L 237 250 H 355" />
+            <path d="M 222 162 V 195 L 257 230 H 385 L 405 210 V 116 H 415" />
+            <path d="M 252 162 V 185 L 277 210 H 365" />
+
+            {/* Top-center main chip pins (x=540, 580, 620, 660, 700, 740; y=220) */}
+            <path d="M 540 220 V 146 L 510 116 H 475" />
+            <path d="M 580 220 V 130 L 610 100 V 78" />
+            <path d="M 620 220 V 110 L 630 100 V 78" />
+            <path d="M 660 220 V 110 L 650 100 V 78" />
+            <path d="M 700 220 V 130 L 670 100 V 78" />
+            <path d="M 740 220 V 146 L 770 116 H 851" />
+
+            {/* Top-right AuxChip (left pins x=964, y=96/116/136/156; bottom y=176, x=984/1004/1024/1044; right x=1064) */}
+            <path d="M 879 96 H 964" />
+            <path d="M 879 116 H 964" />
+            <path d="M 879 136 H 964" />
+            <path d="M 1004 176 V 225 L 964 265 H 895" />
+            <path d="M 1024 176 V 245 L 984 285 H 925" />
+            <path d="M 1064 116 H 1145 L 1170 141 V 210" />
+
+            {/* Bottom-left AuxChip (pins at x=180, 220, 260; top y=572) */}
+            <path d="M 180 572 V 525 L 225 480 H 330" />
+            <path d="M 220 572 V 538 L 255 503 H 365" />
+            <path d="M 260 572 V 550 L 290 520 H 385" />
+            <path d="M 272 619 H 356" />
+            <path d="M 168 619 H 100 V 560" />
+
+            {/* Bottom-center main chip pins (x=540, 580, 620, 660, 700, 740; y=540) */}
+            <path d="M 540 540 V 615 L 505 650 H 460" />
+            <path d="M 580 540 V 635 L 560 655 V 685" />
+            <path d="M 620 540 V 665" />
             <path d="M 660 540 V 665" />
-            <path d="M 695 540 V 635 L 715 655 V 685" />
-            <path d="M 730 540 V 610 L 770 650 H 885" />
-            {/* Bottom-right routed traces */}
+            <path d="M 700 540 V 635 L 720 655 V 685" />
+            <path d="M 740 540 V 610 L 780 650 H 885" />
+
+            {/* Bottom-right AuxChip (pins at x=960, 984, 1008, 1032, 1056, 1080; top y=580, bottom y=652) */}
             <path d="M 960 580 V 535 L 920 495 H 845" />
-            <path d="M 995 580 V 520 L 950 475 H 885" />
-            <path d="M 1030 580 V 545 L 1065 510 H 1140" />
-            <path d="M 1065 652 V 690 H 1145" />
-            <path d="M 995 652 V 685 H 870 L 840 655" />
+            <path d="M 984 580 V 520 L 939 475 H 885" />
+            <path d="M 1032 580 V 545 L 1067 510 H 1140" />
+            <path d="M 984 652 V 685 H 870 L 840 655" />
+            <path d="M 1056 652 V 690 H 1145" />
           </g>
 
-          {/* Vias */}
+          {/* Vias at exact trace endpoints */}
           {[
-            [130, 68], [355, 250], [395, 210], [460, 110],
-            [900, 265], [935, 285], [1170, 210], [330, 480],
-            [365, 503], [385, 520], [100, 560], [460, 650],
-            [570, 685], [625, 665], [660, 665], [715, 685],
-            [845, 495], [885, 475], [1140, 510], [1145, 690],
+            [130, 68], [390, 98], [355, 250], [365, 210],
+            [895, 265], [925, 285], [1170, 210],
+            [330, 480], [365, 503], [385, 520], [100, 560],
+            [460, 650], [560, 685], [620, 665], [660, 665], [720, 685], [885, 650],
+            [845, 495], [885, 475], [1140, 510], [840, 655], [1145, 690],
           ].map(([cx, cy], idx) => (
             <circle
               key={`v-${idx}`}
@@ -346,49 +353,51 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
           ))}
 
           {/* Auxiliary IC chips */}
-          <AuxChip x={180} y={98} w={110} h={56} pinsH={4} />
-          <AuxChip x={975} y={88} w={88} h={88} pinsH={4} pinsV={4} />
-          <AuxChip x={165} y={578} w={110} h={64} pinsH={3} />
-          <AuxChip x={945} y={588} w={140} h={56} pinsH={6} />
+          <AuxChip x={180} y={98} w={114} h={56} pinsH={4} />
+          <AuxChip x={972} y={84} w={84} h={84} pinsH={4} pinsV={4} />
+          <AuxChip x={168} y={580} w={104} h={60} pinsH={3} />
+          <AuxChip x={948} y={588} w={144} h={56} pinsH={6} />
 
-          {/* Crystal oscillator + load caps near top-center-left */}
+          {/* Crystal oscillator aligned with y=116 */}
           <g>
             <rect x="415" y="100" width="60" height="32" rx="14" fill={BG_FILL} stroke={BG_STROKE} strokeWidth="1.6" />
             <rect x="424" y="107" width="42" height="18" rx="8" fill="none" stroke={BG_STROKE} strokeWidth="1.15" opacity="0.8" />
           </g>
 
           {/* Pin headers */}
-          <PinHeader x={556} y={52} rows={1} cols={6} />
-          <PinHeader x={356} y={606} rows={2} cols={4} />
+          <PinHeader x={597} y={52} rows={1} cols={4} step={20} />
+          <PinHeader x={356} y={598} rows={2} cols={4} step={16} />
 
-          {/* SMD passive arrays (resistors & decoupling capacitors) */}
-          <SmdPassive x={865} y={115} />
-          <SmdPassive x={865} y={135} />
-          <SmdPassive x={865} y={155} />
+          {/* SMD passive arrays aligned with their traces */}
+          <SmdPassive x={865} y={96} />
+          <SmdPassive x={865} y={116} />
+          <SmdPassive x={865} y={136} />
           <SmdPassive x={115} y={165} vertical />
           <SmdPassive x={145} y={165} vertical />
-          <SmdPassive x={595} y={605} />
-          <SmdPassive x={685} y={605} />
+          <SmdPassive x={580} y={595} vertical />
+          <SmdPassive x={700} y={595} vertical />
           <SmdPassive x={835} y={615} vertical />
           <SmdPassive x={1145} y={605} vertical />
         </>
       ) : (
         <>
-          {/* Lighter complementary PCB traces & components on Experience / Projects stations */}
+          {/* Complementary PCB traces & components on Experience / Projects stations */}
           <g fill="none" stroke={BG_STROKE} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M 220 140 V 185 L 265 230 H 380" />
-            <path d="M 255 140 V 172 L 288 205 H 420" />
-            <path d="M 960 145 H 1040 L 1085 190 V 255" />
-            <path d="M 230 615 H 335 L 380 570" />
-            <path d="M 940 580 L 985 625 H 1090" />
-            <path d="M 605 220 V 115 L 575 85 H 510" />
-            <path d="M 675 220 V 115 L 705 85 H 770" />
-            <path d="M 605 540 V 640 L 575 670 H 510" />
-            <path d="M 675 540 V 640 L 705 670 H 770" />
+            <path d="M 216 140 V 185 L 261 230 H 380" />
+            <path d="M 240 140 V 172 L 273 205 H 420" />
+            <path d="M 954 145 H 1040 L 1085 190 V 255" />
+            <path d="M 229 615 H 335 L 380 570" />
+            <path d="M 940 580 L 985 625 H 990" />
+            <path d="M 580 220 V 120 L 610 90" />
+            <path d="M 620 220 V 100 L 630 90" />
+            <path d="M 660 220 V 100 L 650 90" />
+            <path d="M 700 220 V 120 L 670 90" />
+            <path d="M 580 540 V 640 L 550 670 H 510" />
+            <path d="M 700 540 V 640 L 730 670 H 770" />
           </g>
           {[
             [380, 230], [420, 205], [1085, 255], [380, 570],
-            [940, 580], [510, 85], [770, 85], [510, 670], [770, 670],
+            [940, 580], [510, 670], [770, 670],
           ].map(([cx, cy], idx) => (
             <circle
               key={`sv-${idx}`}
@@ -400,12 +409,12 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
               strokeWidth="1.75"
             />
           ))}
-          <AuxChip x={185} y={84} w={96} h={48} pinsH={4} />
+          <AuxChip x={180} y={84} w={96} h={48} pinsH={4} />
           <AuxChip x={990} y={596} w={96} h={48} pinsH={4} />
           <SmdPassive x={940} y={145} />
           <SmdPassive x={940} y={168} />
           <SmdPassive x={215} y={615} />
-          <PinHeader x={595} y={64} rows={1} cols={4} />
+          <PinHeader x={597} y={64} rows={1} cols={4} step={20} />
         </>
       )}
     </svg>
