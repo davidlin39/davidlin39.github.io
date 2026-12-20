@@ -9,7 +9,7 @@ export function Experience() {
   if (visibleExperience.length === 0) return null;
 
   return (
-    <section id="experience" className="mx-auto max-w-6xl px-6 py-14 md:px-10 md:py-20">
+    <section id="experience" className="mx-auto max-w-6xl px-6 py-8 md:px-10 md:py-12">
       <SectionHeading title="Experience" />
       <div>
         {visibleExperience.map((entry, i) => {

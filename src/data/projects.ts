@@ -101,7 +101,7 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'A semester-long Cornell CS 2112 project where autonomous critters run programs in a custom language, search for food with Dijkstra’s algorithm, and evolve through AST mutations.',
+        'An artificial-life simulation where autonomous critters run programs in a custom language, search for food with Dijkstra’s algorithm, and evolve through AST mutations.',
       problem:
         'Simulate an evolving artificial-life ecosystem from a custom language up to an interactive GUI.',
       results: [
@@ -247,7 +247,7 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'Single-core and 4-core TinyRV2 RISC-V systems built in RTL (ECE 4750 at Cornell), combining custom processor cores, private I-caches, a shared 4-bank D-cache, and six ring networks. Verified in PyMTL and benchmarked on five cross-compiled C workloads.',
+        'Single-core and 4-core TinyRV2 RISC-V systems built in RTL, combining custom processor cores, private I-caches, a shared 4-bank D-cache, and six ring networks. Verified in PyMTL and benchmarked on five cross-compiled C workloads.',
       problem:
         'Wider superscalar/out-of-order single cores suffer superlinear hardware growth in issue queues and bypass networks. Multicore thread-level parallelism scales better, but adds interconnect latency and serial limits — trade-offs we measured directly in RTL.',
       results: [
@@ -275,7 +275,7 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       overview:
-        'A 1 V wireless earbud audio driver designed at the transistor level in 45 nm CMOS (GPDK045) in Cadence Virtuoso and Spectre (ECE 4530 at Cornell). Chains an 8-bit registered inverted resistor-ladder DAC, a two-pole RC reconstruction filter, and a selectable-gain (0 / 6 dB) two-stage amplifier driving a 32 Ω speaker load.',
+        'A 1 V wireless earbud audio driver designed at the transistor level in 45 nm CMOS (GPDK045) in Cadence Virtuoso and Spectre. Chains an 8-bit registered inverted resistor-ladder DAC, a two-pole RC reconstruction filter, and a selectable-gain (0 / 6 dB) two-stage amplifier driving a 32 Ω speaker load.',
       problem:
         'Low-voltage earbud drivers must supply ≥1 mW into a 32 Ω speaker across an audio band while meeting tight idle-power, distortion, and phase-margin targets.',
       results: [

@@ -3,16 +3,17 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { profile } from '../data/profile';
 import { visibleExperience } from '../data/experience';
-import { useHomeNav } from '../hooks/useHashRoute';
+import { useHomeNav, type Route } from '../hooks/useHashRoute';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { useTheme } from '../hooks/useTheme';
 
 interface NavProps {
-  /** Rendered on project pages — links always navigate home first. */
-  onHome: boolean;
+  route: Route;
 }
 
-export function Nav({ onHome }: NavProps) {
+export function Nav({ route }: NavProps) {
+  const onHome = route.name === 'home';
+  const onInteractive = route.name === 'interactive';
   const { dark, toggle } = useTheme();
   const goTo = useHomeNav();
   const [open, setOpen] = useState(false);
@@ -83,6 +84,21 @@ export function Nav({ onHome }: NavProps) {
               Resume
             </a>
           )}
+          <a
+            href="#/interactive"
+            onClick={(e) => {
+              e.preventDefault();
+              setOpen(false);
+              window.location.hash = '#/interactive';
+            }}
+            className={`inline-flex items-center rounded-full bg-accent px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_2px_10px_-2px_var(--accent)] transition-all hover:-translate-y-0.5 hover:shadow-[0_4px_14px_-2px_var(--accent)] ${
+              onInteractive
+                ? 'ring-2 ring-accent/40 ring-offset-2 ring-offset-bg'
+                : ''
+            }`}
+          >
+            Interactive
+          </a>
           <button
             onClick={toggle}
             aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -142,11 +158,22 @@ export function Nav({ onHome }: NavProps) {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setOpen(false)}
-                  className="py-3 text-xs font-medium uppercase tracking-[0.16em] text-muted"
+                  className="border-b border-line py-3 text-xs font-medium uppercase tracking-[0.16em] text-muted"
                 >
                   Resume
                 </a>
               )}
+              <a
+                href="#/interactive"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setOpen(false);
+                  window.location.hash = '#/interactive';
+                }}
+                className="mt-2 inline-flex w-fit items-center rounded-full bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_2px_10px_-2px_var(--accent)]"
+              >
+                Interactive
+              </a>
             </div>
           </motion.div>
         )}

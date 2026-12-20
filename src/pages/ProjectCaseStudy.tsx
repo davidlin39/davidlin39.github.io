@@ -24,7 +24,7 @@ function Section({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.45, ease }}
-      className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-8 md:py-12"
+      className="grid gap-4 border-t border-line py-7 md:grid-cols-12 md:gap-8 md:py-8"
     >
       <div className="md:col-span-4">
         <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
@@ -65,7 +65,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
   const next = projects[(idx + 1) % projects.length];
 
   return (
-    <article className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:px-10 md:pt-36">
+    <article className="mx-auto max-w-6xl px-6 pb-16 pt-24 md:px-10 md:pt-28">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
