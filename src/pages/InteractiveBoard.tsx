@@ -104,38 +104,83 @@ function TraceBus({
           {/* Energized signal propagating along the trace */}
           <AnimatePresence>
             {lit && (
-              <motion.g
+              <motion.path
                 key={`lit-${animationKey}-${i}`}
-                initial={{ opacity: 1 }}
-                exit={{
-                  opacity: 0,
-                  transition: { duration: prefersReducedMotion ? 0 : 0.6, ease },
+                d={d}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                filter={`url(#glow-${id})`}
+                initial={{ pathLength: 0, opacity: 0.95 }}
+                animate={{
+                  pathLength: 1,
+                  opacity: 1,
+                  transition: {
+                    duration: prefersReducedMotion ? 0 : 0.85,
+                    delay: prefersReducedMotion ? 0 : i * 0.04,
+                    ease,
+                  },
                 }}
-              >
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="var(--accent)"
-                  strokeWidth="4.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  filter={`url(#glow-${id})`}
-                  initial={{ pathLength: 0, opacity: 0.95 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.85, delay: i * 0.04, ease }}
-                />
-                <motion.path
-                  d={d}
-                  fill="none"
-                  stroke="var(--bg)"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  initial={{ pathLength: 0, opacity: 0.9 }}
-                  animate={{ pathLength: 1, opacity: 0.75 }}
-                  transition={{ duration: 0.85, delay: i * 0.04, ease }}
-                />
-              </motion.g>
+                exit={{
+                  pathLength: 0,
+                  opacity: 0,
+                  transition: prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        pathLength: {
+                          duration: 1.8,
+                          delay: i * 0.06,
+                          ease: [0.4, 0, 0.2, 1],
+                        },
+                        opacity: {
+                          duration: 1.8,
+                          delay: i * 0.06,
+                          ease: 'easeIn',
+                        },
+                      },
+                }}
+              />
+            )}
+            {lit && (
+              <motion.path
+                key={`core-${animationKey}-${i}`}
+                d={d}
+                fill="none"
+                stroke="var(--bg)"
+                strokeWidth="1.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0.9 }}
+                animate={{
+                  pathLength: 1,
+                  opacity: 0.75,
+                  transition: {
+                    duration: prefersReducedMotion ? 0 : 0.85,
+                    delay: prefersReducedMotion ? 0 : i * 0.04,
+                    ease,
+                  },
+                }}
+                exit={{
+                  pathLength: 0,
+                  opacity: 0,
+                  transition: prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        pathLength: {
+                          duration: 1.8,
+                          delay: i * 0.06,
+                          ease: [0.4, 0, 0.2, 1],
+                        },
+                        opacity: {
+                          duration: 1.8,
+                          delay: i * 0.06,
+                          ease: 'easeIn',
+                        },
+                      },
+                }}
+              />
             )}
           </AnimatePresence>
         </g>
@@ -151,7 +196,7 @@ function TraceBus({
           fill={lit ? 'var(--accent)' : 'var(--bg)'}
           stroke={lit || hovered ? 'var(--accent)' : BG_STROKE}
           strokeWidth="2"
-          className="transition-colors duration-500"
+          className="transition-colors duration-1000"
         />
       ))}
     </svg>
@@ -482,7 +527,7 @@ function ChipPackage({
           <span
             key={y}
             style={{ top: `${y}px` }}
-            className={`absolute left-0 h-2 w-4 -translate-y-1/2 rounded-l-[2px] border border-r-0 transition-colors duration-500 ${
+            className={`absolute left-0 h-2 w-4 -translate-y-1/2 rounded-l-[2px] border border-r-0 transition-colors duration-1000 ${
               litLeft ? 'border-accent bg-accent' : 'border-line bg-subtle'
             }`}
           />
@@ -498,7 +543,7 @@ function ChipPackage({
           <span
             key={y}
             style={{ top: `${y}px` }}
-            className={`absolute right-0 h-2 w-4 -translate-y-1/2 rounded-r-[2px] border border-l-0 transition-colors duration-500 ${
+            className={`absolute right-0 h-2 w-4 -translate-y-1/2 rounded-r-[2px] border border-l-0 transition-colors duration-1000 ${
               litRight ? 'border-accent bg-accent' : 'border-line bg-subtle'
             }`}
           />
@@ -528,7 +573,6 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
   const prefersReducedMotion = useReducedMotion();
   const [station, setStation] = useState<Station>('center');
   const [litBus, setLitBus] = useState<'left' | 'right' | null>(null);
-  const [busDirection, setBusDirection] = useState<'ltr' | 'rtl'>('ltr');
   const [hoveredBus, setHoveredBus] = useState<'left' | 'right' | null>(null);
   const [animKey, setAnimKey] = useState(0);
 
@@ -536,58 +580,29 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
   const wheelLockUntilRef = useRef(0);
   const wheelAccumRef = useRef(0);
   const wheelResetTimerRef = useRef<number | null>(null);
-  const fadeTimerRef = useRef<number | null>(null);
   const dragRef = useRef<{
     id: number;
     startX: number;
     startY: number;
   } | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (fadeTimerRef.current !== null) {
-        window.clearTimeout(fadeTimerRef.current);
-      }
-    };
-  }, []);
-
   const panTo = useCallback(
     (next: Station) => {
       if (next === station) return;
       setHoveredBus(null);
 
-      if (fadeTimerRef.current !== null) {
-        window.clearTimeout(fadeTimerRef.current);
-        fadeTimerRef.current = null;
-      }
-
-      if (next === 'center' && prefersReducedMotion) {
+      if (next === 'experience') {
+        setLitBus('left');
+      } else if (next === 'projects') {
+        setLitBus('right');
+      } else {
         setLitBus(null);
-      } else if (station === 'center' && next === 'experience') {
-        setLitBus('left');
-        setBusDirection('rtl');
-      } else if (station === 'experience' && next === 'center') {
-        setLitBus('left');
-        setBusDirection('ltr');
-      } else if (station === 'center' && next === 'projects') {
-        setLitBus('right');
-        setBusDirection('ltr');
-      } else if (station === 'projects' && next === 'center') {
-        setLitBus('right');
-        setBusDirection('rtl');
-      }
-
-      if (next === 'center' && !prefersReducedMotion) {
-        fadeTimerRef.current = window.setTimeout(() => {
-          setLitBus(null);
-          fadeTimerRef.current = null;
-        }, 950);
       }
 
       setAnimKey((k) => k + 1);
       setStation(next);
     },
-    [station, prefersReducedMotion],
+    [station],
   );
 
   const stepStation = useCallback(
@@ -739,7 +754,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
               <div className="pointer-events-none absolute left-[16.6667%] top-1/2 z-10 w-[33.3333%] -translate-y-1/2">
                 <TraceBus
                   id="left"
-                  direction={busDirection}
+                  direction="rtl"
                   lit={litBus === 'left'}
                   hovered={hoveredBus === 'left'}
                   animationKey={animKey}
@@ -750,7 +765,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
               <div className="pointer-events-none absolute left-[50%] top-1/2 z-10 w-[33.3333%] -translate-y-1/2">
                 <TraceBus
                   id="right"
-                  direction={busDirection}
+                  direction="ltr"
                   lit={litBus === 'right'}
                   hovered={hoveredBus === 'right'}
                   animationKey={animKey}
@@ -805,8 +820,8 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                       <p className="font-script text-5xl font-semibold leading-none text-fg">
                         David Lin
                       </p>
-                      <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                        ECE + CS · Cornell
+                      <p className="mt-2.5 font-mono text-[11px] leading-relaxed uppercase tracking-[0.16em] text-muted">
+                        Software and Computer Engineering
                       </p>
                     </div>
                   </ChipPackage>
@@ -918,6 +933,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   type="button"
                   onClick={() => {
                     setStation(section);
+                    setLitBus(section === 'experience' ? 'left' : 'right');
                     window.location.hash = '#/interactive';
                   }}
                   className="group inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_3px_12px_-2px_var(--accent)] transition-all hover:brightness-110"
