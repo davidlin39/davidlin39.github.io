@@ -21,11 +21,11 @@ export function SectionHeading({ title, aside }: SectionHeadingProps) {
         </h2>
         {aside && <div className="hidden shrink-0 md:block">{aside}</div>}
       </div>
-      <div className="mb-8 flex items-center md:mb-10">
+      <div className="mb-8 flex w-full items-center md:mb-10">
         <svg
           viewBox="0 0 1000 20"
           preserveAspectRatio="none"
-          className="h-5 flex-1 overflow-visible"
+          className="h-5 w-full min-w-0 flex-1 overflow-visible"
           aria-hidden="true"
         >
           <motion.path
@@ -37,7 +37,7 @@ export function SectionHeading({ title, aside }: SectionHeadingProps) {
             strokeLinejoin="round"
             initial={{ pathLength: 0 }}
             whileInView={{ pathLength: 1 }}
-            viewport={{ once: true, margin: '-60px' }}
+            viewport={{ once: true }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           />
         </svg>
@@ -46,7 +46,7 @@ export function SectionHeading({ title, aside }: SectionHeadingProps) {
           className="relative -mt-3 flex size-3.5 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-bg"
           initial={{ opacity: 0, scale: 0 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true }}
           transition={{ duration: 0.3, delay: 0.95 }}
         >
           <span className="size-1 rounded-full bg-accent" />
