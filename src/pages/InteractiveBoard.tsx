@@ -579,8 +579,15 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || e.metaKey) return;
 
-      const rawPrimary =
-        Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const isVertical = Math.abs(e.deltaY) > Math.abs(e.deltaX);
+      if (
+        isVertical &&
+        document.documentElement.scrollHeight > window.innerHeight
+      ) {
+        return;
+      }
+
+      const rawPrimary = isVertical ? e.deltaY : e.deltaX;
       if (rawPrimary === 0) return;
 
       const primary =
