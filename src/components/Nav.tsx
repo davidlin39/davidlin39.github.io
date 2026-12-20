@@ -65,12 +65,6 @@ export function Nav({ route }: NavProps) {
                   onHome && active === i.target ? 'text-fg' : 'text-muted'
                 }`}
               >
-                {onHome && active === i.target && (
-                  <motion.span
-                    layoutId="nav-dot"
-                    className="absolute -left-3.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-accent"
-                  />
-                )}
                 {i.label}
               </a>
             ))}

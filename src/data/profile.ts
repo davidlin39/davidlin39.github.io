@@ -14,8 +14,7 @@ export interface Profile {
   subtitle: string[];
   /** Intro paragraphs in the hero. */
   intro: string[];
-  /** Portrait image. Replace public/images/portrait.svg with a real photo
-   *  (e.g. public/images/portrait.jpg) and update `src` below. */
+  /** Portrait image in public/images/. */
   portrait: { src: string; alt: string; caption: string };
   links: {
     github: string;
