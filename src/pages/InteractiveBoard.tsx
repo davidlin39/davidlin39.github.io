@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Experience } from '../sections/Experience';
@@ -6,6 +6,8 @@ import { Projects } from '../sections/Projects';
 import type { InteractiveSection } from '../hooks/useHashRoute';
 
 type Station = 'experience' | 'center' | 'projects';
+
+const STATIONS: Station[] = ['experience', 'center', 'projects'];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const BG_STROKE = 'color-mix(in srgb, var(--muted) 48%, var(--line))';
@@ -522,26 +524,125 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
   const [hoveredBus, setHoveredBus] = useState<'left' | 'right' | null>(null);
   const [animKey, setAnimKey] = useState(0);
 
-  const panTo = (next: Station) => {
-    if (next === station) return;
-    setHoveredBus(null);
+  const [hubEl, setHubEl] = useState<HTMLElement | null>(null);
+  const wheelLockUntilRef = useRef(0);
+  const wheelAccumRef = useRef(0);
+  const wheelResetTimerRef = useRef<number | null>(null);
+  const dragRef = useRef<{
+    id: number;
+    startX: number;
+    startY: number;
+  } | null>(null);
 
-    if (station === 'center' && next === 'experience') {
-      setLitBus('left');
-      setBusDirection('rtl');
-    } else if (station === 'experience' && next === 'center') {
-      setLitBus('left');
-      setBusDirection('ltr');
-    } else if (station === 'center' && next === 'projects') {
-      setLitBus('right');
-      setBusDirection('ltr');
-    } else if (station === 'projects' && next === 'center') {
-      setLitBus('right');
-      setBusDirection('rtl');
+  const panTo = useCallback(
+    (next: Station) => {
+      if (next === station) return;
+      setHoveredBus(null);
+
+      if (station === 'center' && next === 'experience') {
+        setLitBus('left');
+        setBusDirection('rtl');
+      } else if (station === 'experience' && next === 'center') {
+        setLitBus('left');
+        setBusDirection('ltr');
+      } else if (station === 'center' && next === 'projects') {
+        setLitBus('right');
+        setBusDirection('ltr');
+      } else if (station === 'projects' && next === 'center') {
+        setLitBus('right');
+        setBusDirection('rtl');
+      }
+
+      setAnimKey((k) => k + 1);
+      setStation(next);
+    },
+    [station],
+  );
+
+  const stepStation = useCallback(
+    (dir: -1 | 1) => {
+      const idx = STATIONS.indexOf(station);
+      const next = STATIONS[idx + dir];
+      if (!next) return false;
+      panTo(next);
+      return true;
+    },
+    [station, panTo],
+  );
+
+  const stepStationRef = useRef(stepStation);
+  stepStationRef.current = stepStation;
+
+  useEffect(() => {
+    if (!hubEl) return;
+
+    const onWheel = (e: WheelEvent) => {
+      const primary =
+        Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (primary === 0) return;
+
+      e.preventDefault();
+
+      const now = Date.now();
+      if (now < wheelLockUntilRef.current) return;
+
+      wheelAccumRef.current += primary;
+      if (wheelResetTimerRef.current !== null) {
+        window.clearTimeout(wheelResetTimerRef.current);
+      }
+      wheelResetTimerRef.current = window.setTimeout(() => {
+        wheelAccumRef.current = 0;
+        wheelResetTimerRef.current = null;
+      }, 180);
+
+      if (Math.abs(wheelAccumRef.current) >= 40) {
+        const dir: -1 | 1 = wheelAccumRef.current > 0 ? 1 : -1;
+        wheelAccumRef.current = 0;
+        if (stepStationRef.current(dir)) {
+          wheelLockUntilRef.current = now + 750;
+        }
+      }
+    };
+
+    hubEl.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      hubEl.removeEventListener('wheel', onWheel);
+      if (wheelResetTimerRef.current !== null) {
+        window.clearTimeout(wheelResetTimerRef.current);
+        wheelResetTimerRef.current = null;
+      }
+    };
+  }, [hubEl]);
+
+  const handlePointerDown = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    dragRef.current = { id: e.pointerId, startX: e.clientX, startY: e.clientY };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy)) {
+      dragRef.current = null;
+      stepStation(dx < 0 ? 1 : -1);
     }
+  };
 
-    setAnimKey((k) => k + 1);
-    setStation(next);
+  const handlePointerEnd = (e: PointerEvent<HTMLElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== e.pointerId) return;
+    dragRef.current = null;
+    if (e.type === 'pointerup') {
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+      if (Math.abs(dx) >= 32 && Math.abs(dx) > Math.abs(dy)) {
+        stepStation(dx < 0 ? 1 : -1);
+      }
+    }
   };
 
   const trackX =
@@ -558,12 +659,17 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
       <AnimatePresence mode="wait">
         {section === 'hub' ? (
           <motion.section
+            ref={setHubEl}
             key="hub"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease }}
-            className="relative h-[calc(100vh-4rem)] w-full overflow-hidden select-none"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
+            className="relative h-[calc(100vh-4rem)] w-full cursor-grab overflow-hidden select-none touch-none active:cursor-grabbing"
           >
             {/* Subtle PCB dot-grid backdrop */}
             <div
@@ -687,15 +793,15 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
               </div>
             </motion.div>
 
-            {/* Navigation buttons — bottom bar on mobile, left/right sides on desktop */}
+            {/* Navigation buttons — stacked vertically at bottom on mobile, left/right sides on desktop */}
             {station === 'center' && (
-              <>
+              <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 flex flex-col items-center gap-3 md:contents">
                 <button
                   type="button"
                   onMouseEnter={() => setHoveredBus('left')}
                   onMouseLeave={() => setHoveredBus(null)}
                   onClick={() => panTo('experience')}
-                  className="group absolute bottom-8 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:bottom-auto md:left-8 md:top-1/2 md:-translate-y-1/2 md:px-6 md:py-3"
+                  className="pointer-events-auto group inline-flex min-w-44 items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:left-8 md:top-1/2 md:z-20 md:min-w-0 md:-translate-y-1/2 md:px-6 md:py-3"
                 >
                   <ArrowLeft
                     size={15}
@@ -708,7 +814,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   onMouseEnter={() => setHoveredBus('right')}
                   onMouseLeave={() => setHoveredBus(null)}
                   onClick={() => panTo('projects')}
-                  className="group absolute bottom-8 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:bottom-auto md:right-8 md:top-1/2 md:-translate-y-1/2 md:px-6 md:py-3"
+                  className="pointer-events-auto group inline-flex min-w-44 items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:right-8 md:top-1/2 md:z-20 md:min-w-0 md:-translate-y-1/2 md:px-6 md:py-3"
                 >
                   Projects
                   <ArrowRight
@@ -716,7 +822,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                     className="transition-transform group-hover:translate-x-1"
                   />
                 </button>
-              </>
+              </div>
             )}
 
             {station === 'experience' && (
