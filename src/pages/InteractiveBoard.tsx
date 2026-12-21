@@ -820,7 +820,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                       <p className="font-script text-5xl font-semibold leading-none text-fg">
                         David Lin
                       </p>
-                      <p className="mt-2.5 font-mono text-[11px] leading-relaxed uppercase tracking-[0.16em] text-muted">
+                      <p className="mt-2.5 text-[11px] font-medium leading-relaxed uppercase tracking-[0.16em] text-muted">
                         Software and Computer Engineering
                       </p>
                     </div>
@@ -936,7 +936,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                     setLitBus(section === 'experience' ? 'left' : 'right');
                     window.location.hash = '#/interactive';
                   }}
-                  className="group inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_3px_12px_-2px_var(--accent)] transition-all hover:brightness-110"
+                  className="group inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_3px_12px_-2px_var(--accent)] transition-all hover:brightness-110"
                 >
                   <ArrowLeft
                     size={13}
@@ -950,7 +950,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   onClick={() => {
                     window.location.hash = `#/interactive/${otherSection}`;
                   }}
-                  className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent"
                 >
                   {otherSection === 'projects' ? 'Projects' : 'Experience'}
                   <ArrowRight size={13} />
