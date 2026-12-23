@@ -71,7 +71,7 @@ function TypedGreeting() {
   );
 }
 
-export function Hero() {
+export function Hero({ interactive = false }: { interactive?: boolean }) {
   const goTo = useHomeNav();
   const { links } = profile;
 
@@ -84,7 +84,11 @@ export function Hero() {
   return (
     <section id="about" className="relative overflow-hidden">
       <div aria-hidden className="dotgrid pointer-events-none absolute right-0 top-24 hidden h-[560px] w-[42%] lg:block" />
-      <div className="relative mx-auto max-w-6xl px-6 pb-12 pt-28 md:px-10 md:pb-16 md:pt-32">
+      <div
+        className={`relative mx-auto max-w-6xl px-6 md:px-10 ${
+          interactive ? 'py-10 md:py-14' : 'pb-12 pt-28 md:pb-16 md:pt-32'
+        }`}
+      >
         <div className="grid items-start gap-14 md:grid-cols-[1.25fr_1fr] md:gap-10">
           <div>
             <motion.div
@@ -133,7 +137,13 @@ export function Hero() {
             className="mt-10 flex flex-wrap items-center gap-3"
           >
             <button
-              onClick={() => goTo('projects')}
+              onClick={() => {
+                if (interactive) {
+                  window.location.hash = '#/interactive/projects';
+                } else {
+                  goTo('projects');
+                }
+              }}
               className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-bg transition-colors hover:bg-accent"
             >
               Projects

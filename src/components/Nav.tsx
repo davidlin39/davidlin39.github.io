@@ -31,7 +31,11 @@ export function Nav({ route }: NavProps) {
 
   const handleSection = (id: string) => {
     setOpen(false);
-    goTo(id);
+    if (onInteractive) {
+      window.location.hash = `#/interactive/${id}`;
+    } else {
+      goTo(id);
+    }
   };
 
   return (
@@ -56,13 +60,16 @@ export function Nav({ route }: NavProps) {
             .map((i) => (
               <a
                 key={i.target}
-                href={`#${i.target}`}
+                href={onInteractive ? `#/interactive/${i.target}` : `#${i.target}`}
                 onClick={(e) => {
                   e.preventDefault();
                   handleSection(i.target);
                 }}
                 className={`relative text-xs font-medium uppercase tracking-[0.16em] transition-colors hover:text-fg ${
-                  onHome && active === i.target ? 'text-fg' : 'text-muted'
+                  (onHome && active === i.target) ||
+                  (onInteractive && route.section === i.target)
+                    ? 'text-fg'
+                    : 'text-muted'
                 }`}
               >
                 {i.label}
@@ -136,12 +143,16 @@ export function Nav({ route }: NavProps) {
                 .map((i) => (
                   <a
                     key={i.target}
-                    href={`#${i.target}`}
+                    href={onInteractive ? `#/interactive/${i.target}` : `#${i.target}`}
                     onClick={(e) => {
                       e.preventDefault();
                       handleSection(i.target);
                     }}
-                    className="border-b border-line py-3 text-xs font-medium uppercase tracking-[0.16em] text-muted last:border-0"
+                    className={`border-b border-line py-3 text-xs font-medium uppercase tracking-[0.16em] last:border-0 ${
+                      onInteractive && route.section === i.target
+                        ? 'text-fg'
+                        : 'text-muted'
+                    }`}
                   >
                     {i.label}
                   </a>
