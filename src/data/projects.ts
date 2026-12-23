@@ -89,7 +89,7 @@ export const projects: Project[] = [
     description:
       'A simulation of an artificial-life ecosystem on a hexagonal grid.',
     categories: ['software'],
-    tags: ['Java', 'JavaFX'],
+    tags: ['Java', 'JavaFX', 'JUnit'],
     image: {
       src: '/images/projects/critter-world/simulation-dark.png',
       alt: 'Critter World simulation on a hexagonal grid',
