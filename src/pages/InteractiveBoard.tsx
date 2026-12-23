@@ -961,15 +961,15 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
               </div>
             </motion.div>
 
-            {/* Navigation buttons — wrapped cleanly at bottom on mobile, left/right/bottom on desktop */}
+            {/* Navigation buttons — stacked vertically at bottom on mobile, left/right/bottom on desktop */}
             {station === 'center' && (
-              <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex flex-wrap items-center justify-center gap-2.5 px-4 md:contents">
+              <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex flex-col items-center justify-center gap-2 px-4 md:contents">
                 <button
                   type="button"
                   onMouseEnter={() => setHoveredBus('left')}
                   onMouseLeave={() => setHoveredBus(null)}
                   onClick={() => panTo('experience')}
-                  className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:left-8 md:top-1/2 md:z-20 md:-translate-y-1/2 md:px-6 md:py-3"
+                  className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:left-8 md:top-1/2 md:z-20 md:-translate-y-1/2 md:px-6 md:py-3"
                 >
                   <ArrowLeft
                     size={15}
@@ -985,7 +985,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                     setHoveredAbout(false);
                     window.location.hash = '#/interactive/about';
                   }}
-                  className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:bottom-8 md:left-1/2 md:z-20 md:-translate-x-1/2 md:px-6 md:py-3"
+                  className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:bottom-8 md:left-1/2 md:z-20 md:-translate-x-1/2 md:px-6 md:py-3"
                 >
                   <User size={15} />
                   About
@@ -995,7 +995,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   onMouseEnter={() => setHoveredBus('right')}
                   onMouseLeave={() => setHoveredBus(null)}
                   onClick={() => panTo('projects')}
-                  className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:right-8 md:top-1/2 md:z-20 md:-translate-y-1/2 md:px-6 md:py-3"
+                  className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:right-8 md:top-1/2 md:z-20 md:-translate-y-1/2 md:px-6 md:py-3"
                 >
                   Projects
                   <ArrowRight
@@ -1047,7 +1047,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
             transition={{ duration: 0.22, ease }}
           >
             <div className="border-b border-line bg-subtle/60">
-              <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-3 sm:px-6 md:px-10">
+              <div className="mx-auto flex max-w-6xl flex-nowrap items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 md:px-10">
                 <button
                   type="button"
                   onClick={() => {
@@ -1065,16 +1065,15 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                     }
                     window.location.hash = '#/interactive';
                   }}
-                  className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-accent-fg shadow-[0_3px_12px_-2px_var(--accent)] transition-all hover:brightness-110 sm:gap-2 sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
+                  className="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-accent px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.03em] text-accent-fg shadow-[0_3px_12px_-2px_var(--accent)] transition-all hover:brightness-110 sm:gap-2 sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
                 >
                   <ArrowLeft
-                    size={13}
-                    className="transition-transform group-hover:-translate-x-0.5"
+                    className="size-3 transition-transform group-hover:-translate-x-0.5 sm:size-[13px]"
                   />
                   Back to View
                 </button>
 
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-x-5">
+                <div className="flex shrink-0 flex-nowrap items-center gap-2 sm:gap-5">
                   {otherSections.map((s) => (
                     <button
                       key={s.key}
@@ -1082,10 +1081,10 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                       onClick={() => {
                         window.location.hash = `#/interactive/${s.key}`;
                       }}
-                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-accent sm:gap-1.5 sm:text-[11px] sm:tracking-[0.14em]"
+                      className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.03em] text-muted transition-colors hover:text-accent sm:gap-1.5 sm:text-[11px] sm:tracking-[0.14em]"
                     >
                       {s.label}
-                      <ArrowRight size={13} />
+                      <ArrowRight className="size-3 sm:size-[13px]" />
                     </button>
                   ))}
                 </div>
