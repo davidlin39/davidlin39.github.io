@@ -1047,7 +1047,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
             transition={{ duration: 0.22, ease }}
           >
             <div className="border-b border-line bg-subtle/60">
-              <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-3 sm:px-6 md:px-10">
+              <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-3 sm:px-6 md:px-10">
                 <button
                   type="button"
                   onClick={() => {
@@ -1065,7 +1065,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                     }
                     window.location.hash = '#/interactive';
                   }}
-                  className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-fg shadow-[0_3px_12px_-2px_var(--accent)] transition-all hover:brightness-110 sm:gap-2 sm:px-4 sm:tracking-[0.14em]"
+                  className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-accent-fg shadow-[0_3px_12px_-2px_var(--accent)] transition-all hover:brightness-110 sm:gap-2 sm:px-4 sm:text-[11px] sm:tracking-[0.14em]"
                 >
                   <ArrowLeft
                     size={13}
@@ -1074,7 +1074,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   Back to View
                 </button>
 
-                <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-x-5">
                   {otherSections.map((s) => (
                     <button
                       key={s.key}
@@ -1082,7 +1082,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                       onClick={() => {
                         window.location.hash = `#/interactive/${s.key}`;
                       }}
-                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent sm:gap-1.5 sm:tracking-[0.14em]"
+                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-accent sm:gap-1.5 sm:text-[11px] sm:tracking-[0.14em]"
                     >
                       {s.label}
                       <ArrowRight size={13} />
