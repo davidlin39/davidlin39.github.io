@@ -1,19 +1,3 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// PROJECTS — the project gallery and per-project case studies.
-//
-// HOW TO EDIT: each entry drives both the gallery card and its case-study
-// page (/#/project/<slug>). Leave a case-study field undefined and that
-// section simply won't render — only fill in what you can stand behind.
-//
-// `team: true` shows a "Team project" badge; use `teamNote`/`contributions`
-// to make your individual role explicit. For coursework that can't be
-// published, omit the GitHub link.
-//
-// Cover images live in public/images/projects/. The shipped files are
-// generated placeholders — replace them with real photos/screenshots
-// (keeping the same filename is easiest).
-// ─────────────────────────────────────────────────────────────────────────────
-
 export type Category = 'software' | 'hardware';
 export type CategoryLabel = Category | 'embedded';
 

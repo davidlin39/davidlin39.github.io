@@ -46,8 +46,7 @@ export function useHashRoute(): Route {
   return route;
 }
 
-/** Scroll to a home-page section by id (used by the nav). */
-export function scrollToSection(id: string) {
+function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ block: 'start' });
 }

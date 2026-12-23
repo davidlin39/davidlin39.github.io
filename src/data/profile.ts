@@ -1,28 +1,13 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// PROFILE — personal information, links, and hero content.
-//
-// PLACEHOLDERS: fields marked PLACEHOLDER still need real values.
-// Any link left as `null` is automatically hidden from the UI — nothing
-// renders until you fill it in.
-// ─────────────────────────────────────────────────────────────────────────────
-
 export interface Profile {
   name: string;
-  /** Short mono label shown above the name (e.g. a location or status). */
   eyebrow: string;
-  /** One-line subtitle under the name. */
   subtitle: string[];
-  /** Intro paragraphs in the hero. */
   intro: string[];
-  /** Portrait image in public/images/. */
   portrait: { src: string; alt: string; caption: string };
   links: {
     github: string;
-    /** PLACEHOLDER — paste your LinkedIn URL, e.g. "https://www.linkedin.com/in/…" */
     linkedin: string | null;
-    /** PLACEHOLDER — your email, e.g. "dl123@cornell.edu" (no "mailto:" prefix) */
     email: string | null;
-    /** Points at public/resume.pdf. */
     resume: string;
   };
 }
@@ -45,7 +30,7 @@ export const profile: Profile = {
   },
   links: {
     github: 'https://github.com/davidlin39',
-    linkedin: null, // PLACEHOLDER — hidden until set
+    linkedin: null,
     email: 'dlin224055@gmail.com',
     resume: '/resume.pdf',
   },

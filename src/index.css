@@ -1,5 +1,4 @@
 @import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource/dancing-script/500.css";
 @import "@fontsource/dancing-script/600.css";
 @import "tailwindcss";
@@ -9,8 +8,6 @@
 @theme inline {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo,
-    monospace;
   --font-script: "Dancing Script", "Brush Script MT", cursive;
 
   --color-bg: var(--bg);
