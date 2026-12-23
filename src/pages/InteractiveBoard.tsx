@@ -806,7 +806,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}
             onPointerCancel={handlePointerEnd}
-            className="relative h-[calc(100vh-4rem)] min-h-[38rem] w-full cursor-grab overflow-hidden select-none [touch-action:pan-y_pinch-zoom] active:cursor-grabbing md:min-h-[34rem]"
+            className="relative h-[calc(100vh-4rem)] min-h-[34rem] w-full cursor-grab overflow-hidden select-none [touch-action:pan-y_pinch-zoom] active:cursor-grabbing"
           >
             {/* Subtle PCB dot-grid backdrop */}
             <div
