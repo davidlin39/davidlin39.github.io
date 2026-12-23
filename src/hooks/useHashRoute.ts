@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type InteractiveSection = 'hub' | 'experience' | 'projects';
+export type InteractiveSection = 'hub' | 'about' | 'experience' | 'projects';
 
 export type Route =
   | { name: 'home' }
@@ -10,7 +10,7 @@ export type Route =
 function parseHash(hash: string): Route {
   const projectMatch = /^#\/project\/([\w-]+)\/?$/.exec(hash);
   if (projectMatch) return { name: 'project', slug: projectMatch[1] };
-  const interactiveMatch = /^#\/interactive(?:\/(experience|projects))?\/?$/.exec(hash);
+  const interactiveMatch = /^#\/interactive(?:\/(about|experience|projects))?\/?$/.exec(hash);
   if (interactiveMatch) {
     return {
       name: 'interactive',
