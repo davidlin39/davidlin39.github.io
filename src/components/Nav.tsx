@@ -86,19 +86,15 @@ export function Nav({ route }: NavProps) {
             </a>
           )}
           <a
-            href="#/interactive"
+            href={onInteractive ? '#' : '#/interactive'}
             onClick={(e) => {
               e.preventDefault();
               setOpen(false);
-              window.location.hash = '#/interactive';
+              window.location.hash = onInteractive ? '' : '#/interactive';
             }}
-            className={`inline-flex items-center rounded-full bg-accent px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_2px_10px_-2px_var(--accent)] transition-all hover:-translate-y-0.5 hover:shadow-[0_4px_14px_-2px_var(--accent)] ${
-              onInteractive
-                ? 'ring-2 ring-accent/40 ring-offset-2 ring-offset-bg'
-                : ''
-            }`}
+            className="inline-flex items-center rounded-full bg-accent px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_2px_10px_-2px_var(--accent)] transition-all hover:-translate-y-0.5 hover:shadow-[0_4px_14px_-2px_var(--accent)]"
           >
-            Interactive
+            {onInteractive ? 'Text Version' : 'Interactive'}
           </a>
           <button
             onClick={toggle}
@@ -169,15 +165,15 @@ export function Nav({ route }: NavProps) {
                 </a>
               )}
               <a
-                href="#/interactive"
+                href={onInteractive ? '#' : '#/interactive'}
                 onClick={(e) => {
                   e.preventDefault();
                   setOpen(false);
-                  window.location.hash = '#/interactive';
+                  window.location.hash = onInteractive ? '' : '#/interactive';
                 }}
                 className="mt-2 inline-flex w-fit items-center rounded-full bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_2px_10px_-2px_var(--accent)]"
               >
-                Interactive
+                {onInteractive ? 'Text Version' : 'Interactive'}
               </a>
             </div>
           </motion.div>
