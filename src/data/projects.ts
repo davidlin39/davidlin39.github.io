@@ -203,7 +203,7 @@ export const projects: Project[] = [
     description:
       'End-to-end deployment of a SmolVLA model on an AMD Ryzen AI XDNA1 NPU — 2nd place at the 2026 IEEE FCCM Reconfigurable Computing Challenge.',
     categories: ['software', 'hardware'],
-    tags: ['Python', 'C++'],
+    tags: ['MLIR', 'Python', 'C++'],
     image: {
       src: '/images/projects/vla-to-npu.svg?v=2',
       alt: 'VLA to NPU kernel pipeline',
