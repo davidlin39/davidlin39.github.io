@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { profile } from '../data/profile';
-import { visibleExperience } from '../data/experience';
+import { experience } from '../data/experience';
 import { useHomeNav, type Route } from '../hooks/useHashRoute';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { useTheme } from '../hooks/useTheme';
@@ -21,7 +21,7 @@ export function Nav({ route }: NavProps) {
   const items: { label: string; target: string; show: boolean }[] = useMemo(
     () => [
       { label: 'About', target: 'about', show: true },
-      { label: 'Experience', target: 'experience', show: visibleExperience.length > 0 },
+      { label: 'Experience', target: 'experience', show: experience.length > 0 },
       { label: 'Projects', target: 'projects', show: true },
     ],
     [],

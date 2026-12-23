@@ -2,17 +2,16 @@ import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { Tag } from '../components/Tag';
-import { visibleExperience } from '../data/experience';
+import { experience } from '../data/experience';
 
-/** Editorial timeline. Renders nothing when there's no real data. */
 export function Experience() {
-  if (visibleExperience.length === 0) return null;
+  if (experience.length === 0) return null;
 
   return (
     <section id="experience" className="mx-auto max-w-6xl px-6 py-8 md:px-10 md:py-12">
       <SectionHeading title="Experience" />
       <div>
-        {visibleExperience.map((entry, i) => {
+        {experience.map((entry, i) => {
           const hasDetails = Boolean(entry.summary) || Boolean(entry.tags && entry.tags.length > 0);
           return (
             <Reveal key={`${entry.org}-${entry.role}`} delay={i * 0.06}>
