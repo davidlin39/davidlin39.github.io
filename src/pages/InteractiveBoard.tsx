@@ -476,19 +476,59 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
   );
 }
 
+interface PinTiming {
+  delay?: number;
+  duration?: number;
+  stagger?: number;
+}
+
 /** IC Chip package with metallic pins around all 4 sides. */
 function ChipPackage({
   litLeft = false,
   litRight = false,
+  hoverLeft = false,
+  hoverRight = false,
+  leftTiming,
+  rightTiming,
   glow = false,
   children,
 }: {
   litLeft?: boolean;
   litRight?: boolean;
+  hoverLeft?: boolean;
+  hoverRight?: boolean;
+  leftTiming?: PinTiming;
+  rightTiming?: PinTiming;
   glow?: boolean;
   children: ReactNode;
 }) {
+  const prefersReducedMotion = useReducedMotion();
   const topBottomPins = [0, 1, 2, 3, 4, 5];
+
+  const pinClass = (lit: boolean, hovered: boolean) =>
+    lit
+      ? 'border-accent bg-accent shadow-[0_0_8px_var(--accent)]'
+      : hovered
+        ? 'border-accent/60 bg-accent/35'
+        : 'border-line bg-subtle';
+
+  const pinStyle = (y: number, i: number, lit: boolean, hovered: boolean, timing?: PinTiming) => {
+    const duration = prefersReducedMotion
+      ? 0
+      : hovered && !lit
+        ? 200
+        : (timing?.duration ?? 300);
+    const delay = prefersReducedMotion
+      ? 0
+      : hovered && !lit
+        ? 0
+        : (timing?.delay ?? 0) + i * (timing?.stagger ?? 0);
+    return {
+      top: `${y}px`,
+      transitionDuration: `${duration}ms`,
+      transitionDelay: `${delay}ms`,
+    };
+  };
 
   return (
     <div className="relative flex size-72 items-center justify-center">
@@ -523,13 +563,11 @@ function ChipPackage({
         aria-hidden="true"
         className="pointer-events-none absolute -left-4 top-1/2 h-60 w-4 -translate-y-1/2"
       >
-        {[48, 96, 144, 192].map((y) => (
+        {[48, 96, 144, 192].map((y, i) => (
           <span
             key={y}
-            style={{ top: `${y}px` }}
-            className={`absolute left-0 h-2 w-4 -translate-y-1/2 rounded-l-[2px] border border-r-0 transition-colors duration-1000 ${
-              litLeft ? 'border-accent bg-accent' : 'border-line bg-subtle'
-            }`}
+            style={pinStyle(y, i, litLeft, hoverLeft, leftTiming)}
+            className={`absolute left-0 h-2 w-4 -translate-y-1/2 rounded-l-[2px] border border-r-0 transition-all ${pinClass(litLeft, hoverLeft)}`}
           />
         ))}
       </div>
@@ -539,13 +577,11 @@ function ChipPackage({
         aria-hidden="true"
         className="pointer-events-none absolute -right-4 top-1/2 h-60 w-4 -translate-y-1/2"
       >
-        {[48, 96, 144, 192].map((y) => (
+        {[48, 96, 144, 192].map((y, i) => (
           <span
             key={y}
-            style={{ top: `${y}px` }}
-            className={`absolute right-0 h-2 w-4 -translate-y-1/2 rounded-r-[2px] border border-l-0 transition-colors duration-1000 ${
-              litRight ? 'border-accent bg-accent' : 'border-line bg-subtle'
-            }`}
+            style={pinStyle(y, i, litRight, hoverRight, rightTiming)}
+            className={`absolute right-0 h-2 w-4 -translate-y-1/2 rounded-r-[2px] border border-l-0 transition-all ${pinClass(litRight, hoverRight)}`}
           />
         ))}
       </div>
@@ -573,6 +609,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
   const prefersReducedMotion = useReducedMotion();
   const [station, setStation] = useState<Station>('center');
   const [litBus, setLitBus] = useState<'left' | 'right' | null>(null);
+  const [retractingBus, setRetractingBus] = useState<'left' | 'right' | null>(null);
   const [hoveredBus, setHoveredBus] = useState<'left' | 'right' | null>(null);
   const [animKey, setAnimKey] = useState(0);
 
@@ -580,23 +617,48 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
   const wheelLockUntilRef = useRef(0);
   const wheelAccumRef = useRef(0);
   const wheelResetTimerRef = useRef<number | null>(null);
+  const retractTimerRef = useRef<number | null>(null);
   const dragRef = useRef<{
     id: number;
     startX: number;
     startY: number;
   } | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (retractTimerRef.current !== null) {
+        window.clearTimeout(retractTimerRef.current);
+      }
+    };
+  }, []);
+
   const panTo = useCallback(
     (next: Station) => {
       if (next === station) return;
       setHoveredBus(null);
 
+      if (retractTimerRef.current !== null) {
+        window.clearTimeout(retractTimerRef.current);
+        retractTimerRef.current = null;
+      }
+
       if (next === 'experience') {
+        setRetractingBus(null);
         setLitBus('left');
       } else if (next === 'projects') {
+        setRetractingBus(null);
         setLitBus('right');
       } else {
+        const leaving =
+          station === 'experience' ? 'left' : station === 'projects' ? 'right' : null;
+        setRetractingBus(leaving);
         setLitBus(null);
+        if (leaving) {
+          retractTimerRef.current = window.setTimeout(() => {
+            setRetractingBus(null);
+            retractTimerRef.current = null;
+          }, 1900);
+        }
       }
 
       setAnimKey((k) => k + 1);
@@ -777,7 +839,14 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                 <StationBackdrop variant="side" />
                 <div className="relative z-20">
                   <ChipPackage
-                    litRight={litBus === 'left' || hoveredBus === 'left'}
+                    litRight={litBus === 'left'}
+                    rightTiming={
+                      litBus === 'left'
+                        ? { delay: 420, duration: 320, stagger: 40 }
+                        : retractingBus === 'left'
+                          ? { delay: 120, duration: 350, stagger: 60 }
+                          : { delay: 0, duration: 200, stagger: 0 }
+                    }
                     glow={station === 'experience' && litBus === 'left'}
                   >
                     <div className="relative z-10 flex flex-col items-center gap-5 text-center">
@@ -803,8 +872,24 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                 <StationBackdrop variant="center" />
                 <div className="relative z-20">
                   <ChipPackage
-                    litLeft={litBus === 'left' || hoveredBus === 'left'}
-                    litRight={litBus === 'right' || hoveredBus === 'right'}
+                    litLeft={litBus === 'left'}
+                    hoverLeft={hoveredBus === 'left'}
+                    leftTiming={
+                      litBus === 'left'
+                        ? { delay: 0, duration: 250, stagger: 40 }
+                        : retractingBus === 'left'
+                          ? { delay: 1150, duration: 550, stagger: 60 }
+                          : { delay: 0, duration: 200, stagger: 0 }
+                    }
+                    litRight={litBus === 'right'}
+                    hoverRight={hoveredBus === 'right'}
+                    rightTiming={
+                      litBus === 'right'
+                        ? { delay: 0, duration: 250, stagger: 40 }
+                        : retractingBus === 'right'
+                          ? { delay: 1150, duration: 550, stagger: 60 }
+                          : { delay: 0, duration: 200, stagger: 0 }
+                    }
                   >
                     {/* Status light */}
                     <span
@@ -833,7 +918,14 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                 <StationBackdrop variant="side" />
                 <div className="relative z-20">
                   <ChipPackage
-                    litLeft={litBus === 'right' || hoveredBus === 'right'}
+                    litLeft={litBus === 'right'}
+                    leftTiming={
+                      litBus === 'right'
+                        ? { delay: 420, duration: 320, stagger: 40 }
+                        : retractingBus === 'right'
+                          ? { delay: 120, duration: 350, stagger: 60 }
+                          : { delay: 0, duration: 200, stagger: 0 }
+                    }
                     glow={station === 'projects' && litBus === 'right'}
                   >
                     <div className="relative z-10 flex flex-col items-center gap-5 text-center">
@@ -932,6 +1024,11 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                 <button
                   type="button"
                   onClick={() => {
+                    if (retractTimerRef.current !== null) {
+                      window.clearTimeout(retractTimerRef.current);
+                      retractTimerRef.current = null;
+                    }
+                    setRetractingBus(null);
                     setStation(section);
                     setLitBus(section === 'experience' ? 'left' : 'right');
                     window.location.hash = '#/interactive';

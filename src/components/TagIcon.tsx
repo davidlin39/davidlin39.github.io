@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, CircuitBoard, Coffee, Layers, Monitor, Wifi } from 'lucide-react';
+import { Box, CircuitBoard, Coffee, Layers, Monitor, Wifi, Workflow } from 'lucide-react';
 
 const ICON_CLASS = 'size-3.5 shrink-0';
 
@@ -150,6 +150,12 @@ const TAG_ICONS: Record<string, () => ReactNode> = {
   TypeScript: TypeScriptIcon,
   FastAPI: FastAPIIcon,
   Supabase: SupabaseIcon,
+  MLIR: () => (
+    <Workflow
+      aria-hidden="true"
+      className="size-3 shrink-0 text-[#2B6CB0] dark:text-[#63B3ED]"
+    />
+  ),
   Python: PythonIcon,
   C: CIcon,
   'C++': CppIcon,
