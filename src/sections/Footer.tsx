@@ -33,8 +33,7 @@ export function Footer() {
             <path d="M 535 192 H 635 L 665 162 H 712" />
             <path d="M 480 232 H 655 L 685 202 H 744 V 188" />
 
-            {/* Top traces from main footer IC */}
-            <path d="M 776 76 V 48 L 792 32 H 895" />
+            {/* Top trace from main footer IC */}
             <path d="M 808 76 V 58 L 824 42 H 965" />
 
             {/* Right traces from main footer IC through SMD passives to secondary IC */}
@@ -44,8 +43,7 @@ export function Footer() {
             <path d="M 956 134 H 980 L 988 126 H 1006" />
             <path d="M 848 162 H 945 L 975 192 H 1085" />
 
-            {/* Bottom traces from main footer IC */}
-            <path d="M 776 188 V 225 L 802 251 H 920" />
+            {/* Bottom trace from main footer IC */}
             <path d="M 808 188 V 212 L 832 236 H 1040" />
           </g>
 
@@ -93,8 +91,7 @@ export function Footer() {
           {/* Vias at trace endpoints */}
           {[
             [460, 76], [505, 110], [535, 192], [480, 232],
-            [895, 32], [965, 42], [1085, 192],
-            [920, 251], [1040, 236],
+            [965, 42], [1085, 192], [1040, 236],
           ].map(([cx, cy], idx) => (
             <circle
               key={`fv-${idx}`}
