@@ -16,7 +16,7 @@ export function Footer() {
         <svg
           viewBox="0 0 1200 280"
           preserveAspectRatio="xMaxYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
           aria-hidden="true"
         >
           {/* Routed PCB traces */}
