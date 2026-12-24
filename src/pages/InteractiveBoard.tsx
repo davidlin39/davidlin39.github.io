@@ -404,7 +404,7 @@ function StationBackdrop({
   const prefersReducedMotion = useReducedMotion();
   const rawId = useId();
   const glowId = `bg-glow-${rawId.replace(/:/g, '')}`;
-  const [pulses, setPulses] = useState<{ uid: number; trace: BgPulseTrace; lit: boolean }[]>([]);
+  const [pulses, setPulses] = useState<{ uid: number; trace: BgPulseTrace }[]>([]);
   const pulseCounterRef = useRef(0);
   const lastTargetRef = useRef<string | null>(null);
 
@@ -415,7 +415,7 @@ function StationBackdrop({
     }
 
     const pool = variant === 'center' ? CENTER_PULSE_TRACES : SIDE_PULSE_TRACES;
-    const timers = new Set<number>();
+    const removalTimers = new Set<number>();
     let scheduleTimer: number | null = null;
     let cancelled = false;
 
@@ -426,21 +426,13 @@ function StationBackdrop({
       lastTargetRef.current = pick.targetId;
       const uid = ++pulseCounterRef.current;
 
-      setPulses((prev) => [...prev.slice(-2), { uid, trace: pick, lit: true }]);
-
-      const retractId = window.setTimeout(() => {
-        timers.delete(retractId);
-        setPulses((prev) =>
-          prev.map((p) => (p.uid === uid ? { ...p, lit: false } : p)),
-        );
-      }, 950);
-      timers.add(retractId);
+      setPulses((prev) => [...prev.slice(-2), { uid, trace: pick }]);
 
       const removeId = window.setTimeout(() => {
-        timers.delete(removeId);
+        removalTimers.delete(removeId);
         setPulses((prev) => prev.filter((p) => p.uid !== uid));
-      }, 2900);
-      timers.add(removeId);
+      }, 2400);
+      removalTimers.add(removeId);
 
       const nextDelay = 1800 + Math.random() * 1200;
       scheduleTimer = window.setTimeout(triggerPulse, nextDelay);
@@ -451,7 +443,7 @@ function StationBackdrop({
     return () => {
       cancelled = true;
       if (scheduleTimer !== null) window.clearTimeout(scheduleTimer);
-      timers.forEach((id) => window.clearTimeout(id));
+      removalTimers.forEach((id) => window.clearTimeout(id));
     };
   }, [active, prefersReducedMotion, variant]);
 
@@ -631,92 +623,59 @@ function StationBackdrop({
         </>
       )}
 
-      {/* Ambient via-to-chip signal pulses matching TraceBus enter/retract animation */}
-      {pulses.map(({ uid, trace, lit }) => (
+      {/* Ambient via-to-chip signal pulses: travel forward into the chip and fade there */}
+      {pulses.map(({ uid, trace }) => (
         <g key={uid}>
-          <AnimatePresence>
-            {lit && (
-              <motion.path
-                key={`bg-lit-${uid}`}
-                d={trace.d}
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                filter={`url(#${glowId})`}
-                initial={{ pathLength: 0, opacity: 0.95 }}
-                animate={{
-                  pathLength: 1,
-                  opacity: 1,
-                  transition: {
-                    duration: prefersReducedMotion ? 0 : 0.85,
-                    ease,
-                  },
-                }}
-                exit={{
-                  pathLength: 0,
-                  opacity: 0,
-                  transition: prefersReducedMotion
-                    ? { duration: 0 }
-                    : {
-                        pathLength: {
-                          duration: 1.8,
-                          ease: [0.4, 0, 0.2, 1],
-                        },
-                        opacity: {
-                          duration: 1.8,
-                          ease: 'easeIn',
-                        },
-                      },
-                }}
-              />
-            )}
-            {lit && (
-              <motion.path
-                key={`bg-core-${uid}`}
-                d={trace.d}
-                fill="none"
-                stroke="var(--bg)"
-                strokeWidth="1.05"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0, opacity: 0.9 }}
-                animate={{
-                  pathLength: 1,
-                  opacity: 0.75,
-                  transition: {
-                    duration: prefersReducedMotion ? 0 : 0.85,
-                    ease,
-                  },
-                }}
-                exit={{
-                  pathLength: 0,
-                  opacity: 0,
-                  transition: prefersReducedMotion
-                    ? { duration: 0 }
-                    : {
-                        pathLength: {
-                          duration: 1.8,
-                          ease: [0.4, 0, 0.2, 1],
-                        },
-                        opacity: {
-                          duration: 1.8,
-                          ease: 'easeIn',
-                        },
-                      },
-                }}
-              />
-            )}
-          </AnimatePresence>
-          <circle
+          <motion.circle
             cx={trace.via[0]}
             cy={trace.via[1]}
             r="3.75"
-            fill={lit ? 'var(--accent)' : 'var(--bg)'}
-            stroke={lit ? 'var(--accent)' : BG_STROKE}
+            fill="var(--accent)"
+            stroke="var(--accent)"
             strokeWidth="1.75"
-            className="transition-colors duration-1000"
+            filter={`url(#${glowId})`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 1, 0] }}
+            transition={{ duration: 0.95, times: [0, 0.2, 1], ease: 'easeOut' }}
+          />
+          <motion.path
+            d={trace.d}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            filter={`url(#${glowId})`}
+            initial={{ pathLength: 0, pathOffset: 0, opacity: 0.95 }}
+            animate={{
+              pathLength: [0, 1, 0],
+              pathOffset: [0, 0, 1],
+              opacity: [0.95, 1, 0],
+            }}
+            transition={{
+              duration: 1.85,
+              times: [0, 0.45, 1],
+              ease,
+            }}
+          />
+          <motion.path
+            d={trace.d}
+            fill="none"
+            stroke="var(--bg)"
+            strokeWidth="1.05"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0, pathOffset: 0, opacity: 0.9 }}
+            animate={{
+              pathLength: [0, 1, 0],
+              pathOffset: [0, 0, 1],
+              opacity: [0.9, 0.75, 0],
+            }}
+            transition={{
+              duration: 1.85,
+              times: [0, 0.45, 1],
+              ease,
+            }}
           />
           <motion.rect
             x={trace.target.x}
@@ -732,7 +691,7 @@ function StationBackdrop({
             animate={{ opacity: [0, 0.95, 0.85, 0] }}
             transition={{
               delay: 0.78,
-              duration: 1.5,
+              duration: 1.45,
               times: [0, 0.16, 0.45, 1],
               ease: 'easeOut',
             }}
