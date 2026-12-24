@@ -115,9 +115,27 @@ body {
   animation: cursor-blink 1s step-end infinite;
 }
 
+@keyframes led-blink {
+  0%, 45%, 100% {
+    opacity: 1;
+  }
+  55%, 85% {
+    opacity: 0.2;
+  }
+}
+
+.led-blink {
+  animation: led-blink 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .typing-cursor {
     animation: none;
     opacity: 0;
+  }
+
+  .led-blink {
+    animation: none;
+    opacity: 1;
   }
 }

@@ -383,16 +383,11 @@ const CENTER_PULSE_TRACES: BgPulseTrace[] = [
   { id: 'c-br-3', targetId: 'br-chip', via: [1140, 510], d: 'M 1140 510 H 1067 L 1032 545 V 580', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
   { id: 'c-br-4', targetId: 'br-chip', via: [840, 655], d: 'M 840 655 L 870 685 H 984 V 652', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
   { id: 'c-br-5', targetId: 'br-chip', via: [1145, 690], d: 'M 1145 690 H 1056 V 652', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
-  // Bottom SMD passives
-  { id: 'c-smd-1', targetId: 'smd-b1', via: [560, 685], d: 'M 560 685 V 655 L 580 635 V 609', target: { x: 573, y: 581, w: 14, h: 28, rx: 2 } },
-  { id: 'c-smd-2', targetId: 'smd-b2', via: [720, 685], d: 'M 720 685 V 655 L 700 635 V 609', target: { x: 693, y: 581, w: 14, h: 28, rx: 2 } },
 ];
 
 const SIDE_PULSE_TRACES: BgPulseTrace[] = [
   { id: 's-tl-1', targetId: 'side-tl-chip', via: [380, 230], d: 'M 380 230 H 261 L 216 185 V 140', target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
   { id: 's-tl-2', targetId: 'side-tl-chip', via: [420, 205], d: 'M 420 205 H 273 L 240 172 V 140', target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
-  { id: 's-tr-1', targetId: 'side-tr-smd', via: [1085, 255], d: 'M 1085 255 V 190 L 1040 145 H 954', target: { x: 926, y: 138, w: 28, h: 14, rx: 2 } },
-  { id: 's-bl-1', targetId: 'side-bl-smd', via: [380, 570], d: 'M 380 570 L 335 615 H 229', target: { x: 201, y: 608, w: 28, h: 14, rx: 2 } },
   { id: 's-br-1', targetId: 'side-br-chip', via: [940, 580], d: 'M 940 580 L 985 625 H 990', target: { x: 990, y: 596, w: 96, h: 48, rx: 6 } },
 ];
 
@@ -409,7 +404,7 @@ function StationBackdrop({
   const prefersReducedMotion = useReducedMotion();
   const rawId = useId();
   const glowId = `bg-glow-${rawId.replace(/:/g, '')}`;
-  const [pulses, setPulses] = useState<{ uid: number; trace: BgPulseTrace }[]>([]);
+  const [pulses, setPulses] = useState<{ uid: number; trace: BgPulseTrace; lit: boolean }[]>([]);
   const pulseCounterRef = useRef(0);
   const lastTargetRef = useRef<string | null>(null);
 
@@ -420,7 +415,7 @@ function StationBackdrop({
     }
 
     const pool = variant === 'center' ? CENTER_PULSE_TRACES : SIDE_PULSE_TRACES;
-    const removalTimers = new Set<number>();
+    const timers = new Set<number>();
     let scheduleTimer: number | null = null;
     let cancelled = false;
 
@@ -431,15 +426,23 @@ function StationBackdrop({
       lastTargetRef.current = pick.targetId;
       const uid = ++pulseCounterRef.current;
 
-      setPulses((prev) => [...prev.slice(-2), { uid, trace: pick }]);
+      setPulses((prev) => [...prev.slice(-2), { uid, trace: pick, lit: true }]);
+
+      const retractId = window.setTimeout(() => {
+        timers.delete(retractId);
+        setPulses((prev) =>
+          prev.map((p) => (p.uid === uid ? { ...p, lit: false } : p)),
+        );
+      }, 950);
+      timers.add(retractId);
 
       const removeId = window.setTimeout(() => {
-        removalTimers.delete(removeId);
+        timers.delete(removeId);
         setPulses((prev) => prev.filter((p) => p.uid !== uid));
-      }, 2250);
-      removalTimers.add(removeId);
+      }, 2900);
+      timers.add(removeId);
 
-      const nextDelay = 1500 + Math.random() * 1100;
+      const nextDelay = 1800 + Math.random() * 1200;
       scheduleTimer = window.setTimeout(triggerPulse, nextDelay);
     };
 
@@ -448,7 +451,7 @@ function StationBackdrop({
     return () => {
       cancelled = true;
       if (scheduleTimer !== null) window.clearTimeout(scheduleTimer);
-      removalTimers.forEach((id) => window.clearTimeout(id));
+      timers.forEach((id) => window.clearTimeout(id));
     };
   }, [active, prefersReducedMotion, variant]);
 
@@ -628,39 +631,92 @@ function StationBackdrop({
         </>
       )}
 
-      {/* Ambient via-to-component signal pulses (trace lights from via, then component outline lights and fades) */}
-      {pulses.map(({ uid, trace }) => (
+      {/* Ambient via-to-chip signal pulses matching TraceBus enter/retract animation */}
+      {pulses.map(({ uid, trace, lit }) => (
         <g key={uid}>
-          <motion.circle
+          <AnimatePresence>
+            {lit && (
+              <motion.path
+                key={`bg-lit-${uid}`}
+                d={trace.d}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                filter={`url(#${glowId})`}
+                initial={{ pathLength: 0, opacity: 0.95 }}
+                animate={{
+                  pathLength: 1,
+                  opacity: 1,
+                  transition: {
+                    duration: prefersReducedMotion ? 0 : 0.85,
+                    ease,
+                  },
+                }}
+                exit={{
+                  pathLength: 0,
+                  opacity: 0,
+                  transition: prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        pathLength: {
+                          duration: 1.8,
+                          ease: [0.4, 0, 0.2, 1],
+                        },
+                        opacity: {
+                          duration: 1.8,
+                          ease: 'easeIn',
+                        },
+                      },
+                }}
+              />
+            )}
+            {lit && (
+              <motion.path
+                key={`bg-core-${uid}`}
+                d={trace.d}
+                fill="none"
+                stroke="var(--bg)"
+                strokeWidth="1.05"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0.9 }}
+                animate={{
+                  pathLength: 1,
+                  opacity: 0.75,
+                  transition: {
+                    duration: prefersReducedMotion ? 0 : 0.85,
+                    ease,
+                  },
+                }}
+                exit={{
+                  pathLength: 0,
+                  opacity: 0,
+                  transition: prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        pathLength: {
+                          duration: 1.8,
+                          ease: [0.4, 0, 0.2, 1],
+                        },
+                        opacity: {
+                          duration: 1.8,
+                          ease: 'easeIn',
+                        },
+                      },
+                }}
+              />
+            )}
+          </AnimatePresence>
+          <circle
             cx={trace.via[0]}
             cy={trace.via[1]}
-            r="4"
-            fill="var(--accent)"
-            stroke="var(--accent)"
+            r="3.75"
+            fill={lit ? 'var(--accent)' : 'var(--bg)'}
+            stroke={lit ? 'var(--accent)' : BG_STROKE}
             strokeWidth="1.75"
-            filter={`url(#${glowId})`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 0.9, 0.7, 0] }}
-            transition={{ duration: 1.15, times: [0, 0.14, 0.5, 1], ease: 'easeOut' }}
-          />
-          <motion.path
-            d={trace.d}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            filter={`url(#${glowId})`}
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{
-              pathLength: [0, 1, 1],
-              opacity: [0, 0.85, 0],
-            }}
-            transition={{
-              duration: 1.35,
-              times: [0, 0.5, 1],
-              ease,
-            }}
+            className="transition-colors duration-1000"
           />
           <motion.rect
             x={trace.target.x}
@@ -675,9 +731,9 @@ function StationBackdrop({
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 0.95, 0.85, 0] }}
             transition={{
-              delay: 0.65,
-              duration: 1.45,
-              times: [0, 0.18, 0.45, 1],
+              delay: 0.78,
+              duration: 1.5,
+              times: [0, 0.16, 0.45, 1],
               ease: 'easeOut',
             }}
           />
@@ -1117,7 +1173,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                     {/* Status light */}
                     <span
                       aria-hidden="true"
-                      className={`absolute left-6 top-6 size-2.5 rounded-full bg-accent transition-all duration-300 ${
+                      className={`led-blink absolute left-6 top-6 size-2.5 rounded-full bg-accent transition-all duration-300 ${
                         litBus
                           ? 'shadow-[0_0_14px_var(--accent)]'
                           : 'shadow-[0_0_8px_var(--accent)]'
