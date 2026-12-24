@@ -106,9 +106,9 @@ export function Footer() {
 
           {/* Corner mounting hole */}
           <g>
-            <circle cx="1142" cy="236" r="13" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" strokeDasharray="3 3" />
-            <circle cx="1142" cy="236" r="6.5" fill="#111110" stroke="rgba(255,255,255,0.16)" strokeWidth="1.6" />
-            <circle cx="1142" cy="236" r="2" fill="rgba(255,255,255,0.18)" />
+            <circle cx="1142" cy="214" r="13" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" strokeDasharray="3 3" />
+            <circle cx="1142" cy="214" r="6.5" fill="#111110" stroke="rgba(255,255,255,0.16)" strokeWidth="1.6" />
+            <circle cx="1142" cy="214" r="2" fill="rgba(255,255,255,0.18)" />
           </g>
         </svg>
 
