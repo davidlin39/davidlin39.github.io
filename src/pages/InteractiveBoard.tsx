@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, User } from 'lucide-react';
 import { Hero } from '../sections/Hero';
@@ -215,25 +215,30 @@ function SmdPassive({
   x,
   y,
   vertical = false,
+  lit = false,
 }: {
   x: number;
   y: number;
   vertical?: boolean;
+  lit?: boolean;
 }) {
+  const stroke = lit ? 'var(--accent)' : BG_STROKE;
+  const padFill = lit ? 'color-mix(in srgb, var(--accent) 30%, var(--bg))' : BG_FILL;
+  const cls = 'transition-colors duration-200';
   if (vertical) {
     return (
       <g>
-        <rect x={x - 7} y={y - 14} width="14" height="28" rx="2" fill="var(--bg)" stroke={BG_STROKE} strokeWidth="1.5" />
-        <rect x={x - 7} y={y - 14} width="14" height="6" rx="1" fill={BG_FILL} stroke={BG_STROKE} strokeWidth="1.25" />
-        <rect x={x - 7} y={y + 8} width="14" height="6" rx="1" fill={BG_FILL} stroke={BG_STROKE} strokeWidth="1.25" />
+        <rect x={x - 7} y={y - 14} width="14" height="28" rx="2" fill="var(--bg)" stroke={stroke} strokeWidth="1.5" className={cls} />
+        <rect x={x - 7} y={y - 14} width="14" height="6" rx="1" fill={padFill} stroke={stroke} strokeWidth="1.25" className={cls} />
+        <rect x={x - 7} y={y + 8} width="14" height="6" rx="1" fill={padFill} stroke={stroke} strokeWidth="1.25" className={cls} />
       </g>
     );
   }
   return (
     <g>
-      <rect x={x - 14} y={y - 7} width="28" height="14" rx="2" fill="var(--bg)" stroke={BG_STROKE} strokeWidth="1.5" />
-      <rect x={x - 14} y={y - 7} width="6" height="14" rx="1" fill={BG_FILL} stroke={BG_STROKE} strokeWidth="1.25" />
-      <rect x={x + 8} y={y - 7} width="6" height="14" rx="1" fill={BG_FILL} stroke={BG_STROKE} strokeWidth="1.25" />
+      <rect x={x - 14} y={y - 7} width="28" height="14" rx="2" fill="var(--bg)" stroke={stroke} strokeWidth="1.5" className={cls} />
+      <rect x={x - 14} y={y - 7} width="6" height="14" rx="1" fill={padFill} stroke={stroke} strokeWidth="1.25" className={cls} />
+      <rect x={x + 8} y={y - 7} width="6" height="14" rx="1" fill={padFill} stroke={stroke} strokeWidth="1.25" className={cls} />
     </g>
   );
 }
@@ -331,14 +336,138 @@ function PinHeader({
   );
 }
 
+interface BgPulseTrace {
+  id: string;
+  targetId: string;
+  d: string;
+  via: [number, number];
+  target: { x: number; y: number; w: number; h: number; rx: number };
+}
+
+const CENTER_ABOUT_TRACES = [
+  'M 540 540 V 615 L 505 650 H 460',
+  'M 580 540 V 635 L 560 655 V 685',
+  'M 620 540 V 665',
+  'M 660 540 V 665',
+  'M 700 540 V 635 L 720 655 V 685',
+  'M 740 540 V 610 L 780 650 H 885',
+];
+
+const CENTER_ABOUT_VIAS: [number, number][] = [
+  [460, 650],
+  [560, 685],
+  [620, 665],
+  [660, 665],
+  [720, 685],
+  [885, 650],
+];
+
+const CENTER_PULSE_TRACES: BgPulseTrace[] = [
+  // Top-left AuxChip
+  { id: 'c-tl-1', targetId: 'tl-chip', via: [130, 68], d: 'M 130 68 H 192 V 90', target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  { id: 'c-tl-2', targetId: 'tl-chip', via: [390, 98], d: 'M 390 98 L 360 68 H 282 V 90', target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  { id: 'c-tl-3', targetId: 'tl-chip', via: [355, 250], d: 'M 355 250 H 237 L 192 205 V 162', target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  { id: 'c-tl-4', targetId: 'tl-chip', via: [365, 210], d: 'M 365 210 H 277 L 252 185 V 162', target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  // Top-right AuxChip
+  { id: 'c-tr-1', targetId: 'tr-chip', via: [895, 265], d: 'M 895 265 H 964 L 1004 225 V 176', target: { x: 972, y: 84, w: 84, h: 84, rx: 6 } },
+  { id: 'c-tr-2', targetId: 'tr-chip', via: [925, 285], d: 'M 925 285 H 984 L 1024 245 V 176', target: { x: 972, y: 84, w: 84, h: 84, rx: 6 } },
+  { id: 'c-tr-3', targetId: 'tr-chip', via: [1170, 210], d: 'M 1170 210 V 141 L 1145 116 H 1064', target: { x: 972, y: 84, w: 84, h: 84, rx: 6 } },
+  // Bottom-left AuxChip
+  { id: 'c-bl-1', targetId: 'bl-chip', via: [330, 480], d: 'M 330 480 H 225 L 180 525 V 572', target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
+  { id: 'c-bl-2', targetId: 'bl-chip', via: [365, 503], d: 'M 365 503 H 255 L 220 538 V 572', target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
+  { id: 'c-bl-3', targetId: 'bl-chip', via: [385, 520], d: 'M 385 520 H 290 L 260 550 V 572', target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
+  { id: 'c-bl-4', targetId: 'bl-chip', via: [100, 560], d: 'M 100 560 V 619 H 168', target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
+  // Bottom-right AuxChip
+  { id: 'c-br-1', targetId: 'br-chip', via: [845, 495], d: 'M 845 495 H 920 L 960 535 V 580', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-2', targetId: 'br-chip', via: [885, 475], d: 'M 885 475 H 939 L 984 520 V 580', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-3', targetId: 'br-chip', via: [1140, 510], d: 'M 1140 510 H 1067 L 1032 545 V 580', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-4', targetId: 'br-chip', via: [840, 655], d: 'M 840 655 L 870 685 H 984 V 652', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-5', targetId: 'br-chip', via: [1145, 690], d: 'M 1145 690 H 1056 V 652', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  // Bottom SMD passives
+  { id: 'c-smd-1', targetId: 'smd-b1', via: [560, 685], d: 'M 560 685 V 655 L 580 635 V 609', target: { x: 573, y: 581, w: 14, h: 28, rx: 2 } },
+  { id: 'c-smd-2', targetId: 'smd-b2', via: [720, 685], d: 'M 720 685 V 655 L 700 635 V 609', target: { x: 693, y: 581, w: 14, h: 28, rx: 2 } },
+];
+
+const SIDE_PULSE_TRACES: BgPulseTrace[] = [
+  { id: 's-tl-1', targetId: 'side-tl-chip', via: [380, 230], d: 'M 380 230 H 261 L 216 185 V 140', target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
+  { id: 's-tl-2', targetId: 'side-tl-chip', via: [420, 205], d: 'M 420 205 H 273 L 240 172 V 140', target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
+  { id: 's-tr-1', targetId: 'side-tr-smd', via: [1085, 255], d: 'M 1085 255 V 190 L 1040 145 H 954', target: { x: 926, y: 138, w: 28, h: 14, rx: 2 } },
+  { id: 's-bl-1', targetId: 'side-bl-smd', via: [380, 570], d: 'M 380 570 L 335 615 H 229', target: { x: 201, y: 608, w: 28, h: 14, rx: 2 } },
+  { id: 's-br-1', targetId: 'side-br-chip', via: [940, 580], d: 'M 940 580 L 985 625 H 990', target: { x: 990, y: 596, w: 96, h: 48, rx: 6 } },
+];
+
 /** Subtle decorative PCB layout surrounding each station's chip. */
-function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
+function StationBackdrop({
+  variant,
+  hoverBottom = false,
+  active = true,
+}: {
+  variant: 'center' | 'side';
+  hoverBottom?: boolean;
+  active?: boolean;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const rawId = useId();
+  const glowId = `bg-glow-${rawId.replace(/:/g, '')}`;
+  const [pulses, setPulses] = useState<{ uid: number; trace: BgPulseTrace }[]>([]);
+  const pulseCounterRef = useRef(0);
+  const lastTargetRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!active || prefersReducedMotion) {
+      setPulses([]);
+      return;
+    }
+
+    const pool = variant === 'center' ? CENTER_PULSE_TRACES : SIDE_PULSE_TRACES;
+    const removalTimers = new Set<number>();
+    let scheduleTimer: number | null = null;
+    let cancelled = false;
+
+    const triggerPulse = () => {
+      if (cancelled) return;
+      const candidates = pool.filter((t) => t.targetId !== lastTargetRef.current);
+      const pick = candidates[Math.floor(Math.random() * candidates.length)] ?? pool[0];
+      lastTargetRef.current = pick.targetId;
+      const uid = ++pulseCounterRef.current;
+
+      setPulses((prev) => [...prev.slice(-2), { uid, trace: pick }]);
+
+      const removeId = window.setTimeout(() => {
+        removalTimers.delete(removeId);
+        setPulses((prev) => prev.filter((p) => p.uid !== uid));
+      }, 2250);
+      removalTimers.add(removeId);
+
+      const nextDelay = 1500 + Math.random() * 1100;
+      scheduleTimer = window.setTimeout(triggerPulse, nextDelay);
+    };
+
+    scheduleTimer = window.setTimeout(triggerPulse, 550 + Math.random() * 500);
+
+    return () => {
+      cancelled = true;
+      if (scheduleTimer !== null) window.clearTimeout(scheduleTimer);
+      removalTimers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [active, prefersReducedMotion, variant]);
+
   return (
     <svg
       viewBox="0 0 1280 760"
       className="pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[1280px] -translate-x-1/2 -translate-y-1/2 opacity-95"
       aria-hidden="true"
     >
+      <defs>
+        <filter id={glowId} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.75" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
       {/* Corner mounting holes */}
       <MountingHole cx={68} cy={68} />
       <MountingHole cx={1212} cy={68} />
@@ -376,16 +505,12 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
             <path d="M 180 572 V 525 L 225 480 H 330" />
             <path d="M 220 572 V 538 L 255 503 H 365" />
             <path d="M 260 572 V 550 L 290 520 H 385" />
-            <path d="M 272 619 H 356" />
             <path d="M 168 619 H 100 V 560" />
 
             {/* Bottom-center main chip pins (x=540, 580, 620, 660, 700, 740; y=540) */}
-            <path d="M 540 540 V 615 L 505 650 H 460" />
-            <path d="M 580 540 V 635 L 560 655 V 685" />
-            <path d="M 620 540 V 665" />
-            <path d="M 660 540 V 665" />
-            <path d="M 700 540 V 635 L 720 655 V 685" />
-            <path d="M 740 540 V 610 L 780 650 H 885" />
+            {CENTER_ABOUT_TRACES.map((d, idx) => (
+              <path key={`ab-base-${idx}`} d={d} />
+            ))}
 
             {/* Bottom-right AuxChip (pins at x=960, 984, 1008, 1032, 1056, 1080; top y=580, bottom y=652) */}
             <path d="M 960 580 V 535 L 920 495 H 845" />
@@ -395,12 +520,27 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
             <path d="M 1056 652 V 690 H 1145" />
           </g>
 
+          {/* About-side hover illumination for bottom traces */}
+          {CENTER_ABOUT_TRACES.map((d, idx) => (
+            <motion.path
+              key={`ab-hover-${idx}`}
+              d={d}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={false}
+              animate={{ opacity: hoverBottom ? 0.65 : 0 }}
+              transition={{ duration: 0.2 }}
+            />
+          ))}
+
           {/* Vias at exact trace endpoints */}
           {[
             [130, 68], [390, 98], [355, 250], [365, 210],
             [895, 265], [925, 285], [1170, 210],
             [330, 480], [365, 503], [385, 520], [100, 560],
-            [460, 650], [560, 685], [620, 665], [660, 665], [720, 685], [885, 650],
             [845, 495], [885, 475], [1140, 510], [840, 655], [1145, 690],
           ].map(([cx, cy], idx) => (
             <circle
@@ -411,6 +551,20 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
               fill="var(--bg)"
               stroke={BG_STROKE}
               strokeWidth="1.75"
+            />
+          ))}
+
+          {/* About-side vias (illuminate on About hover) */}
+          {CENTER_ABOUT_VIAS.map(([cx, cy], idx) => (
+            <circle
+              key={`ab-v-${idx}`}
+              cx={cx}
+              cy={cy}
+              r="3.75"
+              fill={hoverBottom ? 'color-mix(in srgb, var(--accent) 35%, var(--bg))' : 'var(--bg)'}
+              stroke={hoverBottom ? 'var(--accent)' : BG_STROKE}
+              strokeWidth="1.75"
+              className="transition-colors duration-200"
             />
           ))}
 
@@ -426,20 +580,15 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
             <rect x="424" y="107" width="42" height="18" rx="8" fill="none" stroke={BG_STROKE} strokeWidth="1.15" opacity="0.8" />
           </g>
 
-          {/* Pin headers */}
+          {/* Pin header */}
           <PinHeader x={597} y={52} rows={1} cols={4} step={20} />
-          <PinHeader x={356} y={598} rows={2} cols={4} step={16} />
 
-          {/* SMD passive arrays aligned with their traces */}
+          {/* Connected SMD passives */}
           <SmdPassive x={865} y={96} />
           <SmdPassive x={865} y={116} />
           <SmdPassive x={865} y={136} />
-          <SmdPassive x={115} y={165} vertical />
-          <SmdPassive x={145} y={165} vertical />
-          <SmdPassive x={580} y={595} vertical />
-          <SmdPassive x={700} y={595} vertical />
-          <SmdPassive x={835} y={615} vertical />
-          <SmdPassive x={1145} y={605} vertical />
+          <SmdPassive x={580} y={595} vertical lit={hoverBottom} />
+          <SmdPassive x={700} y={595} vertical lit={hoverBottom} />
         </>
       ) : (
         <>
@@ -474,11 +623,66 @@ function StationBackdrop({ variant }: { variant: 'center' | 'side' }) {
           <AuxChip x={180} y={84} w={96} h={48} pinsH={4} />
           <AuxChip x={990} y={596} w={96} h={48} pinsH={4} />
           <SmdPassive x={940} y={145} />
-          <SmdPassive x={940} y={168} />
           <SmdPassive x={215} y={615} />
           <PinHeader x={597} y={64} rows={1} cols={4} step={20} />
         </>
       )}
+
+      {/* Ambient via-to-component signal pulses (trace lights from via, then component outline lights and fades) */}
+      {pulses.map(({ uid, trace }) => (
+        <g key={uid}>
+          <motion.circle
+            cx={trace.via[0]}
+            cy={trace.via[1]}
+            r="4"
+            fill="var(--accent)"
+            stroke="var(--accent)"
+            strokeWidth="1.75"
+            filter={`url(#${glowId})`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 0.9, 0.7, 0] }}
+            transition={{ duration: 1.15, times: [0, 0.14, 0.5, 1], ease: 'easeOut' }}
+          />
+          <motion.path
+            d={trace.d}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            filter={`url(#${glowId})`}
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{
+              pathLength: [0, 1, 1],
+              opacity: [0, 0.85, 0],
+            }}
+            transition={{
+              duration: 1.35,
+              times: [0, 0.5, 1],
+              ease,
+            }}
+          />
+          <motion.rect
+            x={trace.target.x}
+            y={trace.target.y}
+            width={trace.target.w}
+            height={trace.target.h}
+            rx={trace.target.rx}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2.2"
+            filter={`url(#${glowId})`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 0.95, 0.85, 0] }}
+            transition={{
+              delay: 0.65,
+              duration: 1.45,
+              times: [0, 0.18, 0.45, 1],
+              ease: 'easeOut',
+            }}
+          />
+        </g>
+      ))}
     </svg>
   );
 }
@@ -815,16 +1019,17 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
             />
 
             {/* 3-station horizontal panning PCB canvas */}
-            <motion.div
-              className="relative flex h-full w-[300%]"
-              initial={false}
-              animate={{ x: trackX }}
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0 }
-                  : { duration: 0.9, ease }
-              }
-            >
+            <div className="h-full w-full -translate-y-10 md:translate-y-0">
+              <motion.div
+                className="relative flex h-full w-[300%]"
+                initial={false}
+                animate={{ x: trackX }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.9, ease }
+                }
+              >
               {/* Left trace bridge: Experience chip (16.67%) <-> Main chip (50%) */}
               <div className="pointer-events-none absolute left-[16.6667%] top-1/2 z-10 w-[33.3333%] -translate-y-1/2">
                 <TraceBus
@@ -849,7 +1054,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
 
               {/* Station 1 (Left): Experience Chip */}
               <div className="relative flex h-full w-1/3 items-center justify-center overflow-hidden px-6">
-                <StationBackdrop variant="side" />
+                <StationBackdrop variant="side" active={station === 'experience'} />
                 <div className="relative z-20">
                   <ChipPackage
                     litRight={litBus === 'left'}
@@ -882,7 +1087,11 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
 
               {/* Station 2 (Center): Main Chip — only the light and center text */}
               <div className="relative flex h-full w-1/3 items-center justify-center overflow-hidden px-6">
-                <StationBackdrop variant="center" />
+                <StationBackdrop
+                  variant="center"
+                  hoverBottom={hoveredAbout}
+                  active={station === 'center'}
+                />
                 <div className="relative z-20">
                   <ChipPackage
                     litLeft={litBus === 'left'}
@@ -929,7 +1138,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
 
               {/* Station 3 (Right): Projects Chip */}
               <div className="relative flex h-full w-1/3 items-center justify-center overflow-hidden px-6">
-                <StationBackdrop variant="side" />
+                <StationBackdrop variant="side" active={station === 'projects'} />
                 <div className="relative z-20">
                   <ChipPackage
                     litLeft={litBus === 'right'}
@@ -959,24 +1168,40 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   </ChipPackage>
                 </div>
               </div>
-            </motion.div>
+              </motion.div>
+            </div>
 
-            {/* Navigation buttons — stacked vertically at bottom on mobile, left/right/bottom on desktop */}
+            {/* Navigation buttons — 2-row compact layout at bottom on mobile, left/right/bottom on desktop */}
             {station === 'center' && (
-              <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex flex-col items-center justify-center gap-2 px-4 md:contents">
-                <button
-                  type="button"
-                  onMouseEnter={() => setHoveredBus('left')}
-                  onMouseLeave={() => setHoveredBus(null)}
-                  onClick={() => panTo('experience')}
-                  className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:left-8 md:top-1/2 md:z-20 md:-translate-y-1/2 md:px-6 md:py-3"
-                >
-                  <ArrowLeft
-                    size={15}
-                    className="transition-transform group-hover:-translate-x-1"
-                  />
-                  Experience
-                </button>
+              <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex flex-col items-center justify-center gap-2.5 px-4 md:contents">
+                <div className="flex items-center justify-center gap-2.5 md:contents">
+                  <button
+                    type="button"
+                    onMouseEnter={() => setHoveredBus('left')}
+                    onMouseLeave={() => setHoveredBus(null)}
+                    onClick={() => panTo('experience')}
+                    className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:left-8 md:top-1/2 md:z-20 md:-translate-y-1/2 md:px-6 md:py-3"
+                  >
+                    <ArrowLeft
+                      size={15}
+                      className="transition-transform group-hover:-translate-x-1"
+                    />
+                    Experience
+                  </button>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setHoveredBus('right')}
+                    onMouseLeave={() => setHoveredBus(null)}
+                    onClick={() => panTo('projects')}
+                    className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:right-8 md:top-1/2 md:z-20 md:-translate-y-1/2 md:px-6 md:py-3"
+                  >
+                    Projects
+                    <ArrowRight
+                      size={15}
+                      className="transition-transform group-hover:translate-x-1"
+                    />
+                  </button>
+                </div>
                 <button
                   type="button"
                   onMouseEnter={() => setHoveredAbout(true)}
@@ -989,19 +1214,6 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                 >
                   <User size={15} />
                   About
-                </button>
-                <button
-                  type="button"
-                  onMouseEnter={() => setHoveredBus('right')}
-                  onMouseLeave={() => setHoveredBus(null)}
-                  onClick={() => panTo('projects')}
-                  className="pointer-events-auto group inline-flex items-center justify-center gap-2 rounded-full border border-accent/20 bg-accent px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-fg shadow-[0_6px_22px_-4px_var(--accent)] transition-all hover:scale-105 hover:brightness-110 hover:shadow-[0_10px_28px_-4px_var(--accent)] active:scale-95 md:absolute md:right-8 md:top-1/2 md:z-20 md:-translate-y-1/2 md:px-6 md:py-3"
-                >
-                  Projects
-                  <ArrowRight
-                    size={15}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
                 </button>
               </div>
             )}
