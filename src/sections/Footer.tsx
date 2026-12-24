@@ -34,7 +34,6 @@ export function Footer() {
             <path d="M 480 232 H 655 L 685 202 H 744 V 188" />
 
             {/* Top traces from main footer IC */}
-            <path d="M 744 76 V 38 L 764 18 H 845" />
             <path d="M 776 76 V 48 L 792 32 H 895" />
             <path d="M 808 76 V 58 L 824 42 H 965" />
 
@@ -48,10 +47,6 @@ export function Footer() {
             {/* Bottom traces from main footer IC */}
             <path d="M 776 188 V 225 L 802 251 H 920" />
             <path d="M 808 188 V 212 L 832 236 H 1040" />
-
-            {/* Right edge traces from secondary IC */}
-            <path d="M 1094 96 H 1145 L 1170 71 V 28" />
-            <path d="M 1094 126 H 1158 L 1184 152 V 224" />
           </g>
 
           {/* Main auxiliary IC (x=720, y=84, w=120, h=96) */}
@@ -70,7 +65,7 @@ export function Footer() {
             ))}
             <rect x="720" y="84" width="120" height="96" rx="7" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.14)" strokeWidth="1.6" />
             <rect x="728" y="92" width="104" height="80" rx="4" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1.1" />
-            <circle cx="738" cy="102" r="3" fill="#d4584f" opacity="0.7" />
+            <circle cx="738" cy="102" r="3" fill="#d4584f" className="led-blink" />
           </g>
 
           {/* Secondary IC (x=1014, y=72, w=72, h=82) */}
@@ -98,8 +93,8 @@ export function Footer() {
           {/* Vias at trace endpoints */}
           {[
             [460, 76], [505, 110], [535, 192], [480, 232],
-            [845, 18], [895, 32], [965, 42], [1085, 192],
-            [920, 251], [1040, 236], [1170, 28], [1184, 224],
+            [895, 32], [965, 42], [1085, 192],
+            [920, 251], [1040, 236],
           ].map(([cx, cy], idx) => (
             <circle
               key={`fv-${idx}`}
@@ -107,7 +102,7 @@ export function Footer() {
               cy={cy}
               r="3.5"
               fill="#111110"
-              stroke={idx === 1 || idx === 6 ? 'rgba(212, 88, 79, 0.55)' : 'rgba(255, 255, 255, 0.16)'}
+              stroke="rgba(255, 255, 255, 0.16)"
               strokeWidth="1.5"
             />
           ))}
