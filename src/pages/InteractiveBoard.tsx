@@ -345,21 +345,17 @@ interface BgPulseTrace {
 }
 
 const CENTER_ABOUT_TRACES = [
-  'M 540 540 V 615 L 505 650 H 460',
   'M 580 540 V 635 L 560 655 V 685',
   'M 620 540 V 665',
   'M 660 540 V 665',
   'M 700 540 V 635 L 720 655 V 685',
-  'M 740 540 V 610 L 780 650 H 885',
 ];
 
 const CENTER_ABOUT_VIAS: [number, number][] = [
-  [460, 650],
   [560, 685],
   [620, 665],
   [660, 665],
   [720, 685],
-  [885, 650],
 ];
 
 const CENTER_PULSE_TRACES: BgPulseTrace[] = [
@@ -503,9 +499,11 @@ function StationBackdrop({
             <path d="M 168 619 H 100 V 560" />
 
             {/* Bottom-center main chip pins (x=540, 580, 620, 660, 700, 740; y=540) */}
+            <path d="M 540 540 V 615 L 505 650 H 460" />
             {CENTER_ABOUT_TRACES.map((d, idx) => (
               <path key={`ab-base-${idx}`} d={d} />
             ))}
+            <path d="M 740 540 V 610 L 780 650 H 885" />
 
             {/* Bottom-right AuxChip (pins at x=960, 984, 1008, 1032, 1056, 1080; top y=580, bottom y=652) */}
             <path d="M 960 580 V 535 L 920 495 H 845" />
@@ -536,6 +534,7 @@ function StationBackdrop({
             [130, 68], [390, 98], [355, 250], [365, 210],
             [895, 265], [925, 285], [1170, 210],
             [330, 480], [365, 503], [385, 520], [100, 560],
+            [460, 650], [885, 650],
             [845, 495], [885, 475], [1140, 510], [840, 655], [1145, 690],
           ].map(([cx, cy], idx) => (
             <circle
@@ -737,7 +736,7 @@ function ChipPackage({
     lit
       ? 'border-accent bg-accent shadow-[0_0_8px_var(--accent)]'
       : hovered
-        ? 'border-accent/60 bg-accent/35'
+        ? 'border-accent/60 bg-[color-mix(in_srgb,var(--accent)_35%,var(--bg))]'
         : 'border-line bg-subtle';
 
   const pinStyle = (y: number, i: number, lit: boolean, hovered: boolean, timing?: PinTiming) => {
@@ -782,7 +781,9 @@ function ChipPackage({
           <span
             key={p}
             className={`h-4 w-2 rounded-b-[2px] border border-t-0 transition-colors duration-200 ${
-              hoverBottom ? 'border-accent/60 bg-accent/35' : 'border-line bg-subtle'
+              hoverBottom && p >= 1 && p <= 4
+                ? 'border-accent/60 bg-[color-mix(in_srgb,var(--accent)_35%,var(--bg))]'
+                : 'border-line bg-subtle'
             }`}
           />
         ))}
