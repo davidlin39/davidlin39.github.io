@@ -341,6 +341,7 @@ interface BgPulseTrace {
   targetId: string;
   d: string;
   via: [number, number];
+  pin?: { x: number; y: number; w: number; h: number };
   target: { x: number; y: number; w: number; h: number; rx: number };
 }
 
@@ -360,30 +361,30 @@ const CENTER_ABOUT_VIAS: [number, number][] = [
 
 const CENTER_PULSE_TRACES: BgPulseTrace[] = [
   // Top-left AuxChip
-  { id: 'c-tl-1', targetId: 'tl-chip', via: [130, 68], d: 'M 130 68 H 192 V 90', target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
-  { id: 'c-tl-2', targetId: 'tl-chip', via: [390, 98], d: 'M 390 98 L 360 68 H 282 V 90', target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
-  { id: 'c-tl-3', targetId: 'tl-chip', via: [355, 250], d: 'M 355 250 H 237 L 192 205 V 162', target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
-  { id: 'c-tl-4', targetId: 'tl-chip', via: [365, 210], d: 'M 365 210 H 277 L 252 185 V 162', target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  { id: 'c-tl-1', targetId: 'tl-chip', via: [130, 68], d: 'M 130 68 H 192 V 90', pin: { x: 189.5, y: 90, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  { id: 'c-tl-2', targetId: 'tl-chip', via: [390, 98], d: 'M 390 98 L 360 68 H 282 V 90', pin: { x: 279.5, y: 90, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  { id: 'c-tl-3', targetId: 'tl-chip', via: [355, 250], d: 'M 355 250 H 237 L 192 205 V 162', pin: { x: 189.5, y: 154, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  { id: 'c-tl-4', targetId: 'tl-chip', via: [365, 210], d: 'M 365 210 H 277 L 252 185 V 162', pin: { x: 249.5, y: 154, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
   // Top-right AuxChip
-  { id: 'c-tr-1', targetId: 'tr-chip', via: [895, 265], d: 'M 895 265 H 964 L 1004 225 V 176', target: { x: 972, y: 84, w: 84, h: 84, rx: 6 } },
-  { id: 'c-tr-2', targetId: 'tr-chip', via: [925, 285], d: 'M 925 285 H 984 L 1024 245 V 176', target: { x: 972, y: 84, w: 84, h: 84, rx: 6 } },
-  { id: 'c-tr-3', targetId: 'tr-chip', via: [1170, 210], d: 'M 1170 210 V 141 L 1145 116 H 1064', target: { x: 972, y: 84, w: 84, h: 84, rx: 6 } },
+  { id: 'c-tr-1', targetId: 'tr-chip', via: [895, 265], d: 'M 895 265 H 964 L 1004 225 V 176', pin: { x: 1001.5, y: 168, w: 5, h: 8 }, target: { x: 972, y: 84, w: 84, h: 84, rx: 6 } },
+  { id: 'c-tr-2', targetId: 'tr-chip', via: [925, 285], d: 'M 925 285 H 984 L 1024 245 V 176', pin: { x: 1021.5, y: 168, w: 5, h: 8 }, target: { x: 972, y: 84, w: 84, h: 84, rx: 6 } },
+  { id: 'c-tr-3', targetId: 'tr-chip', via: [1170, 210], d: 'M 1170 210 V 141 L 1145 116 H 1064', pin: { x: 1056, y: 113.5, w: 8, h: 5 }, target: { x: 972, y: 84, w: 84, h: 84, rx: 6 } },
   // Bottom-left AuxChip
-  { id: 'c-bl-1', targetId: 'bl-chip', via: [330, 480], d: 'M 330 480 H 225 L 180 525 V 572', target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
-  { id: 'c-bl-2', targetId: 'bl-chip', via: [365, 503], d: 'M 365 503 H 255 L 220 538 V 572', target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
-  { id: 'c-bl-3', targetId: 'bl-chip', via: [385, 520], d: 'M 385 520 H 290 L 260 550 V 572', target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
+  { id: 'c-bl-1', targetId: 'bl-chip', via: [330, 480], d: 'M 330 480 H 225 L 180 525 V 572', pin: { x: 177.5, y: 572, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
+  { id: 'c-bl-2', targetId: 'bl-chip', via: [365, 503], d: 'M 365 503 H 255 L 220 538 V 572', pin: { x: 217.5, y: 572, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
+  { id: 'c-bl-3', targetId: 'bl-chip', via: [385, 520], d: 'M 385 520 H 290 L 260 550 V 572', pin: { x: 257.5, y: 572, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
   { id: 'c-bl-4', targetId: 'bl-chip', via: [100, 560], d: 'M 100 560 V 619 H 168', target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
   // Bottom-right AuxChip
-  { id: 'c-br-1', targetId: 'br-chip', via: [845, 495], d: 'M 845 495 H 920 L 960 535 V 580', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
-  { id: 'c-br-2', targetId: 'br-chip', via: [885, 475], d: 'M 885 475 H 939 L 984 520 V 580', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
-  { id: 'c-br-3', targetId: 'br-chip', via: [1140, 510], d: 'M 1140 510 H 1067 L 1032 545 V 580', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
-  { id: 'c-br-4', targetId: 'br-chip', via: [840, 655], d: 'M 840 655 L 870 685 H 984 V 652', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
-  { id: 'c-br-5', targetId: 'br-chip', via: [1145, 690], d: 'M 1145 690 H 1056 V 652', target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-1', targetId: 'br-chip', via: [845, 495], d: 'M 845 495 H 920 L 960 535 V 580', pin: { x: 957.5, y: 580, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-2', targetId: 'br-chip', via: [885, 475], d: 'M 885 475 H 939 L 984 520 V 580', pin: { x: 981.5, y: 580, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-3', targetId: 'br-chip', via: [1140, 510], d: 'M 1140 510 H 1067 L 1032 545 V 580', pin: { x: 1029.5, y: 580, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-4', targetId: 'br-chip', via: [840, 655], d: 'M 840 655 L 870 685 H 984 V 652', pin: { x: 981.5, y: 644, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-5', targetId: 'br-chip', via: [1145, 690], d: 'M 1145 690 H 1056 V 652', pin: { x: 1053.5, y: 644, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
 ];
 
 const SIDE_PULSE_TRACES: BgPulseTrace[] = [
-  { id: 's-tl-1', targetId: 'side-tl-chip', via: [380, 230], d: 'M 380 230 H 261 L 216 185 V 140', target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
-  { id: 's-tl-2', targetId: 'side-tl-chip', via: [420, 205], d: 'M 420 205 H 273 L 240 172 V 140', target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
+  { id: 's-tl-1', targetId: 'side-tl-chip', via: [380, 230], d: 'M 380 230 H 261 L 216 185 V 140', pin: { x: 213.5, y: 132, w: 5, h: 8 }, target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
+  { id: 's-tl-2', targetId: 'side-tl-chip', via: [420, 205], d: 'M 420 205 H 273 L 240 172 V 140', pin: { x: 237.5, y: 132, w: 5, h: 8 }, target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
   { id: 's-br-1', targetId: 'side-br-chip', via: [940, 580], d: 'M 940 580 L 985 625 H 990', target: { x: 990, y: 596, w: 96, h: 48, rx: 6 } },
 ];
 
@@ -676,6 +677,27 @@ function StationBackdrop({
               ease,
             }}
           />
+          {trace.pin && (
+            <motion.rect
+              x={trace.pin.x}
+              y={trace.pin.y}
+              width={trace.pin.w}
+              height={trace.pin.h}
+              rx="1"
+              fill="var(--accent)"
+              stroke="var(--accent)"
+              strokeWidth="1.2"
+              filter={`url(#${glowId})`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: [0, 1, 0.9, 0] }}
+              transition={{
+                delay: 0.72,
+                duration: 1.45,
+                times: [0, 0.14, 0.45, 1],
+                ease: 'easeOut',
+              }}
+            />
+          )}
           <motion.rect
             x={trace.target.x}
             y={trace.target.y}
