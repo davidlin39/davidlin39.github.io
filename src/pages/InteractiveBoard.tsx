@@ -383,7 +383,7 @@ const CENTER_PULSE_TRACES: BgPulseTrace[] = [
   { id: 'c-bl-1', targetId: 'bl-chip', via: [330, 480], d: 'M 330 480 H 225 L 180 525 V 572', pin: { x: 177.5, y: 572, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
   { id: 'c-bl-2', targetId: 'bl-chip', via: [365, 503], d: 'M 365 503 H 255 L 220 538 V 572', pin: { x: 217.5, y: 572, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
   { id: 'c-bl-3', targetId: 'bl-chip', via: [385, 520], d: 'M 385 520 H 290 L 260 550 V 572', pin: { x: 257.5, y: 572, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
-  { id: 'c-bl-4', targetId: 'bl-chip', via: [100, 560], d: 'M 100 560 V 628 H 160', pin: { x: 160, y: 625.5, w: 8, h: 5 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
+  { id: 'c-bl-4', targetId: 'bl-chip', via: [100, 560], d: 'M 100 560 V 656 L 122 678 H 180 V 648', pin: { x: 177.5, y: 640, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
   // Bottom-right AuxChip
   { id: 'c-br-1', targetId: 'br-chip', via: [845, 495], d: 'M 845 495 H 920 L 960 535 V 580', pin: { x: 957.5, y: 580, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
   { id: 'c-br-2', targetId: 'br-chip', via: [885, 475], d: 'M 885 475 H 939 L 984 520 V 580', pin: { x: 981.5, y: 580, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
@@ -395,7 +395,7 @@ const CENTER_PULSE_TRACES: BgPulseTrace[] = [
 const SIDE_PULSE_TRACES: BgPulseTrace[] = [
   { id: 's-tl-1', targetId: 'side-tl-chip', via: [380, 230], d: 'M 380 230 H 261 L 216 185 V 140', pin: { x: 213.5, y: 132, w: 5, h: 8 }, target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
   { id: 's-tl-2', targetId: 'side-tl-chip', via: [420, 205], d: 'M 420 205 H 273 L 240 172 V 140', pin: { x: 237.5, y: 132, w: 5, h: 8 }, target: { x: 180, y: 84, w: 96, h: 48, rx: 6 } },
-  { id: 's-br-1', targetId: 'side-br-chip', via: [940, 580], d: 'M 940 580 L 968 608 H 982', pin: { x: 982, y: 605.5, w: 8, h: 5 }, target: { x: 990, y: 596, w: 96, h: 48, rx: 6 } },
+  { id: 's-br-1', targetId: 'side-br-chip', via: [940, 556], d: 'M 940 556 H 982 L 1002 576 V 588', pin: { x: 999.5, y: 588, w: 5, h: 8 }, target: { x: 990, y: 596, w: 96, h: 48, rx: 6 } },
 ];
 
 /** Subtle decorative PCB layout surrounding each station's chip. */
@@ -513,11 +513,11 @@ function StationBackdrop({
             <path d="M 1024 176 V 245 L 984 285 H 925" />
             <path d="M 1064 116 H 1145 L 1170 141 V 210" />
 
-            {/* Bottom-left AuxChip (pins at x=180, 220, 260 top y=572; left x=160, y=592/628) */}
+            {/* Bottom-left AuxChip (pins at x=180, 220, 260; top y=572, bottom y=648) */}
             <path d="M 180 572 V 525 L 225 480 H 330" />
             <path d="M 220 572 V 538 L 255 503 H 365" />
             <path d="M 260 572 V 550 L 290 520 H 385" />
-            <path d="M 160 628 H 100 V 560" />
+            <path d="M 180 648 V 678 H 122 L 100 656 V 560" />
 
             {/* Bottom-center main chip pins (x=540, 580, 620, 660, 700, 740; y=540) */}
             <path d="M 540 540 V 615 L 505 650 H 460" />
@@ -586,7 +586,7 @@ function StationBackdrop({
           {/* Auxiliary IC chips */}
           <AuxChip x={180} y={98} w={114} h={56} pinsH={4} />
           <AuxChip x={972} y={84} w={84} h={84} pinsH={4} pinsV={4} />
-          <AuxChip x={168} y={580} w={104} h={60} pinsH={3} pinsV={2} />
+          <AuxChip x={168} y={580} w={104} h={60} pinsH={3} />
           <AuxChip x={948} y={588} w={144} h={56} pinsH={6} />
 
           {/* Crystal oscillator aligned with y=116 */}
@@ -613,7 +613,7 @@ function StationBackdrop({
             <path d="M 240 140 V 172 L 273 205 H 420" />
             <path d="M 954 145 H 1040 L 1085 190 V 255" />
             <path d="M 229 615 H 335 L 380 570" />
-            <path d="M 940 580 L 968 608 H 982" />
+            <path d="M 940 556 H 982 L 1002 576 V 588" />
             <path d="M 580 220 V 120 L 610 90" />
             <path d="M 620 220 V 100 L 630 90" />
             <path d="M 660 220 V 100 L 650 90" />
@@ -623,7 +623,7 @@ function StationBackdrop({
           </g>
           {[
             [380, 230], [420, 205], [1085, 255], [380, 570],
-            [940, 580], [510, 670], [770, 670],
+            [940, 556], [510, 670], [770, 670],
           ].map(([cx, cy], idx) => (
             <circle
               key={`sv-${idx}`}
@@ -636,7 +636,7 @@ function StationBackdrop({
             />
           ))}
           <AuxChip x={180} y={84} w={96} h={48} pinsH={4} />
-          <AuxChip x={990} y={596} w={96} h={48} pinsH={4} pinsV={2} />
+          <AuxChip x={990} y={596} w={96} h={48} pinsH={4} />
           <SmdPassive x={940} y={145} />
           <SmdPassive x={215} y={615} />
           <PinHeader x={597} y={64} rows={1} cols={4} step={20} />
