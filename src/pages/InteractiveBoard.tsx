@@ -18,6 +18,15 @@ const SECTION_LINKS: { key: Exclude<InteractiveSection, 'hub'>; label: string }[
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const LED_BLINK_PERIOD_MS = 2400;
+
+function syncLedBlink(el: Element | null) {
+  if (!el || typeof el.getAnimations !== 'function') return;
+  for (const anim of el.getAnimations()) {
+    if (anim instanceof CSSAnimation && anim.animationName === 'led-blink') {
+      anim.startTime = 0;
+    }
+  }
+}
 const BG_STROKE = 'color-mix(in srgb, var(--muted) 48%, var(--line))';
 const BG_FILL = 'color-mix(in srgb, var(--line) 48%, var(--subtle))';
 
@@ -878,7 +887,6 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
   const [hoveredAbout, setHoveredAbout] = useState(false);
   const [animKey, setAnimKey] = useState(0);
 
-  const [blinkPhaseOffsetMs] = useState(() => -(performance.now() % LED_BLINK_PERIOD_MS));
   const [hubEl, setHubEl] = useState<HTMLElement | null>(null);
   const wheelLockUntilRef = useRef(0);
   const wheelAccumRef = useRef(0);
@@ -1166,8 +1174,9 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                   >
                     {/* Status light */}
                     <span
+                      ref={syncLedBlink}
+                      onAnimationStart={(e) => syncLedBlink(e.currentTarget)}
                       aria-hidden="true"
-                      style={{ animationDelay: `${blinkPhaseOffsetMs}ms` }}
                       className={`led-blink absolute left-6 top-6 size-2.5 rounded-full bg-accent transition-all duration-300 ${
                         litBus
                           ? 'shadow-[0_0_14px_var(--accent)]'

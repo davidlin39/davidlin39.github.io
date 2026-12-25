@@ -1,12 +1,17 @@
-import { useState } from 'react';
 import { ArrowUp, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/profile';
 import { Reveal } from '../components/Reveal';
 
-const LED_BLINK_PERIOD_MS = 2400;
+function syncLedBlink(el: Element | null) {
+  if (!el || typeof el.getAnimations !== 'function') return;
+  for (const anim of el.getAnimations()) {
+    if (anim instanceof CSSAnimation && anim.animationName === 'led-blink') {
+      anim.startTime = 0;
+    }
+  }
+}
 
 export function Footer() {
-  const [blinkPhaseOffsetMs] = useState(() => -(performance.now() % LED_BLINK_PERIOD_MS));
   const { links } = profile;
   const contacts = [
     { href: links.email ? `mailto:${links.email}` : null, label: 'Email', icon: Mail },
@@ -72,13 +77,14 @@ export function Footer() {
             <rect x="720" y="84" width="120" height="96" rx="7" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.14)" strokeWidth="1.6" />
             <rect x="728" y="92" width="104" height="80" rx="4" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1.1" />
             <circle
+              ref={syncLedBlink}
+              onAnimationStart={(e) => syncLedBlink(e.currentTarget)}
               cx="738"
               cy="102"
               r="3"
               fill="#d4584f"
               filter="url(#footer-led-glow)"
               className="led-blink"
-              style={{ animationDelay: `${blinkPhaseOffsetMs}ms` }}
             />
           </g>
 
