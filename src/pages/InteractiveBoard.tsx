@@ -17,6 +17,7 @@ const SECTION_LINKS: { key: Exclude<InteractiveSection, 'hub'>; label: string }[
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const LED_BLINK_PERIOD_MS = 2400;
 const BG_STROKE = 'color-mix(in srgb, var(--muted) 48%, var(--line))';
 const BG_FILL = 'color-mix(in srgb, var(--line) 48%, var(--subtle))';
 
@@ -428,14 +429,24 @@ function StationBackdrop({
       const removeId = window.setTimeout(() => {
         removalTimers.delete(removeId);
         setPulses((prev) => prev.filter((p) => p.uid !== uid));
-      }, 2400);
+      }, LED_BLINK_PERIOD_MS - 50);
       removalTimers.add(removeId);
-
-      const nextDelay = 1800 + Math.random() * 1200;
-      scheduleTimer = window.setTimeout(triggerPulse, nextDelay);
     };
 
-    scheduleTimer = window.setTimeout(triggerPulse, 550 + Math.random() * 500);
+    const scheduleNext = () => {
+      if (cancelled) return;
+      const rem = performance.now() % LED_BLINK_PERIOD_MS;
+      const delay =
+        rem > LED_BLINK_PERIOD_MS - 50
+          ? LED_BLINK_PERIOD_MS - rem + LED_BLINK_PERIOD_MS
+          : LED_BLINK_PERIOD_MS - rem;
+      scheduleTimer = window.setTimeout(() => {
+        triggerPulse();
+        scheduleNext();
+      }, delay);
+    };
+
+    scheduleNext();
 
     return () => {
       cancelled = true;
@@ -867,6 +878,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
   const [hoveredAbout, setHoveredAbout] = useState(false);
   const [animKey, setAnimKey] = useState(0);
 
+  const [blinkPhaseOffsetMs] = useState(() => -(performance.now() % LED_BLINK_PERIOD_MS));
   const [hubEl, setHubEl] = useState<HTMLElement | null>(null);
   const wheelLockUntilRef = useRef(0);
   const wheelAccumRef = useRef(0);
@@ -1155,6 +1167,7 @@ export function InteractiveBoard({ section }: { section: InteractiveSection }) {
                     {/* Status light */}
                     <span
                       aria-hidden="true"
+                      style={{ animationDelay: `${blinkPhaseOffsetMs}ms` }}
                       className={`led-blink absolute left-6 top-6 size-2.5 rounded-full bg-accent transition-all duration-300 ${
                         litBus
                           ? 'shadow-[0_0_14px_var(--accent)]'
