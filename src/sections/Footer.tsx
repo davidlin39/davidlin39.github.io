@@ -98,7 +98,7 @@ export function Footer() {
             ))}
             <rect x="1014" y="72" width="72" height="82" rx="6" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.14)" strokeWidth="1.5" />
             <rect x="1021" y="79" width="58" height="68" rx="3" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-            <circle cx="1029" cy="87" r="2.5" fill="rgba(255,255,255,0.22)" />
+            <circle cx="1029" cy="87" r="2.5" fill="#d4584f" filter="url(#footer-led-glow)" />
           </g>
 
           {/* Connected SMD passives */}
