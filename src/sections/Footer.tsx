@@ -50,7 +50,7 @@ export function Footer() {
             <path d="M 460 76 H 575 L 605 106 H 712" />
             <path d="M 505 110 H 590 L 614 134 H 712" />
             <path d="M 535 192 H 635 L 665 162 H 712" />
-            <path d="M 480 232 H 655 L 685 202 H 744 V 188" />
+            <path d="M 480 232 H 661 L 685 208 H 728 L 744 192 V 188" />
 
             {/* Right traces from main footer IC through SMD passives to secondary IC */}
             <path d="M 848 106 H 928" />
