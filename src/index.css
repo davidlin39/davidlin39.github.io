@@ -24,6 +24,7 @@
 }
 
 :root {
+  --led-blink-period: 2.4s;
   --bg: #faf9f6;
   --fg: #181818;
   --muted: #5f5b53;
@@ -148,16 +149,16 @@ body {
 }
 
 @keyframes led-blink {
-  0%, 45%, 100% {
+  0%, 100% {
     opacity: 1;
   }
-  55%, 85% {
+  50% {
     opacity: 0.2;
   }
 }
 
 .led-blink {
-  animation: led-blink 2.2s ease-in-out infinite;
+  animation: led-blink var(--led-blink-period) ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

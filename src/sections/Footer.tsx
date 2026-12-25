@@ -2,6 +2,15 @@ import { ArrowUp, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/profile';
 import { Reveal } from '../components/Reveal';
 
+function syncLedBlink(el: Element | null) {
+  if (!el || typeof el.getAnimations !== 'function') return;
+  for (const anim of el.getAnimations()) {
+    if (anim instanceof CSSAnimation && anim.animationName === 'led-blink') {
+      anim.startTime = 0;
+    }
+  }
+}
+
 export function Footer() {
   const { links } = profile;
   const contacts = [
@@ -19,6 +28,16 @@ export function Footer() {
           className="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
           aria-hidden="true"
         >
+          <defs>
+            <filter id="footer-led-glow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
           {/* Routed PCB traces */}
           <g
             fill="none"
@@ -33,18 +52,12 @@ export function Footer() {
             <path d="M 535 192 H 635 L 665 162 H 712" />
             <path d="M 480 232 H 655 L 685 202 H 744 V 188" />
 
-            {/* Top trace from main footer IC */}
-            <path d="M 808 76 V 58 L 824 42 H 965" />
-
             {/* Right traces from main footer IC through SMD passives to secondary IC */}
             <path d="M 848 106 H 928" />
             <path d="M 956 106 H 980 L 990 96 H 1006" />
             <path d="M 848 134 H 928" />
             <path d="M 956 134 H 980 L 988 126 H 1006" />
             <path d="M 848 162 H 945 L 975 192 H 1085" />
-
-            {/* Bottom trace from main footer IC */}
-            <path d="M 808 188 V 212 L 832 236 H 1040" />
           </g>
 
           {/* Main auxiliary IC (x=720, y=84, w=120, h=96) */}
@@ -63,7 +76,16 @@ export function Footer() {
             ))}
             <rect x="720" y="84" width="120" height="96" rx="7" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.14)" strokeWidth="1.6" />
             <rect x="728" y="92" width="104" height="80" rx="4" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1.1" />
-            <circle cx="738" cy="102" r="3" fill="#d4584f" className="led-blink" />
+            <circle
+              ref={syncLedBlink}
+              onAnimationStart={(e) => syncLedBlink(e.currentTarget)}
+              cx="738"
+              cy="102"
+              r="3"
+              fill="#d4584f"
+              filter="url(#footer-led-glow)"
+              className="led-blink"
+            />
           </g>
 
           {/* Secondary IC (x=1014, y=72, w=72, h=82) */}
@@ -91,7 +113,7 @@ export function Footer() {
           {/* Vias at trace endpoints */}
           {[
             [460, 76], [505, 110], [535, 192], [480, 232],
-            [965, 42], [1085, 192], [1040, 236],
+            [1085, 192],
           ].map(([cx, cy], idx) => (
             <circle
               key={`fv-${idx}`}
