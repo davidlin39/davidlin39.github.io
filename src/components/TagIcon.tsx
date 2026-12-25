@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, CircuitBoard, Layers, Monitor, Wifi, Workflow } from 'lucide-react';
+import { Box, CircuitBoard, Layers, Monitor, Wifi } from 'lucide-react';
 
 const ICON_CLASS = 'size-3.5 shrink-0';
 
@@ -43,6 +43,29 @@ function SupabaseIcon() {
       <path
         fill="#3ECF8E"
         d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"
+      />
+    </svg>
+  );
+}
+
+function MLIRIcon() {
+  return (
+    <svg viewBox="0 0 360 360" aria-hidden="true" className={ICON_CLASS}>
+      <path
+        fill="#1B466C"
+        d="M324,263.14l-144,83.14L36,263.14V96.86l144-83.14l144,83.14V263.14z"
+      />
+      <polygon
+        fill="#3775E0"
+        points="180,60.66 110.77,100.63 147.16,121.65 180,102.69 212.84,121.65 249.23,100.63"
+      />
+      <polygon
+        fill="#5EA8DB"
+        points="180,299.34 249.23,259.37 212.84,238.35 180,257.31 147.16,238.35 110.77,259.37"
+      />
+      <polygon
+        fill="#FFFFFF"
+        points="180,180.04 76.65,120.33 76.65,239.67 113.05,218.64 113.05,180.77 180,219.45 246.95,180.77 246.95,218.64 283.35,239.67 283.35,120.33"
       />
     </svg>
   );
@@ -203,12 +226,7 @@ const TAG_ICONS: Record<string, () => ReactNode> = {
   TypeScript: TypeScriptIcon,
   FastAPI: FastAPIIcon,
   Supabase: SupabaseIcon,
-  MLIR: () => (
-    <Workflow
-      aria-hidden="true"
-      className="size-3 shrink-0 text-[#2B6CB0] dark:text-[#63B3ED]"
-    />
-  ),
+  MLIR: MLIRIcon,
   Python: PythonIcon,
   C: CIcon,
   'C++': CppIcon,
