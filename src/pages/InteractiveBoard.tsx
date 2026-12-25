@@ -371,8 +371,8 @@ const CENTER_ABOUT_VIAS: [number, number][] = [
 
 const CENTER_PULSE_TRACES: BgPulseTrace[] = [
   // Top-left AuxChip
-  { id: 'c-tl-1', targetId: 'tl-chip', via: [130, 68], d: 'M 130 68 H 192 V 90', pin: { x: 189.5, y: 90, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
-  { id: 'c-tl-2', targetId: 'tl-chip', via: [390, 98], d: 'M 390 98 L 360 68 H 282 V 90', pin: { x: 279.5, y: 90, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  { id: 'c-tl-1', targetId: 'tl-chip', via: [130, 68], d: 'M 130 68 H 180 L 192 80 V 90', pin: { x: 189.5, y: 90, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
+  { id: 'c-tl-2', targetId: 'tl-chip', via: [390, 98], d: 'M 390 98 L 360 68 H 294 L 282 80 V 90', pin: { x: 279.5, y: 90, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
   { id: 'c-tl-3', targetId: 'tl-chip', via: [355, 250], d: 'M 355 250 H 237 L 192 205 V 162', pin: { x: 189.5, y: 154, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
   { id: 'c-tl-4', targetId: 'tl-chip', via: [365, 210], d: 'M 365 210 H 277 L 252 185 V 162', pin: { x: 249.5, y: 154, w: 5, h: 8 }, target: { x: 180, y: 98, w: 114, h: 56, rx: 6 } },
   // Top-right AuxChip
@@ -383,13 +383,13 @@ const CENTER_PULSE_TRACES: BgPulseTrace[] = [
   { id: 'c-bl-1', targetId: 'bl-chip', via: [330, 480], d: 'M 330 480 H 225 L 180 525 V 572', pin: { x: 177.5, y: 572, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
   { id: 'c-bl-2', targetId: 'bl-chip', via: [365, 503], d: 'M 365 503 H 255 L 220 538 V 572', pin: { x: 217.5, y: 572, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
   { id: 'c-bl-3', targetId: 'bl-chip', via: [385, 520], d: 'M 385 520 H 290 L 260 550 V 572', pin: { x: 257.5, y: 572, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
-  { id: 'c-bl-4', targetId: 'bl-chip', via: [100, 560], d: 'M 100 560 V 656 L 122 678 H 180 V 648', pin: { x: 177.5, y: 640, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
+  { id: 'c-bl-4', targetId: 'bl-chip', via: [100, 560], d: 'M 100 560 V 656 L 122 678 H 166 L 180 664 V 648', pin: { x: 177.5, y: 640, w: 5, h: 8 }, target: { x: 168, y: 580, w: 104, h: 60, rx: 6 } },
   // Bottom-right AuxChip
   { id: 'c-br-1', targetId: 'br-chip', via: [845, 495], d: 'M 845 495 H 920 L 960 535 V 580', pin: { x: 957.5, y: 580, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
   { id: 'c-br-2', targetId: 'br-chip', via: [885, 475], d: 'M 885 475 H 939 L 984 520 V 580', pin: { x: 981.5, y: 580, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
   { id: 'c-br-3', targetId: 'br-chip', via: [1140, 510], d: 'M 1140 510 H 1067 L 1032 545 V 580', pin: { x: 1029.5, y: 580, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
-  { id: 'c-br-4', targetId: 'br-chip', via: [840, 655], d: 'M 840 655 L 870 685 H 984 V 652', pin: { x: 981.5, y: 644, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
-  { id: 'c-br-5', targetId: 'br-chip', via: [1145, 690], d: 'M 1145 690 H 1056 V 652', pin: { x: 1053.5, y: 644, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-4', targetId: 'br-chip', via: [840, 655], d: 'M 840 655 L 870 685 H 968 L 984 669 V 652', pin: { x: 981.5, y: 644, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
+  { id: 'c-br-5', targetId: 'br-chip', via: [1145, 690], d: 'M 1145 690 H 1074 L 1056 672 V 652', pin: { x: 1053.5, y: 644, w: 5, h: 8 }, target: { x: 948, y: 588, w: 144, h: 56, rx: 6 } },
 ];
 
 const SIDE_PULSE_TRACES: BgPulseTrace[] = [
@@ -491,10 +491,10 @@ function StationBackdrop({
           {/* Routed background traces — every endpoint aligned to exact pin/hole centers */}
           <g fill="none" stroke={BG_STROKE} strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
             {/* Top-left AuxChip (pins at x=192, 222, 252, 282; top y=90, bottom y=162) */}
-            <path d="M 192 90 V 68 H 130" />
-            <path d="M 282 90 V 68 H 360 L 390 98" />
+            <path d="M 192 90 V 80 L 180 68 H 130" />
+            <path d="M 282 90 V 80 L 294 68 H 360 L 390 98" />
             <path d="M 192 162 V 205 L 237 250 H 355" />
-            <path d="M 222 162 V 195 L 257 230 H 385 L 405 210 V 116 H 415" />
+            <path d="M 222 162 V 195 L 257 230 H 379 L 399 210 V 126 L 409 116 H 415" />
             <path d="M 252 162 V 185 L 277 210 H 365" />
 
             {/* Top-center main chip pins (x=540, 580, 620, 660, 700, 740; y=220) */}
@@ -506,8 +506,10 @@ function StationBackdrop({
             <path d="M 740 220 V 146 L 770 116 H 851" />
 
             {/* Top-right AuxChip (left pins x=964, y=96/116/136/156; bottom y=176, x=984/1004/1024/1044; right x=1064) */}
+            <path d="M 735 76 H 775 L 795 96 H 851" />
             <path d="M 879 96 H 964" />
             <path d="M 879 116 H 964" />
+            <path d="M 785 196 V 156 L 805 136 H 851" />
             <path d="M 879 136 H 964" />
             <path d="M 1004 176 V 225 L 964 265 H 895" />
             <path d="M 1024 176 V 245 L 984 285 H 925" />
@@ -517,7 +519,7 @@ function StationBackdrop({
             <path d="M 180 572 V 525 L 225 480 H 330" />
             <path d="M 220 572 V 538 L 255 503 H 365" />
             <path d="M 260 572 V 550 L 290 520 H 385" />
-            <path d="M 180 648 V 678 H 122 L 100 656 V 560" />
+            <path d="M 180 648 V 664 L 166 678 H 122 L 100 656 V 560" />
 
             {/* Bottom-center main chip pins (x=540, 580, 620, 660, 700, 740; y=540) */}
             <path d="M 540 540 V 615 L 505 650 H 460" />
@@ -530,8 +532,8 @@ function StationBackdrop({
             <path d="M 960 580 V 535 L 920 495 H 845" />
             <path d="M 984 580 V 520 L 939 475 H 885" />
             <path d="M 1032 580 V 545 L 1067 510 H 1140" />
-            <path d="M 984 652 V 685 H 870 L 840 655" />
-            <path d="M 1056 652 V 690 H 1145" />
+            <path d="M 984 652 V 669 L 968 685 H 870 L 840 655" />
+            <path d="M 1056 652 V 672 L 1074 690 H 1145" />
           </g>
 
           {/* About-side hover illumination for bottom traces */}
@@ -553,6 +555,7 @@ function StationBackdrop({
           {/* Vias at exact trace endpoints */}
           {[
             [130, 68], [390, 98], [355, 250], [365, 210],
+            [735, 76], [785, 196],
             [895, 265], [925, 285], [1170, 210],
             [330, 480], [365, 503], [385, 520], [100, 560],
             [460, 650], [885, 650],
@@ -611,7 +614,9 @@ function StationBackdrop({
           <g fill="none" stroke={BG_STROKE} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <path d="M 216 140 V 185 L 261 230 H 380" />
             <path d="M 240 140 V 172 L 273 205 H 420" />
+            <path d="M 740 220 V 175 L 770 145 H 926" />
             <path d="M 954 145 H 1040 L 1085 190 V 255" />
+            <path d="M 125 645 L 155 615 H 201" />
             <path d="M 229 615 H 335 L 380 570" />
             <path d="M 940 556 H 982 L 1002 576 V 588" />
             <path d="M 580 220 V 120 L 610 90" />
@@ -622,7 +627,7 @@ function StationBackdrop({
             <path d="M 700 540 V 640 L 730 670 H 770" />
           </g>
           {[
-            [380, 230], [420, 205], [1085, 255], [380, 570],
+            [380, 230], [420, 205], [1085, 255], [125, 645], [380, 570],
             [940, 556], [510, 670], [770, 670],
           ].map(([cx, cy], idx) => (
             <circle
