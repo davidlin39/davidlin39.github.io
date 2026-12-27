@@ -168,6 +168,8 @@ export const projects: Project[] = [
       src: '/images/projects/reaction-time-game.svg?v=2',
       alt: 'Reaction Time Game timing diagram',
     },
+    team: true,
+    teamNote: '2',
     links: [
       { label: 'GitHub', href: 'https://github.com/davidlin39/Reaction-Time-Game' },
     ],
