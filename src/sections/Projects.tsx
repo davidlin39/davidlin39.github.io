@@ -96,12 +96,20 @@ export function Projects() {
                 className="group block"
               >
                 <FigureFrame>
-                  <img
-                    src={p.image.src}
-                    alt={p.image.alt}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                  />
+                  <picture className="block">
+                    {p.image.reducedMotionSrc && (
+                      <source
+                        srcSet={p.image.reducedMotionSrc}
+                        media="(prefers-reduced-motion: reduce)"
+                      />
+                    )}
+                    <img
+                      src={p.image.src}
+                      alt={p.image.alt}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                    />
+                  </picture>
                 </FigureFrame>
                 <div className="mt-4 flex items-center gap-4">
                   {(p.categoryBadges ?? p.categories).map((c) => (

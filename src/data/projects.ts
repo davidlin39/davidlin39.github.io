@@ -29,7 +29,7 @@ export interface Project {
   /** Optional override for displayed category badges (defaults to `categories`). */
   categoryBadges?: CategoryLabel[];
   tags: string[];
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; reducedMotionSrc?: string };
   /** Show a team badge and enable team language. */
   team?: boolean;
   /** Badge text next to the icon, e.g. "2", "4". */
@@ -75,8 +75,9 @@ export const projects: Project[] = [
     categories: ['software'],
     tags: ['Java', 'JavaFX', 'JUnit'],
     image: {
-      src: '/images/projects/critter-world/simulation-dark.png',
+      src: '/images/projects/critter-world/large-world.gif',
       alt: 'Critter World simulation on a hexagonal grid',
+      reducedMotionSrc: '/images/projects/critter-world/simulation-dark.png',
     },
     team: true,
     teamNote: '3',

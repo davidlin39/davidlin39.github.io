@@ -133,11 +133,19 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         className="mt-12"
       >
         <FigureFrame>
-          <img
-            src={project.image.src}
-            alt={project.image.alt}
-            className="aspect-[4/3] w-full object-cover"
-          />
+          <picture className="block">
+            {project.image.reducedMotionSrc && (
+              <source
+                srcSet={project.image.reducedMotionSrc}
+                media="(prefers-reduced-motion: reduce)"
+              />
+            )}
+            <img
+              src={project.image.src}
+              alt={project.image.alt}
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </picture>
         </FigureFrame>
       </motion.div>
 
