@@ -75,7 +75,7 @@ export const projects: Project[] = [
     categories: ['software'],
     tags: ['Java', 'JavaFX', 'JUnit'],
     image: {
-      src: '/images/projects/critter-world/simulation-dark.png',
+      src: '/images/projects/critter-world/large-world.gif',
       alt: 'Critter World simulation on a hexagonal grid',
     },
     team: true,
